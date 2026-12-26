@@ -261,6 +261,46 @@ async def kraj_agenta():
             srv.close()
 
 
+async def kraj_agenta_dok_stize_zvuk():
+    """Twilio keeps streaming the caller every 20 ms after the agent hung up (live call 26.12.2026: the agent failed to
+    start, said its failure phrase and closed): the bridge must not forward those frames into the closed agent socket,
+    the stream still ends after the last phrase, and /twilio/media does not answer 500. The mark is not echoed, so the
+    phrase "plays" until POSLE_ZVUKA_S while frames keep coming, as on the live call."""
+    stari = twilio_bridge.POSLE_ZVUKA_S
+    twilio_bridge.POSLE_ZVUKA_S = 0.5
+    with tempfile.TemporaryDirectory() as out:
+        primljeno, start = [], []
+        srv = await lazni_agent(primljeno, start, {1: ["kraj_agenta"]})
+        c = await most(out, srv.sockets[0].getsockname()[1])
+        sid = "CA" + "6" * 32
+        try:
+            ws = await stream(c, sid, await zovi(c, sid))
+            nazad: list = []
+            slusalac = asyncio.ensure_future(slusaj(ws, nazad, eho_marke=False))
+            await media(ws, b"\x7f" * audio.FRAME)
+            for _ in range(40):
+                await asyncio.sleep(0.02)
+                if ws.closed:
+                    break
+                await media(ws, b"\x7f" * audio.FRAME)
+            await asyncio.wait_for(slusalac, 10)
+            redom = [d["event"] for d in nazad]
+            proveri(redom == ["media", "mark"] and ws.closed,
+                    "agent hang-up while the caller still streams: last frame, mark, then the stream closes", str(redom))
+            await asyncio.sleep(0.2)  # the handler returns after the log is written
+            with open(os.path.join(out, "pristup.log"), encoding="utf-8") as f:
+                stream_redovi = [r.split("\t") for r in f if "\t/twilio/media\t" in r]
+            proveri(len(stream_redovi) == 1 and stream_redovi[0][3] != "500",
+                    "agent hang-up while the caller still streams: /twilio/media does not answer 500",
+                    str([r[3] for r in stream_redovi]))
+            proveri(len(primljeno) == 1, "agent hang-up: no caller frame is forwarded after it",
+                    f"{len(primljeno)} frames")
+        finally:
+            twilio_bridge.POSLE_ZVUKA_S = stari
+            await c.close()
+            srv.close()
+
+
 async def bez_eha():
     """Twilio never echoes the mark (a lost message): the stream still closes after POSLE_ZVUKA_S."""
     stari = twilio_bridge.POSLE_ZVUKA_S
@@ -542,6 +582,7 @@ async def main():
     await pristup()
     await poziv()
     await kraj_agenta()
+    await kraj_agenta_dok_stize_zvuk()
     await bez_eha()
     await lose_poruke()
     await prebacivanje_istice()

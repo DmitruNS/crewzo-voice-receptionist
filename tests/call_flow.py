@@ -1443,10 +1443,10 @@ async def goli_tag():
     """A calendar tag without fields is not an action («[ZAKAZI] Da, subota u deset ... slobodna» -> the termin_odbijen
     phrase mid-reply); [PREBACI] only at the end of the reply or with handoff words («[PREBACI] Pregled ... je slobodan»
     started a handoff to the duty person)."""
-    from receptionist import agent, phrase_cache
+    from receptionist import agent, phrase_cache, sazetak
     trazeno, vrati = _kes_lazni()
-    stari_mozak = agent.Mozak
-    agent.Mozak = LazniMozakPrebaci
+    stari_mozak = sazetak.Mozak
+    sazetak.Mozak = LazniMozakPrebaci
     try:
         for tag in ("[ZAKAZI]", "[POMERI]", "[OTKAZI]"):
             trazeno.clear()
@@ -1476,7 +1476,90 @@ async def goli_tag():
                 f"{p.zamene} {p.dogadjaji[-3:]}")
     finally:
         vrati()
-        agent.Mozak = stari_mozak
+        sazetak.Mozak = stari_mozak
+
+
+class LazniMozakBezSredstava:
+    """The summary vendor refuses as Anthropic did on the live call of 26.12.2026 (empty balance)."""
+    def __init__(self, *a, **kw):
+        pass
+
+    async def stream(self, msgs, ctx):
+        raise RuntimeError("400 Your credit balance is too low to access the Anthropic API.")
+        yield  # an async generator, as llm.Mozak.stream
+
+
+async def sazetak_dezurnom():
+    """The summary for the person on duty: a failure of its vendor does not keep the caller from the transfer (event
+    sazetak_pao, then prebacivanje with an empty summary); OpenAI and Gemini engines write it with their own vendor
+    (the cascade's Anthropic is not needed), a vendor refusal keeps the vendor's words."""
+    from aiohttp import web
+    from aiohttp.test_utils import TestServer
+    from receptionist import agent, sazetak
+    from receptionist.config import GEMINI_LIVE, OPENAI_RT
+    trazeno, vrati = _kes_lazni()
+    stari_mozak = sazetak.Mozak
+    sazetak.Mozak = LazniMozakBezSredstava
+    try:
+        p = poziv_ceo("K9", LazniMozak(["Razumem, odmah vas povezujem sa dežurnim lekarom. ", "[PREBACI]"]))
+        await p._odgovor(agent.Odgovor(1, "Spojite me sa dežurnim lekarom."))
+        ev = [i for i, _ in p.dogadjaji]
+        pao = next((kw for i, kw in p.dogadjaji if i == "sazetak_pao"), {})
+        pr = next((kw for i, kw in p.dogadjaji if i == "prebacivanje"), None)
+        proveri("summary vendor refuses: sazetak_pao with the vendor's words, then the transfer with an empty summary",
+                "sazetak_pao" in ev and pr is not None and pr["sazetak"] == "" and ev.index("sazetak_pao") <
+                ev.index("prebacivanje") and "credit balance" in pao.get("err", "") and pao.get("vrsta") == "RuntimeError",
+                f"{ev} {pao} {pr}")
+    finally:
+        vrati()
+        sazetak.Mozak = stari_mozak
+
+    primljeno: list = []
+
+    async def vendor(req):
+        primljeno.append((req.path, dict(req.headers), await req.json()))
+        if req.path == "/oai-pada":
+            return web.json_response({"error": {"code": "insufficient_quota", "message": "You exceeded your quota."}},
+                                     status=429)
+        if req.path.startswith("/oai"):
+            return web.json_response({"choices": [{"message": {"content": " Pacijent sa bolom u zubu. "}}]})
+        return web.json_response({"candidates": [{"content": {"parts": [{"text": "Pacijent "}, {"text": "sa otokom."}]}}]})
+    app = web.Application()
+    app.router.add_post("/{put:.*}", vendor)
+    srv = TestServer(app)
+    await srv.start_server()
+    staro = (sazetak.OPENAI_URL, sazetak.GEMINI_URL, os.environ.get("OPENAI_API_KEY"), os.environ.get("GEMINI_API_KEY"))
+    os.environ["OPENAI_API_KEY"], os.environ["GEMINI_API_KEY"] = "tajna-oai", "tajna-gem"
+    try:
+        sazetak.OPENAI_URL = str(srv.make_url("/oai"))
+        sazetak.GEMINI_URL = str(srv.make_url("/gem/")) + "{model}"
+        t_oai = await sazetak.napisi(KONFIGI["K9PO"], "user: Boli me zub.", "+381641112233")
+        t_gem = await sazetak.napisi(KONFIGI["K9PG"], "user: Boli me zub.", "+381641112233")
+        put_oai, zag_oai, telo_oai = primljeno[0]
+        put_gem, zag_gem, telo_gem = primljeno[1]
+        proveri("summary on OpenAI engines: OpenAI text model, its key, the call's words", KONFIGI["K9PO"].dvizhok ==
+                OPENAI_RT and t_oai == "Pacijent sa bolom u zubu." and telo_oai["model"] == sazetak.OPENAI_MODEL and
+                zag_oai.get("Authorization") == "Bearer tajna-oai" and "Boli me zub." in telo_oai["messages"][1]["content"],
+                f"{t_oai!r} {telo_oai}")
+        proveri("summary on Gemini Live: Gemini text model, its key, parts joined", KONFIGI["K9PG"].dvizhok == GEMINI_LIVE
+                and t_gem == "Pacijent sa otokom." and put_gem == f"/gem/{sazetak.GEMINI_MODEL}" and
+                zag_gem.get("x-goog-api-key") == "tajna-gem", f"{t_gem!r} {put_gem}")
+        sazetak.OPENAI_URL = str(srv.make_url("/oai-pada"))
+        try:
+            await sazetak.napisi(KONFIGI["K9PO"], "user: Boli me zub.", "+381641112233")
+            greska = ""
+        except RuntimeError as e:
+            greska = str(e)
+        proveri("summary vendor refusal keeps the vendor's words (insufficient_quota)",
+                greska.startswith("HTTP 429") and "insufficient_quota" in greska, greska)
+    finally:
+        sazetak.OPENAI_URL, sazetak.GEMINI_URL = staro[0], staro[1]
+        for k, v in (("OPENAI_API_KEY", staro[2]), ("GEMINI_API_KEY", staro[3])):
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        await srv.close()
 
 
 async def ime_u_tagu():
@@ -2341,7 +2424,7 @@ async def uslisan_posle_kraja():
     booking is executed, no text goes to the voice after close, the task ends within the DOVRSI_POSLE_KRAJA_S limit. A
     brain that has not finished by the limit is cancelled (outcome posle_kraja rok). A handoff to the duty person after
     hang-up is not executed."""
-    from receptionist import agent, phrase_cache
+    from receptionist import agent, phrase_cache, sazetak
 
     class Ws:
         async def send(self, x):
@@ -2469,12 +2552,12 @@ async def uslisan_posle_kraja():
                 f"{pre} {gotov} {a.task.cancelled()} {ishod}")
         # a handoff to the duty person in a heard turn after hang-up: there is nobody to hand to: event tag_posle_kraja,
         # not an action
-        stari_m = agent.Mozak
-        agent.Mozak = LazniMozakPrebaci
+        stari_m = sazetak.Mozak
+        sazetak.Mozak = LazniMozakPrebaci
         try:
             p, a, pre, gotov, posle = await zvono(["Соединяю вас ", "с дежурным врачом. ", "[PREBACI]"], 10_000, sverka=False)
         finally:
-            agent.Mozak = stari_m
+            sazetak.Mozak = stari_m
         ev = [e for e, _ in p.dogadjaji]
         proveri("call end: [PREBACI] of a heard turn after hang-up is not executed (tag_posle_kraja)",
                 pre and gotov and "tag_posle_kraja" in ev and "akcija" not in ev and "prebacivanje" not in ev, f"{ev}")
@@ -7158,6 +7241,7 @@ async def main():
     await vreme_protiv_okna()
     await protiv_kalendara()
     await goli_tag()
+    await sazetak_dezurnom()
     await ime_u_tagu()
     await latinica_mozgu()
     pravilo_broja()

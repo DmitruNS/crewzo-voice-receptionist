@@ -132,7 +132,9 @@ class Vendor:
         self.ws_setup: list[dict] = []
         app.router.add_get("/ws-gemini", self.ws)
         app.router.add_get("/{put:.*}", self.h)
+        app.router.add_post("/{put:.*}", self.h)  # the balance probe (settings._proba)
         self.srv = TestServer(app)
+        self.tela: list[tuple[str, dict]] = []
 
     async def ws(self, req):
         ws = web.WebSocketResponse()
@@ -148,6 +150,8 @@ class Vendor:
 
     async def h(self, req):
         self.zahtevi.append((req.path, dict(req.headers)))
+        if req.method == "POST":
+            self.tela.append((req.path, await req.json()))
         if req.path.startswith("/spor"):
             await asyncio.sleep(1)
         kod, telo = self.odgovori.get(req.path, (200, {}))
@@ -159,18 +163,24 @@ class Vendor:
 
 @contextlib.contextmanager
 def podmena(vendor: Vendor, putevi: dict[str, str]):
-    """_zahtev points to the fake vendor: key -> path; headers and the list check are the same as for the real one."""
-    stari, stari_ws = settings._zahtev, settings.GEMINI_WS
+    """_zahtev and _proba point to the fake vendor: key -> path (the balance probe at <path>/proba); headers, bodies
+    and the list check are the same as for the real one."""
+    stari, stara_proba, stari_ws = settings._zahtev, settings._proba, settings.GEMINI_WS
     settings.GEMINI_WS = vendor.url("/ws-gemini")
 
     def z(ime, k, model):
         _, zag, u_listi = stari(ime, k, model)
         return vendor.url(putevi[ime] + (f"/{model}" if model and u_listi is None else "")), zag, u_listi
-    settings._zahtev = z
+
+    def pr(ime, k, model):
+        if (p := stara_proba(ime, k, model)) is None:
+            return None
+        return vendor.url(putevi[ime] + "/proba"), p[1], p[2]
+    settings._zahtev, settings._proba = z, pr
     try:
         yield
     finally:
-        settings._zahtev, settings.GEMINI_WS = stari, stari_ws
+        settings._zahtev, settings._proba, settings.GEMINI_WS = stari, stara_proba, stari_ws
 
 
 @contextlib.contextmanager
@@ -285,8 +295,55 @@ async def provera_kljuca():
                 proveri(hdr.get("x-api-key") == "tajna-ANTHROPIC_API_KEY" and hdr.get("User-Agent") == "Mozilla/5.0",
                         "the key goes in the vendor header, User-Agent is set")
                 proveri(all(r_["poruka"].count("tajna") == 0 for r_ in r.values()), "the key value never appears in the reason")
+                await sredstva(v, s)
     finally:
         await v.srv.close()
+
+
+async def sredstva(v: "Vendor", s):
+    """Funds: the free check answers 200 on an account with a zero balance (live call 26.12.2026), so Anthropic, OpenAI
+    and Gemini text get one minimal paid request; ElevenLabs reports its remaining characters in the subscription."""
+    v.odgovori.update({"/el": (200, {"character_count": 10, "character_limit": 100}), "/an/claude-haiku-5-5": (200, {}),
+                       "/an/proba": (200, {}), "/oa/gpt-5.4-mini": (200, {}), "/oa/proba": (200, {}),
+                       "/ge/models/gemini-3.5-flash-lite": (200, {}), "/ge/proba": (200, {})})
+    os.environ["GEMINI_API_KEY"] = "tajna-GEMINI_API_KEY"
+    try:
+        v.tela.clear()
+        ok = [await settings.proveri_kljuc(k, m, s) for k, m in (
+            ("ANTHROPIC_API_KEY", "claude-haiku-5-5"), ("OPENAI_API_KEY", "gpt-5.4-mini"),
+            ("GEMINI_API_KEY", "models/gemini-3.5-flash-lite"), ("ELEVENLABS_API_KEY", None))]
+        tela = dict(v.tela)
+        proveri(all(x["ok"] for x in ok) and tela["/an/proba"]["max_tokens"] == 1 and
+                tela["/oa/proba"]["max_completion_tokens"] == 16 and tela["/oa/proba"]["model"] == "gpt-5.4-mini" and
+                tela["/ge/proba"]["generationConfig"]["maxOutputTokens"] == 16 and len(tela) == 3,
+                "funds: one minimal paid request each for Anthropic, OpenAI, Gemini text; ElevenLabs free", f"{ok} {tela}")
+        v.tela.clear()
+        await settings.proveri_kljuc("OPENAI_API_KEY", "gpt-realtime-2.1", s)
+        await settings.proveri_kljuc("GEMINI_API_KEY", "models/gemini-4-live", s)
+        proveri(not v.tela, "no paid probe for a realtime model (once per account) or a live Gemini model (session)",
+                str(v.tela))
+        v.odgovori["/an/proba"] = (400, {"type": "error", "error": {"type": "invalid_request_error", "message":
+                                         "Your credit balance is too low to access the Anthropic API."}})
+        v.odgovori["/oa/proba"] = (429, {"error": {"code": "insufficient_quota", "message": "You exceeded your quota."}})
+        v.odgovori["/ge/proba"] = (429, {"error": {"message": "Your prepayment credits are depleted."}})
+        v.odgovori["/el"] = (200, {"character_count": 100, "character_limit": 100})
+        bez = {k: await settings.proveri_kljuc(k, m, s) for k, m in (
+            ("ANTHROPIC_API_KEY", "claude-haiku-5-5"), ("OPENAI_API_KEY", "gpt-5.4-mini"),
+            ("GEMINI_API_KEY", "models/gemini-3.5-flash-lite"), ("ELEVENLABS_API_KEY", None))}
+        proveri(all(x["kod"] == "nema_sredstava" for x in bez.values()) and bez["ANTHROPIC_API_KEY"]["poruka"] ==
+                "The Anthropic account has run out of credits: top up the account or change the key." and
+                "characters for this billing period are used up" in bez["ELEVENLABS_API_KEY"]["poruka"] and
+                not any("tajna" in x["poruka"] for x in bez.values()),
+                "no funds (Anthropic 400 credit balance, OpenAI insufficient_quota, Google credits depleted, ElevenLabs "
+                "characters used up): nema_sredstava in words", str(bez))
+        v.odgovori["/an/proba"] = (529, {"error": {"type": "overloaded_error"}})
+        v.odgovori["/oa/proba"] = (401, {})
+        x, y = (await settings.proveri_kljuc("ANTHROPIC_API_KEY", "claude-haiku-5-5", s),
+                await settings.proveri_kljuc("OPENAI_API_KEY", "gpt-5.4-mini", s))
+        proveri(x["kod"] == "provera_nedostupna" and "balance (HTTP 529)" in x["poruka"] and y["kod"] == "kljuc_odbijen",
+                "probe overloaded: provera_nedostupna; probe 401: kljuc_odbijen", f"{x} {y}")
+    finally:
+        os.environ.pop("GEMINI_API_KEY", None)
 
 
 async def gemini_sesija_i_zamena():
@@ -362,7 +419,9 @@ async def cuvanje_i_dostupnost():
             proveri(kod == "nema_kljuca" and poruka.startswith("Not saved: No Google Gemini key")
                     and open(p, "rb").read() == b, "an engine without a key is not saved, the file is byte for byte the same",
                     str(kod))
-            proveri(len(v.zahtevi) - pre == 2, "all keys of the engine were checked (ElevenLabs, Anthropic; Gemini without a request)",
+            proveri(len(v.zahtevi) - pre == 1 and not any(z[0].startswith("/an") for z in v.zahtevi[pre:]),
+                    "all keys of the engine were checked (ElevenLabs; Gemini without a request; no Anthropic: the summary "
+                    "for the person on duty is written by Gemini itself)",
                     str(v.zahtevi[pre:]))
             v.odgovori["/an/claude-haiku-5-5"] = (401, {})
             try:

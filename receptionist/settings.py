@@ -12,9 +12,11 @@ not change the running call, the next call runs on the new engine; an explicit `
 Availability of the variants per keys (`dostupnost`) is cached for KES_S: opening the page does not poll the vendors
 every time; "check again" (osvezi) is allowed no more often than KES_MIN_S; a result with a refusal lives only
 KES_MIN_S (once the key is restored, the next page open sees it). Saving checks the value (engine and model from the
-list, the configuration can be built) and the vendor keys of the engine with a request that costs nothing (a model list
-or model card, the ElevenLabs subscription): no key, a vendor refusal, a model that the key does not have, or a check
-that could not be done all give a refusal with a reason in words, and the file stays unchanged. The write is atomic
+list, the configuration can be built) and the vendor keys of the engine: a free request (a model list or model card, the
+ElevenLabs subscription with its remaining characters), then, for Anthropic, OpenAI and Gemini text, one minimal paid
+request (a fraction of a cent) because only it shows an account without funds: no key, a vendor refusal, a model that
+the key does not have, no funds, or a check that could not be done all give a refusal with a reason in words, and the
+file stays unchanged. The write is atomic
 (temporary file in the same directory, fsync, chmod 600, os.replace). Key values are never printed.
 
 Command:
@@ -34,7 +36,7 @@ from dataclasses import dataclass
 
 import aiohttp
 
-from . import fast_model, gemini_live, keys
+from . import fast_model, gemini_live, keys, sazetak
 from .config import GEMINI_LIVE, KASKADA, KONFIGI, OPENAI_POLU, OPENAI_RT, Konfig
 
 PUT = os.path.join(os.path.expanduser("~"), ".config", "crewzo-receptionist", "settings.json")
@@ -75,14 +77,16 @@ _K10P, _BRZA = KONFIGI["K10P"], fast_model.MODELI[KONFIGI["K10P"].brza_model]
 VARIJANTE: dict[str, Varijanta] = {v.dvizhok: v for v in (
     Varijanta(KASKADA, "Cascade: ElevenLabs hearing and voice, Claude brain", "K10P", "model", (_K10P.model,),
               OPSTI + (("ANTHROPIC_API_KEY", "*"), (_BRZA[3], _BRZA[2]))),
+    # the summary for the person on duty is written by the engine's own vendor (sazetak.py): its text model is checked
+    # with the engine model, and the cascade's Anthropic key is not needed
     Varijanta(OPENAI_RT, "OpenAI Realtime: speech to speech", "K9PO", "rt_model",
               (KONFIGI["K9PO"].rt_model, KONFIGI["K9PO2"].rt_model),
-              OPSTI + (("ANTHROPIC_API_KEY", KONFIGI["K9PO"].model), ("OPENAI_API_KEY", "*"))),
+              OPSTI + (("OPENAI_API_KEY", "*"), ("OPENAI_API_KEY", sazetak.OPENAI_MODEL))),
     Varijanta(OPENAI_POLU, "OpenAI half: OpenAI hearing and brain, ElevenLabs voice", "K9PH", "rt_model",
               (KONFIGI["K9PH"].rt_model,),
-              OPSTI + (("ANTHROPIC_API_KEY", KONFIGI["K9PH"].model), ("OPENAI_API_KEY", "*"))),
+              OPSTI + (("OPENAI_API_KEY", "*"), ("OPENAI_API_KEY", sazetak.OPENAI_MODEL))),
     Varijanta(GEMINI_LIVE, "Gemini Live: speech to speech", "K9PG", "gem_model", (KONFIGI["K9PG"].gem_model,),
-              OPSTI + (("ANTHROPIC_API_KEY", KONFIGI["K9PG"].model), ("GEMINI_API_KEY", "*"))),
+              OPSTI + (("GEMINI_API_KEY", "*"), ("GEMINI_API_KEY", sazetak.GEMINI_MODEL))),
 )}
 PODRAZUMEVANO = {"dvizhok": KASKADA, "model": VARIJANTE[KASKADA].modeli[0]}
 
@@ -159,7 +163,7 @@ def procitaj(p: str | None = None) -> tuple[dict, dict]:
 
 def _zahtev(ime: str, k: str, model: str | None) -> tuple[str, dict, str | None]:
     """(url, headers, model id that must be in the model list, or None to look only at the response code).
-    Read only: model lists and cards, the subscription; nothing is spent."""
+    Read only: model lists and cards, the subscription; nothing is spent (the balance is _proba)."""
     if ime == "ELEVENLABS_API_KEY":
         return "https://api.elevenlabs.io/v1/user/subscription", {"xi-api-key": k}, None
     if ime == "ANTHROPIC_API_KEY":
@@ -174,6 +178,37 @@ def _zahtev(ime: str, k: str, model: str | None) -> tuple[str, dict, str | None]
     if ime == "GROQ_API_KEY":  # Groq model ids contain "/" ("qwen/..."), so check against the list
         return "https://api.groq.com/openai/v1/models", {"Authorization": f"Bearer {k}"}, model
     raise ValueError(f"nepoznat kljuc {ime}")
+
+
+PROBA_TEKST = "OK"
+
+
+def _proba(ime: str, k: str, model: str | None) -> tuple[str, dict, dict] | None:
+    """(url, headers, json) of the smallest paid request (a one-word prompt, at most 16 tokens out, a fraction of a
+    cent) that only an account with funds answers, or None where the free check already says it. A model list or card
+    answers 200 on an account with a zero balance: on the live call of 26.12.2026 the check said "the key works" and
+    the first Anthropic request of the call got 400 "Your credit balance is too low". ElevenLabs reports its remaining
+    characters for free (the subscription), a live Gemini model is opened as a session (_gemini_otvara)."""
+    if ime == "ANTHROPIC_API_KEY" and model:
+        return ("https://api.anthropic.com/v1/messages", {"x-api-key": k, "anthropic-version": "2023-06-01"},
+                {"model": model, "max_tokens": 1, "messages": [{"role": "user", "content": PROBA_TEKST}]})
+    if ime == "OPENAI_API_KEY" and model == sazetak.OPENAI_MODEL:
+        # once per account: the realtime models share its balance; 1 token out is refused as "limit reached", 16 is not
+        return (sazetak.OPENAI_URL, {"Authorization": f"Bearer {k}"},
+                {"model": model, "max_completion_tokens": 16, "reasoning_effort": "none",
+                 "messages": [{"role": "user", "content": PROBA_TEKST}]})
+    if ime == "GEMINI_API_KEY" and model and "live" not in model:
+        return (sazetak.GEMINI_URL.format(model=model), {"x-goog-api-key": k},
+                {"contents": [{"role": "user", "parts": [{"text": PROBA_TEKST}]}],
+                 "generationConfig": {"maxOutputTokens": 16}})
+    return None
+
+
+def _bez_sredstava(telo) -> bool:
+    """The vendor's words for an account without funds: Anthropic "credit balance is too low" (seen live), OpenAI
+    insufficient_quota, Google "credits are depleted" (seen on the live Gemini session)."""
+    t = json.dumps(telo).lower() if not isinstance(telo, str) else telo.lower()
+    return "credit balance" in t or "insufficient_quota" in t or "credits are depleted" in t
 
 
 async def _kljuc_nevazeci(odg: aiohttp.ClientResponse) -> bool:
@@ -212,8 +247,9 @@ async def _gemini_otvara(k: str, model: str, sesija: aiohttp.ClientSession) -> t
 
 
 async def proveri_kljuc(ime: str, model: str | None, sesija: aiohttp.ClientSession) -> dict:
-    """{"kljuc", "model", "ok", "kod", "poruka"}: the key is set, the vendor accepts it and has the model. Costs
-    nothing."""
+    """{"kljuc", "model", "ok", "kod", "poruka"}: the key is set, the vendor accepts it, has the model and the account
+    has funds. The funds take one minimal paid request for Anthropic, OpenAI and Gemini text (_proba); the result is
+    cached (dostupnost), so a page open does not repeat it."""
     r = {"kljuc": ime, "model": model}
     vendor = VENDOR.get(ime, ime)
     try:
@@ -234,8 +270,29 @@ async def proveri_kljuc(ime: str, model: str | None, sesija: aiohttp.ClientSessi
             if odg.status != 200:
                 return {**r, "ok": False, "kod": "provera_nedostupna",
                         "poruka": f"Could not check the {vendor} key (HTTP {odg.status}), try again later."}
-            if u_listi and u_listi not in {m.get("id") for m in (await odg.json()).get("data", [])}:
+            telo = await odg.json(content_type=None)
+            if u_listi and u_listi not in {m.get("id") for m in telo.get("data", [])}:
                 return {**r, "ok": False, "kod": "model_nedostupan", "poruka": f"The {vendor} key has no model {u_listi}."}
+            if ime == "ELEVENLABS_API_KEY" and isinstance(telo, dict) and \
+                    (telo.get("character_count") or 0) >= (telo.get("character_limit") or float("inf")):
+                return {**r, "ok": False, "kod": "nema_sredstava",
+                        "poruka": "ElevenLabs characters for this billing period are used up: upgrade the plan, wait "
+                                  "for the next period or change the key."}
+        if (proba := _proba(ime, k, model)) is not None:
+            url, zag, telo = proba
+            async with sesija.post(url, headers={**zag, "User-Agent": "Mozilla/5.0"}, json=telo,
+                                   timeout=aiohttp.ClientTimeout(total=PROVERA_ROK_S)) as odg:
+                if odg.status != 200:
+                    odgovor = await odg.text()
+                    if _bez_sredstava(odgovor):
+                        return {**r, "ok": False, "kod": "nema_sredstava",
+                                "poruka": f"The {vendor} account has run out of credits: top up the account or change "
+                                          f"the key."}
+                    if odg.status in (401, 403):
+                        return {**r, "ok": False, "kod": "kljuc_odbijen",
+                                "poruka": f"{vendor} does not accept the key (HTTP {odg.status})."}
+                    return {**r, "ok": False, "kod": "provera_nedostupna",
+                            "poruka": f"Could not check the {vendor} balance (HTTP {odg.status}), try again later."}
         if ime == "GEMINI_API_KEY" and model and "live" in model and (los := await _gemini_otvara(k, model, sesija)):
             return {**r, "ok": False, "kod": los[0], "poruka": los[1]}
     except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:

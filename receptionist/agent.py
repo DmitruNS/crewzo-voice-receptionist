@@ -27,12 +27,12 @@ import torch
 import websockets
 from silero_vad import load_silero_vad
 
-from . import audio, numbers, fast_model, engine, phrase_cache, keys, settings, policy, profile, first_phrase, recording
+from . import (audio, numbers, fast_model, engine, phrase_cache, keys, settings, policy, profile, first_phrase, recording,
+               sazetak)
 # noqa: F401 - re-export: agent.otkaz_pozivaoca
 from .recording_consent import _PREDMET, ne_snimam_govor, otkaz_pozivaoca
 from .wer import norm
 from .config import DOVRSI_POSLE_KRAJA_S, KONFIGI, Konfig
-from .llm import Mozak
 from .stt_scribe import ZATVOREN, ScribeRT
 
 SILENCE = b"\xff" * audio.FRAME
@@ -660,7 +660,7 @@ class Poziv:
         self.baza = profile.BAZA
         profile.FIRMA.set(self.baza)
         # call voice engine (receptionist/engine.py): the turn speech and the audio output; the rules stay here. The
-        # engine and the fast model take vendor keys at creation (llm.Mozak, fast_model.Veza): a missing key or an
+        # engine and the fast model take vendor keys at creation (engine.Kaskada's llm.Mozak, fast_model.Veza): a missing key or an
         # unreadable key file is kept as a failure that sounds like a start failure (pokreni), rather than silently
         # breaking the call before the first event
         self.dvizhok: engine.Dvizhok | None = None
@@ -2104,16 +2104,19 @@ class Poziv:
             return
         await self.ev("akcija", seq=o.seq, tag=tag)
         if kind == "PREBACI":
-            # warm transfer: a brief summary for the on-call doctor as a separate brain call, then the bridge
+            # warm transfer: a brief summary for the on-call doctor by the vendor of the call's engine, then the bridge.
+            # The summary only helps the doctor: its failure (key, balance, network, deadline) transfers with an empty
+            # one. Live call 26.12.2026: the summary call failed, prebacivanje never came and the caller stayed in
+            # silence after "prebacujem vas"
             t0 = time.monotonic()
-            sazetak = ""
-            m = Mozak("Napiši jednu rečenicu (do 20 reči) za dežurnog lekara: ko zove i zašto. Bez uvoda.",
-                      model=self.k.model, cache=False, max_tokens=80)
             razgovor = "\n".join(f"{x['role']}: {x['content']}" for x in self.history[-8:])
-            async for kind2, piece, _ in m.stream([{"role": "user", "content": razgovor}], f"Pozivalac: {self.tel}"):
-                if kind2 == "text":
-                    sazetak += piece
-            await self.ev("prebacivanje", seq=o.seq, dezurni=profile.DEZURNI, sazetak=sazetak.strip(),
+            try:
+                tekst = await asyncio.wait_for(sazetak.napisi(self.k, razgovor, self.tel), sazetak.ROK_S)
+            except Exception as e:  # noqa: BLE001 - any summary failure must not keep the caller from the doctor
+                tekst = ""
+                await self.ev("sazetak_pao", seq=o.seq, dvizhok=self.k.dvizhok, vrsta=type(e).__name__,
+                              err=keys.skrij(str(e))[:300])
+            await self.ev("prebacivanje", seq=o.seq, dezurni=profile.DEZURNI, sazetak=tekst,
                           ms=round((time.monotonic() - t0) * 1000))
         elif kind == "SPAM":
             await self.ev("kraj_spam", seq=o.seq)

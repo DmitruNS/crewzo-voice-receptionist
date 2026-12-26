@@ -60,7 +60,8 @@ flowchart LR
 | `receptionist/profile.py` | Business profile: clinic data, price list, doctors, calendar, rules for the model |
 | `receptionist/phrase_cache.py` | Pre-synthesised fixed phrases (greeting, policy answers) for instant playback |
 | `receptionist/recording.py`, `recording_consent.py` | Call recording and the caller's right to stop it |
-| `receptionist/settings.py` | Owner settings: engine and model, key checks without spending, atomic writes |
+| `receptionist/settings.py` | Owner settings: engine and model, key and balance checks, atomic writes |
+| `receptionist/sazetak.py` | One-sentence summary for the person on duty at a transfer, by the call engine's own vendor; its failure transfers with an empty one |
 | `receptionist/web_phone.py` | Browser phone: a web page with a microphone that streams mu-law frames to the agent |
 | `receptionist/twilio_bridge.py` | Phone number: Twilio Media Streams to the agent, barge-in, transfer to a person |
 | `receptionist/call_bridge.py` | The agent side of a live call shared by both bridges: recording, call log, failures |
@@ -86,7 +87,7 @@ API keys are read from environment variables, or from a key file `~/.config/crew
 | Variable | Used for |
 |---|---|
 | `ELEVENLABS_API_KEY` | Speech recognition and the agent's voice (all engines) |
-| `ANTHROPIC_API_KEY` | The cascade's language model; the short summary handed to the person on duty |
+| `ANTHROPIC_API_KEY` | The cascade's language model and, on the cascade, the short summary handed to the person on duty (OpenAI and Gemini engines write it with their own key, `receptionist/sazetak.py`) |
 | `OPENAI_API_KEY` | Optional: OpenAI Realtime engines |
 | `GEMINI_API_KEY` | Optional: Gemini Live engine |
 | `GROQ_API_KEY` | Optional: fast first-phrase model (configuration `K10P`) |
@@ -94,7 +95,7 @@ API keys are read from environment variables, or from a key file `~/.config/crew
 | `TWILIO_ACCOUNT_SID`, `TWILIO_NUMBER_SID` | Optional: `run_twilio.sh` points the number's webhook at the tunnel |
 | `TWILIO_API_KEY_SID`, `TWILIO_API_KEY_SECRET`, `TWILIO_TWIML_APP_SID` | On-call browser page only (with `TWILIO_ACCOUNT_SID`): signs its 10-minute access tokens |
 
-Check which engines your keys allow, without spending anything:
+Check which engines your keys allow (the balance of Anthropic, OpenAI and Gemini is checked with one minimal request, a fraction of a cent; a model list alone answers yes on an empty account):
 
 ```bash
 .venv/bin/python -m receptionist.settings
