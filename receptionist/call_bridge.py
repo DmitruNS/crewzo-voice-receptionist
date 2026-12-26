@@ -61,7 +61,8 @@ def razlog_recima(err: str) -> str:
         return "the vendor refused: limit or quota exhausted"
     if "connectionclosed" in e:
         return "the vendor closed the connection"
-    if any(x in e for x in ("timeout", "gaierror", "name resolution", "refused", "oserror", "connecterror", "unreachable")):
+    if any(x in e for x in ("timeout", "gaierror", "name resolution", "refused", "oserror", "connecterror",
+                            "unreachable")):
         return "no connection to the vendor"
     return "the vendor returned an error"
 

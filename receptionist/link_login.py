@@ -30,7 +30,8 @@ class UlazPoLinku:
     string of the cookie HMAC (cookies of different pages never match each other) and the hop page."""
 
     def __init__(self, env: str, parametar: str, kolacic: str, svrha: bytes, strana_ulaza: str):
-        self.env, self.parametar, self.kolacic, self.svrha, self.strana_ulaza = env, parametar, kolacic, svrha, strana_ulaza
+        self.env, self.parametar, self.kolacic = env, parametar, kolacic
+        self.svrha, self.strana_ulaza = svrha, strana_ulaza
 
     def _tajna(self) -> str:
         return os.environ.get(self.env, "")

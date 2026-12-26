@@ -20,8 +20,8 @@ The person on duty (`--dezurni`) is a phone number (E.164, `<Dial>+1...</Dial>`)
 (`<Dial><Client>identity</Client></Dial>`, Twilio Voice JavaScript SDK). In the browser mode the bridge also serves the
 on-call page, signed in by its own secret link (receptionist/link_login.py, SEKRETAR_DEZURNI_KLJUC):
 - GET /dezurni?d=<secret>: sign-in (cookie, hop page); GET /dezurni: the page (assets/duty.html);
-- GET /dezurni/token: a Twilio Access Token for the page, valid TOKEN_S seconds, with a Voice grant for incoming calls to
-  the identity (the page refreshes it before it expires); signed with an API key (TWILIO_API_KEY_SID and
+- GET /dezurni/token: a Twilio Access Token for the page, valid TOKEN_S seconds, with a Voice grant for incoming calls
+  to the identity (the page refreshes it before it expires); signed with an API key (TWILIO_API_KEY_SID and
   TWILIO_API_KEY_SECRET) of TWILIO_ACCOUNT_SID, and carrying TWILIO_TWIML_APP_SID, which Twilio requires in every Voice
   SDK token (the page makes no outgoing calls);
 - GET /dezurni/sdk.js: the SDK file shipped in the repository (assets/vendor, version and license next to it).
@@ -32,10 +32,11 @@ POSLE_ZVUKA_S seconds. That is how "I am connecting you with the doctor on duty"
 hangs up are heard in full.
 
 The Twilio secrets come from the environment or the key file (receptionist/keys.py): TWILIO_AUTH_TOKEN checks webhook
-signatures, the API key signs the on-call page tokens; the bridge makes no Twilio API calls. Calls are recorded and logged by receptionist/call_bridge.py.
+signatures, the API key signs the on-call page tokens; the bridge makes no Twilio API calls. Calls are recorded and
+logged by receptionist/call_bridge.py.
 
-Start: `./run_twilio.sh [configuration]` (agent, bridge and tunnel), then point the number's voice webhook to the
-printed address.
+Start: `./run_twilio.sh <on duty> [configuration]` (agent, bridge and tunnel), then point the number's voice webhook
+to the printed address.
 """
 import argparse
 import asyncio
@@ -284,7 +285,8 @@ def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, ma
         if zauzeto.locked():
             return twiml('<Reject reason="busy"/>')
         sid, od = p.get("CallSid", [""])[0], p.get("From", [""])[0]
-        return twiml(f"<Connect action={quoteattr(javni + '/twilio/posle')}><Stream url={quoteattr(wss + '/twilio/media')}>"
+        return twiml(f"<Connect action={quoteattr(javni + '/twilio/posle')}>"
+                     f"<Stream url={quoteattr(wss + '/twilio/media')}>"
                      f'<Parameter name="k" value={quoteattr(token_poziva(tajna, sid))}/>'
                      f'<Parameter name="from" value={quoteattr(od)}/></Stream></Connect>')
 

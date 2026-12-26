@@ -7,15 +7,16 @@ stay on the bench machine.
 
 Access: the caller link with a secret `?k=<SEKRETAR_TELEFON_KLJUC>` (at least 128 bits, constant-time comparison);
 without it the page and the ws answer 403. Settings use a separate owner link `/nastavke?n=<SEKRETAR_NASTAVKE_KLJUC>`
-(its own secret, its own key file; the sign-in is receptionist/link_login.py): the call secret does not open them (403), and a caller can neither see nor change
-the settings (the bridge is exposed through a tunnel, and the caller receives the call link). The owner link is only a
-sign-in: the bridge sets the cookie `__Host-sekretar_vlasnik` (HMAC of the secret, HttpOnly, Secure, SameSite=Strict)
-and answers 200 with the page `assets/settings_login.html`, which itself navigates to /nastavke without the parameter
-(not a 303: in a redirect chain started by a click on a foreign site the browser does not send a Strict cookie); after
-that the page and /nastavke/stanje check only the cookie (the secret travels in one sign-in request and never in request
-addresses, tab history or Referer). The bridge has no other paths (404). One call at a time, at most `--max-min` minutes
-long. Every request is logged as a line in `<out>/pristup.log` (time, path, code, address, browser; the secret is not
-logged). Through an https tunnel the page opens from a phone (getUserMedia requires https or localhost).
+(its own secret, its own key file; the sign-in is receptionist/link_login.py): the call secret does not open them (403),
+and a caller can neither see nor change the settings (the bridge is exposed through a tunnel, and the caller receives
+the call link). The owner link is only a sign-in: the bridge sets the cookie `__Host-sekretar_vlasnik` (HMAC of the
+secret, HttpOnly, Secure, SameSite=Strict) and answers 200 with the page `assets/settings_login.html`, which itself
+navigates to /nastavke without the parameter (not a 303: in a redirect chain started by a click on a foreign site the
+browser does not send a Strict cookie); after that the page and /nastavke/stanje check only the cookie (the secret
+travels in one sign-in request and never in request addresses, tab history or Referer). The bridge has no other paths
+(404). One call at a time, at most `--max-min` minutes long. Every request is logged as a line in `<out>/pristup.log`
+(time, path, code, address, browser; the secret is not logged). Through an https tunnel the page opens from a phone
+(getUserMedia requires https or localhost).
 
 Call engine: an explicit `--konfig` (a bench configuration) or, without it, the deployment setting from
 `receptionist/settings.py`, read at the start of each call (an edit in the middle of a call does not change the running

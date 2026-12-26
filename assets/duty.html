@@ -13,12 +13,14 @@
                                                 --line: rgba(255,255,255,.1); } }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
-         font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg);
+         font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+         color: var(--fg); background: var(--bg);
          padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
   h1 { font-size: 22px; font-weight: 600; margin: 8px 0 4px; text-align: center; }
   .podnaslov { color: var(--muted); text-align: center; margin: 0 0 28px; max-width: 420px; }
   .kartica { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-             padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+             padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px;
+             text-align: center; }
   #stanje { font-size: 20px; font-weight: 600; margin: 0; }
   #detalj { color: var(--muted); margin: 0; min-height: 1.45em; font-variant-numeric: tabular-nums; }
   #broj { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; letter-spacing: .01em; }
@@ -45,24 +47,35 @@
 <h1>Osmeh dental clinic: on-call line</h1>
 <p class="podnaslov">Calls the receptionist transfers to the doctor on duty ring here.</p>
 <main class="kartica" id="kartica" data-stanje="mirovanje">
-  <p id="stanje" role="status" aria-live="polite"><span class="tacka" aria-hidden="true"></span><span id="stanje-tekst">Not receiving calls</span></p>
+  <p id="stanje" role="status" aria-live="polite">
+    <span class="tacka" aria-hidden="true"></span><span id="stanje-tekst">Not receiving calls</span>
+  </p>
   <p id="broj" hidden></p>
   <p id="detalj">Press the button to start receiving transferred calls.</p>
-  <div class="dugmad" id="dugmad-mirovanje"><button class="glavno" id="pokreni" type="button">Start receiving calls</button></div>
+  <div class="dugmad" id="dugmad-mirovanje">
+    <button class="glavno" id="pokreni" type="button">Start receiving calls</button>
+  </div>
   <div class="dugmad" id="dugmad-poziv" hidden>
     <button class="opasno" id="odbij" type="button">Decline</button>
     <button class="glavno" id="javi" type="button">Answer</button>
   </div>
-  <div class="dugmad" id="dugmad-razgovor" hidden><button class="opasno" id="spusti" type="button">Hang up</button></div>
-  <div class="dugmad" id="dugmad-spreman" hidden><button class="sporedno" id="zaustavi" type="button">Stop receiving calls</button></div>
+  <div class="dugmad" id="dugmad-razgovor" hidden>
+    <button class="opasno" id="spusti" type="button">Hang up</button>
+  </div>
+  <div class="dugmad" id="dugmad-spreman" hidden>
+    <button class="sporedno" id="zaustavi" type="button">Stop receiving calls</button>
+  </div>
 </main>
-<p class="savet">Keep this tab open while you are on duty. The first answer asks for the microphone. Headphones are better.</p>
+<p class="savet">
+  Keep this tab open while you are on duty. The first answer asks for the microphone. Headphones are better.
+</p>
 <script src="/dezurni/sdk.js"></script>
 <script>
 "use strict";
-// The on-call page of the Twilio bridge (receptionist/twilio_bridge.py): a Twilio Voice JavaScript SDK Device registered
-// for the identity of --dezurni client:<identity>. The bridge answers a transfer with <Dial><Client>, Twilio rings this
-// Device. The token comes from /dezurni/token (sign-in cookie) and is renewed before it expires (tokenWillExpire).
+// The on-call page of the Twilio bridge (receptionist/twilio_bridge.py): a Twilio Voice JavaScript SDK Device
+// registered for the identity of --dezurni client:<identity>. The bridge answers a transfer with <Dial><Client>,
+// Twilio rings this Device. The token comes from /dezurni/token (sign-in cookie) and is renewed before it expires
+// (tokenWillExpire).
 const $ = (id) => document.getElementById(id);
 const NASLOV = document.title;
 let device = null, poziv = null, tajmer = null;

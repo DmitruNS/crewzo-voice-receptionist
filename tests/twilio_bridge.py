@@ -33,12 +33,12 @@ API = {"TWILIO_ACCOUNT_SID": "AC" + "a" * 32, "TWILIO_API_KEY_SID": "SK" + "b" *
        "TWILIO_TWIML_APP_SID": "AP" + "c" * 32}
 # twilio-python 9.14.1 (PyJWT 2.15.1) with time.time() = 1767225600: AccessToken(API account, key sid, secret,
 # identity="dezurni", ttl=600) + VoiceGrant(incoming_allow=True, outgoing_application_sid=API app sid)
-TOKEN_VEKTOR = ("eyJhbGciOiJIUzI1NiIsImN0eSI6InR3aWxpby1mcGE7dj0xIiwidHlwIjoiSldUIn0.eyJqdGkiOiJTS2JiYmJiYmJiYmJiYmJiYmJ"
-                "iYmJiYmJiYmJiYmJiYmJiLTE3NjcyMjU2MDAiLCJncmFudHMiOnsidm9pY2UiOnsiaW5jb21pbmciOnsiYWxsb3ciOnRydWV9LCJvdX"
-                "Rnb2luZyI6eyJhcHBsaWNhdGlvbl9zaWQiOiJBUGNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjIn19LCJpZGVudGl0eSI6"
-                "ImRlenVybmkifSwiaXNzIjoiU0tiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYiIsImV4cCI6MTc2NzIyNjIwMCwibmJmIj"
-                "oxNzY3MjI1NjAwLCJzdWIiOiJBQ2FhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0.XLVbrQOUeLbq5DgBidUGrgbkZQAtt"
-                "Jfs1YMTL7F-70w")
+TOKEN_VEKTOR = ("eyJhbGciOiJIUzI1NiIsImN0eSI6InR3aWxpby1mcGE7dj0xIiwidHlwIjoiSldUIn0.eyJqdGkiOiJTS2JiYmJiYmJiYmJi"
+                "YmJiYmJiYmJiYmJiYmJiYmJiYmJiLTE3NjcyMjU2MDAiLCJncmFudHMiOnsidm9pY2UiOnsiaW5jb21pbmciOnsiYWxsb3ci"
+                "OnRydWV9LCJvdXRnb2luZyI6eyJhcHBsaWNhdGlvbl9zaWQiOiJBUGNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2Nj"
+                "In19LCJpZGVudGl0eSI6ImRlenVybmkifSwiaXNzIjoiU0tiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYiIsImV4"
+                "cCI6MTc2NzIyNjIwMCwibmJmIjoxNzY3MjI1NjAwLCJzdWIiOiJBQ2FhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh"
+                "In0.XLVbrQOUeLbq5DgBidUGrgbkZQAttJfs1YMTL7F-70w")
 greske: list[str] = []
 
 
@@ -162,7 +162,8 @@ async def pristup():
             proveri(r.status == 200 and r.content_type == "text/xml"
                     and f'<Connect action="{JAVNI}/twilio/posle">' in telo
                     and '<Stream url="wss://bridge.example.test/twilio/media">' in telo
-                    and '<Parameter name="from" value="+381641112233"/>' in telo, "signed webhook: Connect/Stream TwiML",
+                    and '<Parameter name="from" value="+381641112233"/>' in telo,
+                    "signed webhook: Connect/Stream TwiML",
                     telo)
             r = await c.post("/twilio/posle", data={"CallSid": "CA1"})
             proveri(r.status == 403, "connect action without a signature: 403")
@@ -209,7 +210,8 @@ async def poziv():
             await media(ws, ton[400:])
             await asyncio.wait_for(slusalac, 10)
             proveri(len(primljeno) == 4 and b"".join(primljeno) == ton,
-                    "the agent gets 160-byte frames, byte for byte what the caller sent", str([len(f) for f in primljeno]))
+                    "the agent gets 160-byte frames, byte for byte what the caller sent",
+                    str([len(f) for f in primljeno]))
             proveri(start and start[0]["telefon"] == "+381641112233" and start[0].get("konfig") == "K10P",
                     "the agent start carries the caller number and the configuration", str(start))
             mediji = [base64.b64decode(d["media"]["payload"]) for d in nazad if d["event"] == "media"]
@@ -378,8 +380,9 @@ def jwt_delovi(t: str) -> tuple[dict, dict]:
 
 
 def token_i_cilj():
-    t = twilio_bridge.pristupni_token(API["TWILIO_ACCOUNT_SID"], API["TWILIO_API_KEY_SID"], API["TWILIO_API_KEY_SECRET"],
-                                      API["TWILIO_TWIML_APP_SID"], "dezurni", 600, 1767225600)
+    t = twilio_bridge.pristupni_token(API["TWILIO_ACCOUNT_SID"], API["TWILIO_API_KEY_SID"],
+                                      API["TWILIO_API_KEY_SECRET"], API["TWILIO_TWIML_APP_SID"], "dezurni", 600,
+                                      1767225600)
     proveri(t == TOKEN_VEKTOR, "access token: byte for byte the token of twilio-python AccessToken + VoiceGrant", t)
     proveri(twilio_bridge.dezurni_cilj(KLIJENT) == KLIJENT and twilio_bridge.dezurni_cilj("+1 202 555 0143") == DEZURNI,
             "--dezurni: client:<identity> kept, a number normalized to E.164")
@@ -395,7 +398,8 @@ def token_i_cilj():
             "on-call cookie: its own name and value, never the owner-settings cookie even for the same secret")
     del os.environ["SEKRETAR_NASTAVKE_KLJUC"]
     proveri(twilio_bridge.dial(KLIJENT) == "<Dial><Client>dezurni_osmeh</Client></Dial>"
-            and twilio_bridge.dial(DEZURNI) == f"<Dial>{DEZURNI}</Dial>", "Dial: <Client> for a browser, a number as is")
+            and twilio_bridge.dial(DEZURNI) == f"<Dial>{DEZURNI}</Dial>",
+            "Dial: <Client> for a browser, a number as is")
 
 
 async def prebacivanje_na(c: TestClient, sid: str, skript_srv) -> list:
@@ -425,6 +429,7 @@ async def klijent():
             proveri(await posle(c, sid) == '<?xml version="1.0" encoding="UTF-8"?><Response><Dial><Client>dezurni_osmeh'
                     "</Client></Dial></Response>", "client mode: the transfer is <Dial><Client> to the identity")
             kol = twilio_bridge.DEZURNI_ULAZ.kolacic
+            tudja = f"__Host-sekretar_vlasnik={twilio_bridge.DEZURNI_ULAZ.vrednost().decode()}"
             for opis, put, zag in (("without the cookie", "/dezurni", {}),
                                    ("token without the cookie", "/dezurni/token", {}),
                                    ("wrong link secret", "/dezurni?d=" + "x" * 32, {}),
@@ -432,7 +437,7 @@ async def klijent():
                                     {"User-Agent": "TelegramBot (like TwitterBot)"}),
                                    ("token with a forged cookie", "/dezurni/token", {"Cookie": f"{kol}={'0' * 64}"}),
                                    ("token with the owner-settings cookie name", "/dezurni/token",
-                                    {"Cookie": f"__Host-sekretar_vlasnik={twilio_bridge.DEZURNI_ULAZ.vrednost().decode()}"})):
+                                    {"Cookie": tudja})):
                 r = await c.get(put, headers=zag, allow_redirects=False)
                 proveri(r.status == 403, f"on-call page, {opis}: 403", str(r.status))
             r = await c.get("/dezurni?d=" + DEZURNI_KLJUC, allow_redirects=False)
@@ -441,7 +446,8 @@ async def klijent():
             proveri(r.status == 200 and k is not None and k["httponly"] and k["secure"] and k["samesite"] == "Strict"
                     and 'location.replace("/dezurni")' in telo and DEZURNI_KLJUC not in telo
                     and DEZURNI_KLJUC not in k.value,
-                    "on-call sign-in: 200, a Strict HttpOnly cookie that is not the secret, the page moves on without it",
+                    "on-call sign-in: 200, a Strict HttpOnly cookie that is not the secret, the page moves on "
+                    "without it",
                     str(r.status))
             c.session.cookie_jar.clear()
             zag = {"Cookie": f"{kol}={k.value}"}
@@ -461,7 +467,8 @@ async def klijent():
                                              "identity": "dezurni_osmeh"}
                     and telo_t["iss"] == API["TWILIO_API_KEY_SID"] and telo_t["sub"] == API["TWILIO_ACCOUNT_SID"]
                     and telo_t["exp"] - telo_t["nbf"] == twilio_bridge.TOKEN_S == 600 and potpis_t == ocekivan,
-                    "on-call token: identity of --dezurni, incoming allowed, 10 minutes, signed with the API key secret",
+                    "on-call token: identity of --dezurni, incoming allowed, 10 minutes, signed with the API key "
+                    "secret",
                     json.dumps(telo_t))
             r = await c.get("/dezurni/sdk.js")
             proveri(r.status == 200 and await r.read() == open(twilio_bridge.SDK, "rb").read()

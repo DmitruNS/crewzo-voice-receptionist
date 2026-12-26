@@ -52,7 +52,8 @@ curl -s -o /dev/null "http://127.0.0.1:$BPORT/" 2>/dev/null \
   || { echo "the bridge did not start:" >&2; tail -20 "$OUT/twilio_bridge.log" >&2; exit 5; }
 if [ -n "${TWILIO_ACCOUNT_SID:-}" ] && [ -n "${TWILIO_NUMBER_SID:-}" ]; then
   # the auth token goes to curl through a config on stdin: it never appears in the process list
-  "$PY" -c 'from receptionist import keys; import sys; print("user = \"" + sys.argv[1] + ":" + keys.get("TWILIO_AUTH_TOKEN") + "\"")' \
+  "$PY" -c 'from receptionist import keys; import sys
+print("user = \"" + sys.argv[1] + ":" + keys.get("TWILIO_AUTH_TOKEN") + "\"")' \
     "$TWILIO_ACCOUNT_SID" | curl -sS -f -K - -o /dev/null \
     "https://api.twilio.com/2010-04-01/Accounts/$TWILIO_ACCOUNT_SID/IncomingPhoneNumbers/$TWILIO_NUMBER_SID.json" \
     --data-urlencode "VoiceUrl=$URL/twilio/voice" --data-urlencode "VoiceMethod=POST" \

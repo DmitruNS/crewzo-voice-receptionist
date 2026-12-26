@@ -214,7 +214,8 @@ async def main():
     proveri("bridge: vendor failure mid-call is the last failure (step: reply mid-call, reason: no connection to the vendor)",
             s is not None and s["korak"] == call_bridge.KORAK["hod"] and s["razlog"] == "no connection to the vendor"
             and s["dvizhok"].startswith("Cascade"), json.dumps(s, ensure_ascii=False))
-    d = call_bridge._detalj("ConnectionClosedError: received 1007 (x) API key not valid; then sent 1007 (x) API key not valid")
+    d = call_bridge._detalj("ConnectionClosedError: received 1007 (x) API key not valid; "
+                            "then sent 1007 (x) API key not valid")
     proveri("bridge: failure detail without the repeated \"then sent\" part", d == "ConnectionClosedError: received 1007 (x) API key not valid", d)
     d = call_bridge._detalj("slovo " * 60)
     proveri("bridge: a long detail is cut at a word boundary with an ellipsis", d.endswith("slovo…") and len(d) <= 201, d)
@@ -223,8 +224,9 @@ async def main():
     with tempfile.TemporaryDirectory() as d:
         proveri("bridge: no failure recorded yet gives None", call_bridge.procitaj_sboj(d) is None)
         call_bridge.zapisi_sboj(d, {"vreme": 1.0, "razlog": "x"})
-        proveri("bridge: last failure is written and readable", call_bridge.procitaj_sboj(d) == {"vreme": 1.0, "razlog": "x"}
-                and os.listdir(d) == [call_bridge.SBOJ], str(os.listdir(d)))
+        proveri("bridge: last failure is written and readable",
+                call_bridge.procitaj_sboj(d) == {"vreme": 1.0, "razlog": "x"} and os.listdir(d) == [call_bridge.SBOJ],
+                str(os.listdir(d)))
         call_bridge.zapisi_sboj(d, {"vreme": 2.0, "razlog": "Settings file /x cannot be read: save the setting again."})
         r = call_bridge.procitaj_sboj(d)["razlog"]
         proveri("bridge: failure reason is stored without a trailing period (the page adds one)",
