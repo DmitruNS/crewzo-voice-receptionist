@@ -1,0 +1,278 @@
+"""A phone number for the receptionist: a bridge between Twilio Media Streams and the agent.
+
+Twilio sends the call audio exactly in the agent's format (G.711 mu-law, 8 kHz, mono), so the bridge only re-frames it
+into 20 ms frames and base64-encodes the agent's frames back; there is no transcoding. Three endpoints, all behind one
+public https address (`--public-url`, e.g. a cloudflared tunnel):
+
+- POST /twilio/voice: the number's incoming-call webhook. Checks X-Twilio-Signature and answers TwiML
+  `<Connect action=".../twilio/posle"><Stream url="wss://.../twilio/media">` with two stream parameters: the caller
+  number and a call token (HMAC of the CallSid with a secret that lives only in this process). A second call while one
+  is in progress gets `<Reject reason="busy"/>`.
+- WS /twilio/media: the bidirectional stream. The `start` message must carry the token of its own CallSid (compared in
+  constant time), otherwise the stream is closed before the agent is reached. Caller audio goes to the agent; the
+  agent's frames go to Twilio as `media` messages; a barge-in (agent event `prekid`) sends `clear`, so the caller does
+  not hear the rest of the interrupted reply that Twilio has already buffered.
+- POST /twilio/posle: the `<Connect>` action, requested by Twilio when the bridge closes the stream. If the agent asked
+  for a transfer (tag [PREBACI], event `prebacivanje`), the answer is `<Dial>` to the person on duty; otherwise
+  `<Hangup/>`.
+
+Ending a call from our side waits for the audio to play out: the bridge sends a `mark` after the last agent frame and
+closes the stream only when Twilio echoes it (it echoes a mark once the audio before it has played), at most
+POSLE_ZVUKA_S seconds. That is how "I am connecting you with the doctor on duty" and the agent's last phrase before it
+hangs up are heard in full.
+
+The Twilio auth token comes from the environment or the key file (TWILIO_AUTH_TOKEN, receptionist/keys.py); it only
+signs requests, the bridge makes no Twilio API calls. Calls are recorded and logged by receptionist/call_bridge.py.
+
+Start: `./run_twilio.sh [configuration]` (agent, bridge and tunnel), then point the number's voice webhook to the
+printed address.
+"""
+import argparse
+import asyncio
+import base64
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import time
+from xml.sax.saxutils import quoteattr, escape
+
+import numpy as np
+from aiohttp import WSMsgType, web
+
+from . import audio, keys, settings
+from .call_bridge import KORAK, AgentCall, start_zvonka, zapisi_sboj, zurnal
+from .config import KONFIGI
+
+POSLE_ZVUKA_S = 8.0  # longest wait for Twilio to play the buffered audio before the stream is closed
+KRAJEVI = {"kraj_agenta", "agent_zatvorio"}  # agent-side endings: the last phrase must be heard before the hang-up
+_E164 = re.compile(r"^\+[1-9]\d{6,14}$")
+
+
+def e164(broj: str) -> str:
+    """"+381 64 111 2233" -> "+381641112233"; anything that is not an E.164 number raises ValueError."""
+    b = re.sub(r"[\s().-]", "", broj or "")
+    if not _E164.match(b):
+        raise ValueError(f"not an E.164 phone number: {broj!r}")
+    return b
+
+
+def potpis(auth_token: str, url: str, params: dict[str, list[str]]) -> str:
+    """Twilio request signature: base64 of HMAC-SHA1 over the full URL followed by every POST parameter name and value,
+    sorted by name (values of a repeated name in the order received)."""
+    data = url + "".join(k + v for k in sorted(params) for v in params[k])
+    return base64.b64encode(hmac.new(auth_token.encode(), data.encode(), hashlib.sha1).digest()).decode()
+
+
+def token_poziva(tajna: bytes, call_sid: str) -> str:
+    return hmac.new(tajna, call_sid.encode(), hashlib.sha256).hexdigest()
+
+
+def twiml(telo: str) -> web.Response:
+    return web.Response(text=f'<?xml version="1.0" encoding="UTF-8"?><Response>{telo}</Response>',
+                        content_type="text/xml")
+
+
+class TwilioPoziv(AgentCall):
+    """One phone call through a Twilio bidirectional Media Stream."""
+
+    def __init__(self, tws: web.WebSocketResponse, stream_sid: str, call_sid: str, agent_url: str, start: dict,
+                 out: str, tel: str | None, max_s: float, dezurni: str, prebacivanja: dict[str, str]):
+        super().__init__(agent_url, start, out, tel, max_s)
+        self.tws = tws
+        self.stream_sid = stream_sid
+        self.call_sid = call_sid
+        self.dezurni = dezurni  # --dezurni of the bridge (E.164): the real number behind [PREBACI]
+        self.prebacivanja = prebacivanja  # CallSid -> number to dial, read by /twilio/posle
+        self.buf = b""  # caller audio that has not yet filled a frame
+        self.marke: dict[str, asyncio.Event] = {}
+        self.n_marke = 0
+        self.prebaci: tuple[int, str] | None = None  # (seq of the transfer turn, number) until the turn has played
+        self.odsviran_seq = -1  # the last turn whose audio left the agent (event odgovor_odsviran)
+        self.zatvaranje: asyncio.Task | None = None
+        self.mi_zatvaramo = False  # the bridge itself is closing the stream (transfer): read_caller must not cancel it
+
+    async def read_caller(self, aws):
+        async for m in self.tws:
+            if m.type != WSMsgType.TEXT:
+                break
+            d = json.loads(m.data)
+            ev = d.get("event")
+            if ev == "media":
+                self.buf += base64.b64decode(d["media"]["payload"])
+                while len(self.buf) >= audio.FRAME:
+                    fr, self.buf = self.buf[:audio.FRAME], self.buf[audio.FRAME:]
+                    await self.caller_frame(aws, fr, audio.ulaw2lin(fr))
+            elif ev == "mark":
+                if (e := self.marke.get(d.get("mark", {}).get("name", ""))) is not None:
+                    e.set()
+            elif ev == "stop":
+                break
+        if self.zatvaranje is not None and not self.zatvaranje.done() and not self.mi_zatvaramo:
+            self.zatvaranje.cancel()  # the caller hung up while the transfer phrase was playing: nobody to transfer
+
+    async def _posalji(self, poruka: dict):
+        await self.tws.send_str(json.dumps({**poruka, "streamSid": self.stream_sid}))
+
+    async def play_to_caller(self, ulaw: bytes, pcm: np.ndarray):
+        await self._posalji({"event": "media", "media": {"payload": base64.b64encode(ulaw).decode()}})
+
+    async def _odsviraj(self) -> bool:
+        """Mark the end of the audio sent so far and wait until Twilio has played it (True) or POSLE_ZVUKA_S passed."""
+        self.n_marke += 1
+        ime = f"m{self.n_marke}"
+        e = self.marke[ime] = asyncio.Event()
+        await self._posalji({"event": "mark", "mark": {"name": ime}})
+        try:
+            await asyncio.wait_for(e.wait(), POSLE_ZVUKA_S)
+            return True
+        except asyncio.TimeoutError:
+            return False
+        finally:
+            del self.marke[ime]
+
+    async def _prebaci_kad_odsvira(self):
+        _, broj = self.prebaci
+        odsviralo = await self._odsviraj()
+        self.prebacivanja[self.call_sid] = broj
+        self.snimak.dogadjaj(dogadjaj := {"ev": "twilio_prebaci", "broj": broj, "odsviralo": odsviralo,
+                                          "_t_rx": time.monotonic()})
+        self.ev.append(dogadjaj)
+        self.mi_zatvaramo = True
+        await self.tws.close()
+
+    async def on_agent_event(self, e: dict):
+        if e["ev"] == "prekid":
+            await self._posalji({"event": "clear"})
+        elif e["ev"] == "prebacivanje" and self.prebaci is None:
+            # the number in the event is the demo profile's fictional one (profile.DEZURNI): a phone call dials the
+            # number the bridge was started with
+            self.prebaci = (e.get("seq", -1), self.dezurni)
+        elif e["ev"] == "odgovor_odsviran":
+            self.odsviran_seq = max(self.odsviran_seq, e.get("seq", -1))
+        # the transfer turn has left the agent (its odgovor_odsviran may come before or after prebacivanje)
+        if self.prebaci is not None and self.zatvaranje is None and self.odsviran_seq >= self.prebaci[0]:
+            self.zatvaranje = asyncio.ensure_future(self._prebaci_kad_odsvira())
+
+    def caller_closed(self) -> bool:
+        return self.tws.closed
+
+    async def close_caller(self, razlog: str):
+        if self.zatvaranje is not None or self.tws.closed:
+            return
+        if razlog in KRAJEVI:
+            await self._odsviraj()
+        await self.tws.close(message=razlog.encode())
+
+
+def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, max_min: float,
+               dezurni: str) -> web.Application:
+    javni = public_url.rstrip("/")
+    wss = "wss://" + javni.split("://", 1)[1]
+    tajna = secrets.token_bytes(32)  # call tokens are valid only for the lifetime of this process
+    zauzeto = asyncio.Lock()
+    prebacivanja: dict[str, str] = {}
+
+    async def potpisano(req: web.Request) -> dict[str, list[str]] | None:
+        """POST parameters of a request signed by Twilio, or None. The URL is the public one Twilio called (the bridge
+        sits behind a tunnel and sees its own local address)."""
+        forma = await req.post()
+        params: dict[str, list[str]] = {}
+        for k, v in forma.items():
+            params.setdefault(k, []).append(str(v))
+        ocekivano = potpis(keys.get("TWILIO_AUTH_TOKEN"), javni + req.path_qs, params)
+        dobijeno = req.headers.get("X-Twilio-Signature", "")
+        return params if hmac.compare_digest(dobijeno.encode(), ocekivano.encode()) else None
+
+    async def voice(req: web.Request):
+        p = await potpisano(req)
+        if p is None:
+            raise web.HTTPForbidden()
+        if zauzeto.locked():
+            return twiml('<Reject reason="busy"/>')
+        sid, od = p.get("CallSid", [""])[0], p.get("From", [""])[0]
+        return twiml(f"<Connect action={quoteattr(javni + '/twilio/posle')}><Stream url={quoteattr(wss + '/twilio/media')}>"
+                     f'<Parameter name="k" value={quoteattr(token_poziva(tajna, sid))}/>'
+                     f'<Parameter name="from" value={quoteattr(od)}/></Stream></Connect>')
+
+    async def posle(req: web.Request):
+        p = await potpisano(req)
+        if p is None:
+            raise web.HTTPForbidden()
+        broj = prebacivanja.pop(p.get("CallSid", [""])[0], None)
+        return twiml(f"<Dial>{escape(broj)}</Dial>" if broj else "<Hangup/>")
+
+    async def media(req: web.Request):
+        tws = web.WebSocketResponse(max_msg_size=2**20)
+        await tws.prepare(req)
+        start = None
+        async for m in tws:  # "connected", then "start" with the stream and call identifiers
+            if m.type != WSMsgType.TEXT:
+                break
+            d = json.loads(m.data)
+            if d.get("event") == "start":
+                start = d
+                break
+        if start is None:
+            await tws.close()
+            return tws
+        s = start.get("start", {})
+        par = s.get("customParameters", {})
+        sid = s.get("callSid", "")
+        if not sid or not hmac.compare_digest(str(par.get("k", "")).encode(), token_poziva(tajna, sid).encode()):
+            await tws.close(message=b"token")
+            return tws
+        if zauzeto.locked():
+            await tws.close(message=b"zauzeto")
+            return tws
+        async with zauzeto:
+            try:
+                start_agenta = start_zvonka(konfig)
+            except settings.Greska as e:
+                print(f"twilio_bridge: greska_nastavki {e.kod}: {e.poruka}", flush=True)
+                zapisi_sboj(out, {"vreme": time.time(), "dvizhok": "", "korak": KORAK["nastavke"], "razlog": e.poruka,
+                                  "detalj": ""})
+                await tws.close(message=b"nastavke")
+                return tws
+            await TwilioPoziv(tws, start.get("streamSid", s.get("streamSid", "")), sid, agent_url, start_agenta, out,
+                              par.get("from") or None, max_min * 60, dezurni, prebacivanja).run()
+        return tws
+
+    app = web.Application(middlewares=[zurnal], client_max_size=16384)
+    app["pristup"] = os.path.join(out, "pristup.log")
+    app.router.add_post("/twilio/voice", voice)
+    app.router.add_post("/twilio/posle", posle)
+    app.router.add_get("/twilio/media", media)
+    return app
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=18782)
+    ap.add_argument("--agent", default="ws://127.0.0.1:18781")
+    ap.add_argument("--public-url", required=True, help="the https address Twilio reaches the bridge at")
+    ap.add_argument("--konfig", default=None)
+    ap.add_argument("--dezurni", required=True, help="E.164 number of the person on duty that [PREBACI] dials")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--max-min", type=float, default=15.0)
+    a = ap.parse_args()
+    if not os.environ.get("SEKRETAR_TOKEN"):
+        raise SystemExit("SEKRETAR_TOKEN missing: run_twilio.sh starts the bridge")
+    if not a.public_url.startswith("https://"):
+        raise SystemExit("--public-url must be an https address: Twilio streams only to wss")
+    keys.get("TWILIO_AUTH_TOKEN")  # refuse to start without it: every webhook would answer 403
+    try:
+        dezurni = e164(a.dezurni)
+    except ValueError as greska:
+        raise SystemExit(str(greska))
+    if a.konfig and a.konfig not in KONFIGI:
+        raise SystemExit(f"unknown configuration {a.konfig}")
+    os.makedirs(a.out, exist_ok=True)
+    web.run_app(aplikacija(a.agent, a.public_url, a.konfig, a.out, a.max_min, dezurni), host="127.0.0.1", port=a.port,
+                print=None)
+
+
+if __name__ == "__main__":
+    main()

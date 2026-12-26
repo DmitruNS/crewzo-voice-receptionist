@@ -18,7 +18,7 @@ import tempfile
 
 import websockets
 
-from receptionist import agent, phrase_cache, keys, llm, web_phone
+from receptionist import agent, call_bridge, phrase_cache, keys, llm
 
 greske: list[str] = []
 
@@ -201,32 +201,32 @@ async def main():
         tekst = json.dumps(ev, ensure_ascii=False)
         proveri(f"{ime}: no key and no key mask in the events", "sk-proj" not in tekst and "****" not in tekst and "...0000" not in tekst
                 and "tajna-vrednost" not in tekst, sp.get("err", ""))
-        s = web_phone.sboj_zvonka(ev, None)
+        s = call_bridge.sboj_zvonka(ev, None)
         ocek = ("vendor key is not set on the server" if pada == "nema_kljuca" else "the vendor does not accept the key")
         proveri(f"{ime}: bridge: last call failure for the owner: step and reason in words, no key",
-                s is not None and s["razlog"].startswith(ocek) and s["korak"] == web_phone.KORAK[korak]
+                s is not None and s["razlog"].startswith(ocek) and s["korak"] == call_bridge.KORAK[korak]
                 and "sk-proj" not in s["detalj"] and "then sent" not in s["detalj"], json.dumps(s, ensure_ascii=False))
 
     # a failure in the middle of a call (the agent hung up after vendor failures) is also the last failure; a successful call is not
     ev = [{"ev": "greska", "seq": 3, "err": "TimeoutError: tišina vendora 5.0 s"},
           {"ev": "poruka_kolegi", "razlog": "vendor", "seq": 3}]
-    s = web_phone.sboj_zvonka(ev, "kaskada")
+    s = call_bridge.sboj_zvonka(ev, "kaskada")
     proveri("bridge: vendor failure mid-call is the last failure (step: reply mid-call, reason: no connection to the vendor)",
-            s is not None and s["korak"] == web_phone.KORAK["hod"] and s["razlog"] == "no connection to the vendor"
+            s is not None and s["korak"] == call_bridge.KORAK["hod"] and s["razlog"] == "no connection to the vendor"
             and s["dvizhok"].startswith("Cascade"), json.dumps(s, ensure_ascii=False))
-    d = web_phone._detalj("ConnectionClosedError: received 1007 (x) API key not valid; then sent 1007 (x) API key not valid")
+    d = call_bridge._detalj("ConnectionClosedError: received 1007 (x) API key not valid; then sent 1007 (x) API key not valid")
     proveri("bridge: failure detail without the repeated \"then sent\" part", d == "ConnectionClosedError: received 1007 (x) API key not valid", d)
-    d = web_phone._detalj("slovo " * 60)
+    d = call_bridge._detalj("slovo " * 60)
     proveri("bridge: a long detail is cut at a word boundary with an ellipsis", d.endswith("slovo…") and len(d) <= 201, d)
     proveri("bridge: a call without a failure has no last failure",
-            web_phone.sboj_zvonka([{"ev": "spreman"}, {"ev": "kraj_agenta", "razlog": "zbogom"}], "kaskada") is None)
+            call_bridge.sboj_zvonka([{"ev": "spreman"}, {"ev": "kraj_agenta", "razlog": "zbogom"}], "kaskada") is None)
     with tempfile.TemporaryDirectory() as d:
-        proveri("bridge: no failure recorded yet gives None", web_phone.procitaj_sboj(d) is None)
-        web_phone.zapisi_sboj(d, {"vreme": 1.0, "razlog": "x"})
-        proveri("bridge: last failure is written and readable", web_phone.procitaj_sboj(d) == {"vreme": 1.0, "razlog": "x"}
-                and os.listdir(d) == [web_phone.SBOJ], str(os.listdir(d)))
-        web_phone.zapisi_sboj(d, {"vreme": 2.0, "razlog": "Settings file /x cannot be read: save the setting again."})
-        r = web_phone.procitaj_sboj(d)["razlog"]
+        proveri("bridge: no failure recorded yet gives None", call_bridge.procitaj_sboj(d) is None)
+        call_bridge.zapisi_sboj(d, {"vreme": 1.0, "razlog": "x"})
+        proveri("bridge: last failure is written and readable", call_bridge.procitaj_sboj(d) == {"vreme": 1.0, "razlog": "x"}
+                and os.listdir(d) == [call_bridge.SBOJ], str(os.listdir(d)))
+        call_bridge.zapisi_sboj(d, {"vreme": 2.0, "razlog": "Settings file /x cannot be read: save the setting again."})
+        r = call_bridge.procitaj_sboj(d)["razlog"]
         proveri("bridge: failure reason is stored without a trailing period (the page adds one)",
                 r == "Settings file /x cannot be read: save the setting again", r)
 

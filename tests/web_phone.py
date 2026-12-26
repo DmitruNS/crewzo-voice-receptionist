@@ -21,7 +21,7 @@ import websockets
 from aiohttp import WSMsgType
 from aiohttp.test_utils import TestClient, TestServer
 
-from receptionist import audio, settings, web_phone
+from receptionist import audio, call_bridge, settings, web_phone
 
 KLJUC = "k" * 32
 VLASNIK = "v" * 32  # the owner settings secret: its own, distinct from the call secret
@@ -247,10 +247,10 @@ async def stt_pao_kljuc():
                     if m.type in (WSMsgType.CLOSE, WSMsgType.CLOSED):
                         break
                 await asyncio.sleep(0.2)
-                s = web_phone.procitaj_sboj(out)
+                s = call_bridge.procitaj_sboj(out)
                 if sbros:
                     proveri(settings._kes["t"] is None and s is not None and s["razlog"].startswith("the vendor does not accept the key")
-                            and s["korak"] == web_phone.KORAK["raspoznavanje"],
+                            and s["korak"] == call_bridge.KORAK["raspoznavanje"],
                             "recognition did not come up (stt_pao, auth_error): the key-check cache is dropped, the banner is a key refusal",
                             f"{settings._kes['t']} {s}")
                 else:

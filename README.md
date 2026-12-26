@@ -62,6 +62,8 @@ flowchart LR
 | `receptionist/recording.py`, `recording_consent.py` | Call recording and the caller's right to stop it |
 | `receptionist/settings.py` | Owner settings: engine and model, key checks without spending, atomic writes |
 | `receptionist/web_phone.py` | Browser phone: a web page with a microphone that streams mu-law frames to the agent |
+| `receptionist/twilio_bridge.py` | Phone number: Twilio Media Streams to the agent, barge-in, transfer to a person |
+| `receptionist/call_bridge.py` | The agent side of a live call shared by both bridges: recording, call log, failures |
 | `receptionist/caller_bot.py`, `scenarios.py`, `analysis.py` | Synthetic caller that plays 27 scripted calls and measures the agent |
 | `receptionist/cost.py` | Per-call vendor usage and cost accounting |
 | `tools/make_street_noise.py` | Generates `assets/street_noise.wav`, the synthetic street noise under the synthetic caller |
@@ -86,6 +88,8 @@ API keys are read from environment variables, or from a key file `~/.config/crew
 | `OPENAI_API_KEY` | Optional: OpenAI Realtime engines |
 | `GEMINI_API_KEY` | Optional: Gemini Live engine |
 | `GROQ_API_KEY` | Optional: fast first-phrase model (configuration `K10P`) |
+| `TWILIO_AUTH_TOKEN` | Phone number only: checks that webhooks come from Twilio (the bridge makes no API calls) |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_NUMBER_SID` | Optional: `run_twilio.sh` points the number's webhook at the tunnel |
 
 Check which engines your keys allow, without spending anything:
 
@@ -102,13 +106,24 @@ Talk to the agent from a browser on the same machine:
 The script starts the agent and the browser phone on `127.0.0.1` and prints two links: the call page (allow the
 microphone) and the owner settings page.
 
+Answer a real phone number through Twilio (needs `cloudflared` and a Twilio number):
+
+```bash
+./run_twilio.sh +12025550143     # the number a [PREBACI] transfer dials: the person on duty
+```
+
+Twilio streams the call as mu-law 8 kHz, the agent's own format, so nothing is transcoded. The webhook answers
+`<Connect><Stream>`; the stream carries a per-call token, a barge-in sends `clear` so the caller does not hear the rest
+of the interrupted reply, and a transfer closes the stream after the "connecting you" phrase has played, which makes
+Twilio dial the person on duty.
+
 ## Tests
 
 The suite runs offline: vendors are replaced by fakes, no keys and no network calls are needed.
 
 ```bash
-for m in call_flow policy_checks first_phrase web_phone settings vendor_failure_at_start keys corpus \
-         gemini_live openai_realtime cost; do .venv/bin/python -m "tests.$m" || break; done
+for m in call_flow policy_checks first_phrase web_phone twilio_bridge settings vendor_failure_at_start keys \
+         corpus gemini_live openai_realtime cost; do .venv/bin/python -m "tests.$m" || break; done
 ```
 
 Each module exits with code 0 only when every check passed. Most modules print one `OK` line per check and end with
@@ -119,8 +134,8 @@ lines are the expected output of its negative cases). The same loop runs in CI o
 ## Status
 
 - Working today: the full call loop, all three engines, the browser phone, the synthetic caller and the offline suite.
-- In progress: a Twilio Media Streams bridge, so the same call loop answers a real phone number (Twilio sends exactly
-  the audio format the agent already uses: mu-law 8 kHz in 20 ms frames).
+- Twilio Media Streams bridge: covered by the offline suite against a fake Twilio; the first live call on a real number
+  is the next step.
 
 All names and phone numbers in scenarios, tests and test data are fictional.
 

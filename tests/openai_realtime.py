@@ -541,8 +541,8 @@ async def s2s_step3_checks():
             greska = None
         except openai_realtime.RTGreska as e:
             greska = f"RTGreska: {e}"
-        from receptionist import web_phone
-        razlog = web_phone.razlog_recima(greska or "")
+        from receptionist import call_bridge
+        razlog = call_bridge.razlog_recima(greska or "")
         proveri("session: key refusal before session.updated: the vendor reason (invalid_api_key) is in the exception, the banner says the key is "
                 "refused, no key mask",
                 greska is not None and "invalid_api_key" in greska and razlog.startswith("the vendor does not accept the key")

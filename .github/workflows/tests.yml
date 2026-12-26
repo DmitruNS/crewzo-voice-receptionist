@@ -32,8 +32,8 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: |
           rc=0
-          for m in call_flow policy_checks first_phrase web_phone settings vendor_failure_at_start keys corpus \
-                   gemini_live openai_realtime cost; do
+          for m in call_flow policy_checks first_phrase web_phone twilio_bridge settings vendor_failure_at_start keys \
+                   corpus gemini_live openai_realtime cost; do
             echo "::group::tests.$m"
             python -m "tests.$m" || { echo "::error::tests.$m failed"; rc=1; }
             echo "::endgroup::"
