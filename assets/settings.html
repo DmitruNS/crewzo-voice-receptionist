@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Osmeh call settings</title>
+<style>
+  :root { color-scheme: light dark; --ok: #1f9d55; --stop: #d64545; --fg: #1d1d1f; --muted: #6e6e73; --bg: #f5f5f7;
+          --accent: #0a84ff; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+         font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg);
+         padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+  main { width: 100%; max-width: 560px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 8px 0 4px; }
+  .podnaslov { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  #n-sada { font-size: 15px; margin: 0 0 14px; }
+  #n-fiksno { font-size: 14px; margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(214,69,69,.12); }
+  .dv { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: start; padding: 12px 14px;
+        border-radius: 14px; background: rgba(127,127,127,.10); margin-bottom: 8px; cursor: pointer; }
+  .dv.izabran { outline: 2px solid var(--accent); }
+  .dv.nedostupan { cursor: default; opacity: .6; }
+  .dv input[type=radio] { margin: 4px 0 0; width: 18px; height: 18px; accent-color: var(--accent); }
+  .dv .ime { font-weight: 600; }
+  .dv .model, .dv .zasto { grid-column: 2; font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .dv select { font: inherit; font-size: 14px; margin-top: 6px; padding: 6px 8px; border-radius: 8px; max-width: 100%; }
+  .dugmad { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  button { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 12px; cursor: pointer;
+           -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:disabled { opacity: .45; cursor: default; }
+  #n-sacuvaj { border: 0; background: var(--accent); color: #fff; }
+  #n-proveri { border: 1px solid rgba(127,127,127,.45); background: transparent; color: var(--fg); font-weight: 500; }
+  #n-provereno { color: var(--muted); font-size: 14px; margin: 12px 0 0; min-height: 1.45em; }
+  #n-sboj { font-size: 14px; margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(214,69,69,.12); }
+  #n-sboj .detalj { display: block; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+  #n-poruka { min-height: 1.45em; margin: 10px 0 0; font-size: 15px; }
+  #n-poruka.greska { color: var(--stop); }
+  #n-poruka.ok { color: var(--ok); }
+</style>
+</head>
+<body>
+<main>
+<h1 id="n-naslov">Call settings</h1>
+<p class="podnaslov">Receptionist of the dental clinic "Osmeh". Owner page: callers cannot see it.</p>
+<p id="n-sada" aria-live="polite">Checking the vendor keys…</p>
+<p id="n-fiksno" hidden></p>
+<p id="n-sboj" hidden></p>
+<div id="n-lista" role="radiogroup" aria-labelledby="n-naslov"></div>
+<div class="dugmad">
+  <button id="n-sacuvaj" type="button" disabled>Save</button>
+  <button id="n-proveri" type="button" disabled>Check keys again</button>
+</div>
+<p id="n-poruka" aria-live="polite"></p>
+<p id="n-provereno"></p>
+</main>
+<script>
+"use strict";
+// The variants and the key checks live on the server (GET/POST /nastavke/stanje, the same module as the command
+// receptionist.settings); the page only shows them and sends the choice. Access is the owner cookie set by signing in
+// with the owner link (no secret appears in request addresses). A variant whose key the server has not confirmed cannot
+// be chosen
+const nSada = document.getElementById("n-sada"), nFiksno = document.getElementById("n-fiksno");
+const nLista = document.getElementById("n-lista"), nSacuvaj = document.getElementById("n-sacuvaj");
+const nProveri = document.getElementById("n-proveri"), nProvereno = document.getElementById("n-provereno");
+const nPoruka = document.getElementById("n-poruka"), nSboj = document.getElementById("n-sboj");
+const nUrl = "/nastavke/stanje";
+let nTrenutno = null, nIzbor = null, nFiksKonfig = null;
+
+function nPoruci(tekst, vrsta) { nPoruka.textContent = tekst || ""; nPoruka.className = vrsta || ""; }
+function nIsto(a, b) { return !!a && !!b && a.dvizhok === b.dvizhok && a.model === b.model; }
+function nOsvezi() {
+  nSacuvaj.disabled = !nIzbor || nIsto(nIzbor, nTrenutno);
+  for (const el of nLista.children) el.classList.toggle("izabran", !!nIzbor && el.dataset.dvizhok === nIzbor.dvizhok);
+}
+
+function nPrikazi(d) {
+  const t = d.trenutno;
+  nTrenutno = t.vrednost; nFiksKonfig = t.fiksno;
+  const sacuvano = t.greska ? t.greska : t.opis + (t.podrazumevano ? " (default)" : "");
+  if (t.fiksno) {
+    // an explicit server --konfig wins over the file: "Now" shows what really runs in calls
+    nSada.textContent = "Calls currently run on: " + t.fiksno_opis + " (the server was started with configuration " + t.fiksno + ").";
+    nFiksno.textContent = "Saved setting: " + sacuvano +
+      ". It takes effect after the call server is restarted without a configuration.";
+  } else {
+    nSada.textContent = t.greska ? t.greska :
+      "Now: " + sacuvano + ". A new setting takes effect from the next call.";
+  }
+  nFiksno.hidden = !t.fiksno;
+  // the last call failure (a vendor refusal at the start or in the middle of a call, an unreadable setting): time,
+  // engine, step, the reason in words; the vendor detail carries no keys (the server cuts them out)
+  const s = d.sboj;
+  nSboj.hidden = !s;
+  if (s) {
+    const kada = new Date(s.vreme * 1000).toLocaleString("en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    nSboj.replaceChildren("Last call failure " + kada + (s.dvizhok ? ", " + s.dvizhok : "") + ", " + s.korak + ": " + s.razlog + ".");
+    if (s.detalj) { const x = document.createElement("span"); x.className = "detalj"; x.textContent = s.detalj; nSboj.append(x); }
+  }
+  nProvereno.textContent = d.provereno ? "Keys checked at " +
+    new Date(d.provereno * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) +
+    ". The key of the chosen engine is checked once more when you save." : "";
+  nLista.replaceChildren();
+  nIzbor = nTrenutno ? { ...nTrenutno } : null;
+  for (const v of d.varijante) {
+    const moguci = v.modeli.filter((m) => m.ok);
+    const el = document.createElement("label");
+    el.className = "dv" + (moguci.length ? "" : " nedostupan");
+    el.dataset.dvizhok = v.dvizhok;
+    const radio = document.createElement("input");
+    radio.type = "radio"; radio.name = "dvizhok"; radio.value = v.dvizhok; radio.disabled = !moguci.length;
+    radio.checked = !!nTrenutno && nTrenutno.dvizhok === v.dvizhok;
+    const ime = document.createElement("span");
+    ime.className = "ime"; ime.textContent = v.naziv;
+    el.append(radio, ime);
+    let izborModela = () => (moguci[0] || {}).model;
+    if (!moguci.length) {
+      const z = document.createElement("span");
+      z.className = "zasto"; z.textContent = "Unavailable: " + v.modeli.map((m) => m.poruka).filter(Boolean)
+        .filter((x, i, a) => a.indexOf(x) === i).join(" ");
+      el.append(z);
+    } else if (v.modeli.length > 1) {
+      const sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Model: " + v.naziv);
+      for (const m of v.modeli) {
+        const o = document.createElement("option");
+        o.value = m.model; o.disabled = !m.ok;
+        o.textContent = m.model + (m.ok ? "" : " (unavailable: " + m.poruka + ")");
+        sel.append(o);
+      }
+      sel.value = nTrenutno && nTrenutno.dvizhok === v.dvizhok ? nTrenutno.model : moguci[0].model;
+      // choosing a model also chooses its engine: otherwise a model in the card of another engine would not be saved
+      sel.addEventListener("change", () => {
+        radio.checked = true; nIzbor = { dvizhok: v.dvizhok, model: sel.value }; nPoruci(""); nOsvezi();
+      });
+      izborModela = () => sel.value;
+      const m = document.createElement("span");
+      m.className = "model"; m.append(sel);
+      el.append(m);
+    } else {
+      const m = document.createElement("span");
+      m.className = "model"; m.textContent = "Model " + v.modeli[0].model;
+      el.append(m);
+    }
+    radio.addEventListener("change", () => {
+      nIzbor = { dvizhok: v.dvizhok, model: izborModela() }; nPoruci(""); nOsvezi();
+    });
+    nLista.append(el);
+  }
+  nOsvezi();
+}
+
+async function nUcitaj(osvezi) {
+  nProveri.disabled = true;
+  try {
+    const r = await fetch(nUrl + (osvezi ? "?osvezi=1" : ""), { cache: "no-store", credentials: "same-origin" });
+    if (r.status === 403) throw new Error("access denied: open the owner link again");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    nPrikazi(await r.json());
+  } catch (e) {
+    nSada.textContent = "Settings could not be loaded (" + e.message + ").";
+  } finally {
+    nProveri.disabled = false;
+  }
+}
+
+nProveri.addEventListener("click", async () => {
+  nPoruci("Checking the vendor keys…");
+  await nUcitaj(true);
+  nPoruci("");
+});
+
+nSacuvaj.addEventListener("click", async () => {
+  if (!nIzbor) return;
+  nSacuvaj.disabled = true;
+  nPoruci("Saving and checking the key…");
+  try {
+    const r = await fetch(nUrl, { method: "POST", credentials: "same-origin",
+                                  headers: { "Content-Type": "application/json" }, body: JSON.stringify(nIzbor) });
+    if (r.status === 403 && !(r.headers.get("Content-Type") || "").includes("json")) {
+      nPoruci("Not saved: access denied. Open the owner link again.", "greska"); nOsvezi(); return;
+    }
+    const d = await r.json();
+    if (!d.ok) { nPoruci(d.poruka, "greska"); nOsvezi(); return; }
+    await nUcitaj(false);
+    nPoruci(nFiksKonfig ? "Saved. Calls will use this setting after the server is restarted without configuration " +
+      nFiksKonfig + "." : "Saved. The next call will use this setting.", "ok");
+  } catch (e) {
+    nPoruci("Not saved: the server did not answer (" + e.message + "). Please try again.", "greska");
+    nOsvezi();
+  }
+});
+
+nUcitaj(false);
+</script>
+</body>
+</html>

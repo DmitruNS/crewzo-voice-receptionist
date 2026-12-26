@@ -1,0 +1,15 @@
+# Runtime and test dependencies (Python 3.12). Versions are the ones the test suite was verified with.
+# torch is required by silero-vad; on a CPU-only machine install it first from the PyTorch CPU index:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+anthropic==2.25.0
+elevenlabs==2.86.0
+edge-tts==7.4.3
+numpy==2.5.5
+scipy==1.18.1
+websockets==17.4
+aiohttp==3.14.5
+onnxruntime==1.32.0
+silero-vad==6.3
+soundfile==0.14.0
+httpx==0.29.0
+torch==2.16.0

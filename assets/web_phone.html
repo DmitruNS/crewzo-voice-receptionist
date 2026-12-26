@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Osmeh receptionist</title>
+<style>
+  :root { color-scheme: light dark; --ok: #1f9d55; --stop: #d64545; --fg: #1d1d1f; --muted: #6e6e73; --bg: #f5f5f7; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+         font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg);
+         padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+  h1 { font-size: 22px; font-weight: 600; margin: 8px 0 4px; text-align: center; }
+  #stanje { color: var(--muted); min-height: 1.5em; text-align: center; margin: 0 0 28px; }
+  #dugme { width: 168px; height: 168px; border-radius: 50%; border: 0; color: #fff; background: var(--ok);
+           font-size: 20px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+           -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  #dugme.u-toku { background: var(--stop); }
+  #dugme:disabled { opacity: .55; }
+  #vreme { font-variant-numeric: tabular-nums; color: var(--muted); margin-top: 14px; min-height: 1.5em; }
+  #razgovor { width: 100%; max-width: 560px; margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .r { padding: 8px 12px; border-radius: 14px; max-width: 88%; white-space: pre-wrap; }
+  .ja { align-self: flex-end; background: #0a84ff; color: #fff; }
+  .on { align-self: flex-start; background: rgba(127,127,127,.18); }
+  .savet { color: var(--muted); font-size: 14px; text-align: center; max-width: 420px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<h1>Receptionist of the dental clinic "Osmeh"</h1>
+<p id="stanje">Press "Call" and allow the microphone</p>
+<button id="dugme" type="button">Call</button>
+<div id="vreme"></div>
+<div id="razgovor" aria-live="polite"></div>
+<p class="savet">Headphones are better: without them the receptionist may hear itself. You can speak Serbian or Russian.</p>
+<script>
+"use strict";
+// Microphone downsampling to 8 kHz (3.6 kHz low-pass, Hamming window) and an 8 kHz player with linear interpolation.
+const PROCESOR = `
+class Mikrofon extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    const N = 63, fc = 3600 / sampleRate;
+    this.h = new Float32Array(N);
+    let s = 0;
+    for (let i = 0; i < N; i++) {
+      const m = i - (N - 1) / 2;
+      const sinc = m === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * m) / (Math.PI * m);
+      this.h[i] = sinc * (0.54 - 0.46 * Math.cos(2 * Math.PI * i / (N - 1)));
+      s += this.h[i];
+    }
+    for (let i = 0; i < N; i++) this.h[i] /= s;
+    this.x = new Float32Array(N); this.p = 0;
+    this.korak = sampleRate / 8000; this.do = 0;
+    this.out = new Int16Array(160); this.n = 0;
+  }
+  process(inputs) {
+    const ch = inputs[0] && inputs[0][0];
+    if (!ch) return true;
+    const N = this.h.length;
+    for (let i = 0; i < ch.length; i++) {
+      this.x[this.p] = ch[i]; this.p = (this.p + 1) % N;
+      this.do -= 1;
+      if (this.do <= 0) {
+        this.do += this.korak;
+        let y = 0;
+        for (let k = 0; k < N; k++) y += this.h[k] * this.x[(this.p + k) % N];
+        this.out[this.n++] = Math.max(-32768, Math.min(32767, Math.round(y * 32767)));
+        if (this.n === 160) { this.port.postMessage(this.out.buffer.slice(0)); this.n = 0; }
+      }
+    }
+    return true;
+  }
+}
+class Zvucnik extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.buf = new Float32Array(8000 * 8); this.r = 0; this.w = 0; this.faza = 0;
+    this.korak = 8000 / sampleRate;
+    this.port.onmessage = (e) => {
+      if (e.data === "stop") { this.r = this.w; return; }
+      const a = new Int16Array(e.data);
+      for (let i = 0; i < a.length; i++) {
+        this.buf[this.w % this.buf.length] = a[i] / 32768; this.w++;
+      }
+      if (this.w - this.r > this.buf.length) this.r = this.w - this.buf.length;
+    };
+  }
+  process(_, outputs) {
+    const o = outputs[0][0], L = this.buf.length;
+    for (let i = 0; i < o.length; i++) {
+      if (this.w - this.r < 2) { o[i] = 0; continue; }
+      const a = this.buf[this.r % L], b = this.buf[(this.r + 1) % L];
+      o[i] = a + (b - a) * this.faza;
+      this.faza += this.korak;
+      while (this.faza >= 1) { this.faza -= 1; this.r++; }
+    }
+    for (let c = 1; c < outputs[0].length; c++) outputs[0][c].set(o);
+    return true;
+  }
+}
+registerProcessor("mikrofon", Mikrofon);
+registerProcessor("zvucnik", Zvucnik);
+`;
+
+const dugme = document.getElementById("dugme");
+const stanje = document.getElementById("stanje");
+const vreme = document.getElementById("vreme");
+const razgovor = document.getElementById("razgovor");
+let ws = null, ctx = null, tok = null, sat = null, pocetak = 0;
+// the reply text is shown only when the turn has been released to the caller (a turn cancelled before the gate was never heard)
+let pusteni = new Set(), cekaju = new Map(), zamene = new Map(), prikazani = new Set();
+function odgovor(seq, t) {
+  if (prikazani.has(seq)) return;
+  prikazani.add(seq); linija("on", zamene.get(seq) || t);
+}
+const bezOznaka = (t) => (t || "").replace(/\[[^\]]*\]?/g, "").replace(/\s+/g, " ").trim();
+
+function linija(klasa, tekst) {
+  if (!tekst) return;
+  const d = document.createElement("div");
+  d.className = "r " + klasa; d.textContent = tekst;
+  razgovor.appendChild(d);
+  d.scrollIntoView({ block: "end", behavior: "smooth" });
+}
+
+async function pozovi() {
+  dugme.disabled = true;
+  stanje.textContent = "Connecting the microphone…";
+  // the audio context is created and resumed synchronously inside the click: otherwise Safari on iPhone keeps it suspended
+  ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
+  const pokrenut = ctx.resume();
+  try {
+    tok = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  } catch (e) {
+    stanje.textContent = "No access to the microphone: allow it in the browser settings and press again";
+    ctx.close(); ctx = null;
+    dugme.disabled = false; return;
+  }
+  await pokrenut;
+  const url = URL.createObjectURL(new Blob([PROCESOR], { type: "application/javascript" }));
+  await ctx.audioWorklet.addModule(url);
+  const mik = new AudioWorkletNode(ctx, "mikrofon", { numberOfInputs: 1, numberOfOutputs: 0 });
+  const zvu = new AudioWorkletNode(ctx, "zvucnik", { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
+  zvu.connect(ctx.destination);
+  ctx.createMediaStreamSource(tok).connect(mik);
+
+  const k = new URLSearchParams(location.search).get("k") || "";
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws?k=" + encodeURIComponent(k));
+  ws.binaryType = "arraybuffer";
+  stanje.textContent = "Connecting…";
+  ws.onmessage = (e) => {
+    if (typeof e.data !== "string") { zvu.port.postMessage(e.data, [e.data]); return; }
+    const m = JSON.parse(e.data);
+    if (m.ev === "spreman") {
+      stanje.textContent = "Connected, please speak";
+      dugme.textContent = "Hang up"; dugme.classList.add("u-toku"); dugme.disabled = false;
+      pocetak = Date.now();
+      sat = setInterval(() => {
+        const s = Math.floor((Date.now() - pocetak) / 1000);
+        vreme.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      }, 500);
+    } else if (m.ev === "stt_final") linija("ja", m.text);
+    else if (m.ev === "mozak_kraj") {
+      const t = bezOznaka((m.prva ? m.prva + " " : "") + m.text);
+      if (pusteni.has(m.seq)) odgovor(m.seq, t); else cekaju.set(m.seq, t);
+    } else if (m.ev === "pusten") {
+      pusteni.add(m.seq);
+      if (cekaju.has(m.seq)) { odgovor(m.seq, cekaju.get(m.seq)); cekaju.delete(m.seq); }
+    } else if (m.ev === "greska_nastavki") {
+      // the server setting cannot be read: the call does not start; the caller sees a generic server phrase (no path, no vendors)
+      ws.onclose = null; zavrsi(m.text); return;  // the close by the server must not overwrite the reason
+    } else if (m.ev === "start_pao") {
+      // the call did not start (a vendor refusal): the caller hears the "I will pass this to a colleague" phrase, and the page shows its text
+      stanje.textContent = "Technical failure"; linija("on", m.text);
+    } else if (m.ev === "zamena") {
+      // the turn is already shown (a replacement in the middle of speech): the ready phrase goes on its own line, otherwise it replaces the turn text
+      if (prikazani.has(m.seq)) linija("on", m.text); else zamene.set(m.seq, m.text);
+    }
+  };
+  mik.port.onmessage = (e) => { if (ws && ws.readyState === 1) ws.send(e.data); };
+  ws.onclose = (e) => zavrsi(e.code === 1006 && !pocetak ? "Could not connect. Please try again" :
+                             e.reason === "max_trajanje" ? "Call ended: maximum duration reached" : "Call ended");
+}
+
+function zavrsi(poruka) {
+  if (ws && ws.readyState === 1) { ws.send(JSON.stringify({ type: "kraj" })); ws.close(); }
+  ws = null;
+  if (tok) tok.getTracks().forEach((t) => t.stop());
+  tok = null;
+  if (ctx) ctx.close();
+  ctx = null;
+  clearInterval(sat); pocetak = 0;
+  stanje.textContent = poruka;
+  dugme.textContent = "Call"; dugme.classList.remove("u-toku"); dugme.disabled = false;
+}
+
+dugme.addEventListener("click", () => { if (ws) zavrsi("Call ended"); else pozovi(); });
+</script>
+</body>
+</html>

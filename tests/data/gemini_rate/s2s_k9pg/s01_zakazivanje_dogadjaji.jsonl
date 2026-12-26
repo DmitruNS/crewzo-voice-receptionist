@@ -1,0 +1,107 @@
+{"konfig": {"ime": "K9PG", "vad_prag": 0.5, "t_commit_ms": 120, "t_tts_ms": 250, "t_gate_ms": 450, "t_broj_ms": 1600, "t_broj_mozda_ms": 1000, "min_govor_ms": 200, "t_commit_kratko_ms": 500, "smart_turn": false, "partial_start": false, "orakul": false, "model": "claude-haiku-5-5", "thinking": "disabled", "hedge": 1, "mozak_rok_ms": 1000, "tts_model": "eleven_v4_turbo", "stedi": false, "min_reci_prvi": 1, "stedi_znakova": 40, "ack": false, "brza_model": null, "spekulacija": true, "stt_model": "scribe_v2_realtime", "stt_jezik": "sr", "stt_prati_jezik": true, "s2s_kod_glas": "dvizhok", "dvizhok": "gemini_live", "rt_model": "gpt-realtime-2.1-mini", "rt_glas": "marin", "gem_model": "models/gemini-4-live"}, "ev": "spreman", "t": 524465.686722331}
+{"ms": 7040, "ev": "pozdrav", "t": 524466.903476486, "_rx_i": 0}
+{"ev": "vad_kraj", "t": 524475.58815266, "_rx_i": 434}
+{"ev": "commit", "t": 524475.688635443, "_rx_i": 439}
+{"text": "Dobar dan.", "t_stt": 524475.861382953, "ev": "stt_final", "t": 524475.861431213, "_rx_i": 447}
+{"seq": 1, "user": "Dobar dan.", "ev": "mozak_start", "t": 524475.861750791, "_rx_i": 447}
+{"seq": 1, "zvuk_ms": 1480, "model": "models/gemini-4-live", "ev": "s2s_ulaz", "t": 524475.863386903, "_rx_i": 447}
+{"seq": 1, "ms": 0, "ev": "s2s_sesija", "t": 524475.863516493, "_rx_i": 447}
+{"seq": 1, "razlog": "zvonjac_nastavio", "ev": "otkazano", "t": 524475.90827811, "_rx_i": 450}
+{"pauza_ms": 320, "ev": "nastavak_posle_pauze", "t": 524475.90835539, "_rx_i": 450}
+{"seq": null, "odobreno": "", "ev": "s2s_odbaceno", "t": 524475.908512249, "_rx_i": 450}
+{"ev": "vad_kraj", "t": 524478.788517013, "_rx_i": 594}
+{"ev": "commit", "t": 524478.888358639, "_rx_i": 599}
+{"text": "Htela bih da zakažem pregled kod doktorke Marković.", "t_stt": 524479.072713974, "ev": "stt_final", "t": 524479.072772444, "_rx_i": 608}
+{"seq": 2, "user": "Dobar dan. Htela bih da zakažem pregled kod doktorke Marković.", "ev": "mozak_start", "t": 524479.073014463, "_rx_i": 608}
+{"seq": 2, "zvuk_ms": 3220, "model": "models/gemini-4-live", "ranije": "Dobar dan.", "ev": "s2s_ulaz", "t": 524479.073752429, "_rx_i": 608}
+{"seq": 2, "ms": 0, "ev": "s2s_sesija", "t": 524479.073881398, "_rx_i": 608}
+{"ev": "kapija", "t": 524479.228055747, "_rx_i": 616}
+{"seq": 2, "ima_zvuka": false, "ev": "pusten", "t": 524479.228139107, "_rx_i": 616}
+{"seq": 2, "hedge_pobednik": null, "ev": "llm_prvi", "t": 524480.584839739, "_rx_i": 684}
+{"seq": 2, "ev": "tts_tekst", "t": 524480.588076614, "_rx_i": 684}
+{"seq": 2, "nacin": "deo", "drzano_ms": 1830, "ev": "s2s_pusten", "t": 524482.414381588, "_rx_i": 775}
+{"seq": 2, "zvuk_ms": 2000, "komad": 2, "reci": 12, "ev": "s2s_pusten_do", "t": 524482.414538577, "_rx_i": 775}
+{"seq": 2, "ev": "tts_prvi", "t": 524482.414636086, "_rx_i": 775}
+{"seq": 2, "ev": "zvuk_hoda", "t": 524482.424864038, "_rx_i": 775}
+{"seq": 2, "zvuk_ms": 2960, "komad": 3, "reci": 15, "ev": "s2s_pusten_do", "t": 524483.40019749, "_rx_i": 824}
+{"seq": 2, "zvuk_ms": 3880, "komad": 4, "reci": 17, "ev": "s2s_pusten_do", "t": 524484.410256588, "_rx_i": 875}
+{"seq": 2, "zvuk_ms": 5160, "komad": 5, "reci": 20, "ev": "s2s_pusten_do", "t": 524485.405291016, "_rx_i": 924}
+{"seq": 2, "zvuk_ms": 6880, "komad": 7, "reci": 26, "ev": "s2s_pusten_do", "t": 524486.36153263, "_rx_i": 972}
+{"seq": 2, "text": "Imamo slobodne termine u četvrtak u deset i trideset, četvrtak u sedamnaest časova, petak u dvanaest i subotu u deset časova.", "prva": "", "usage": {"in": 3171, "out": 209, "in_cached": 0, "ukupno": 3604, "misli": 224, "alat_ulaz": 0, "in_detalji": [{"modality": "TEXT", "tokenCount": 2870}, {"modality": "AUDIO", "tokenCount": 78}], "out_detalji": [{"modality": "AUDIO", "tokenCount": 209}], "alat_detalji": null, "model": "models/gemini-4-live"}, "tts_chars": 125, "ev": "mozak_kraj", "t": 524488.752232547, "_rx_i": 1092}
+{"seq": 2, "ms": 819, "zapas_ms": 1500, "ev": "s2s_prednjacenje", "t": 524488.753049963, "_rx_i": 1092}
+{"seq": 2, "ev": "zvuk_kraj", "t": 524490.584627884, "_rx_i": 1184}
+{"seq": 2, "ev": "odgovor_odsviran", "t": 524490.584712343, "_rx_i": 1184}
+{"ev": "vad_kraj", "t": 524493.687990631, "_rx_i": 1339}
+{"ev": "commit", "t": 524493.788062186, "_rx_i": 1344}
+{"text": "Može četvrtak u deset i trideset.", "t_stt": 524493.97493725, "ev": "stt_final", "t": 524493.974995819, "_rx_i": 1353}
+{"seq": 3, "user": "Može četvrtak u deset i trideset.", "ev": "mozak_start", "t": 524493.975208928, "_rx_i": 1353}
+{"seq": 3, "zvuk_ms": 2880, "model": "models/gemini-4-live", "ev": "s2s_ulaz", "t": 524493.976665841, "_rx_i": 1353}
+{"seq": 3, "ms": 0, "ev": "s2s_sesija", "t": 524493.976784641, "_rx_i": 1353}
+{"ev": "kapija", "t": 524494.128100283, "_rx_i": 1361}
+{"seq": 3, "ima_zvuka": false, "ev": "pusten", "t": 524494.128182593, "_rx_i": 1361}
+{"seq": 3, "hedge_pobednik": null, "ev": "llm_prvi", "t": 524495.42717071, "_rx_i": 1426}
+{"seq": 3, "ev": "tts_tekst", "t": 524495.427902607, "_rx_i": 1426}
+{"seq": 3, "nacin": "deo", "drzano_ms": 1003, "ev": "s2s_pusten", "t": 524496.429621195, "_rx_i": 1476}
+{"seq": 3, "zvuk_ms": 1240, "komad": 1, "reci": 5, "ev": "s2s_pusten_do", "t": 524496.429720305, "_rx_i": 1476}
+{"seq": 3, "ev": "tts_prvi", "t": 524496.429795324, "_rx_i": 1476}
+{"seq": 3, "ev": "zvuk_hoda", "t": 524496.443961487, "_rx_i": 1476}
+{"seq": 3, "razlog": "potvrda_bez_upisa", "tekst": "Odlično. Potrebno mi je vaše ime i prezime kako bismo rezervisali termin.", "ev": "politika", "t": 524500.418109885, "_rx_i": 1675}
+{"seq": 3, "odobreno": "Odlično. Potrebno mi je vaše ime i ", "pusteno_tekst": "", "pusteno_do_tekst": "Odlično. Potrebno mi je vaše", "ev": "s2s_odbaceno", "t": 524500.418308844, "_rx_i": 1675}
+{"seq": 3, "fraza": "termin_odbijen", "text": "Izvinite, taj termin ipak ne mogu da potvrdim. Preneću kolegi da vas pozove.", "ev": "zamena", "t": 524501.258633698, "_rx_i": 1675}
+{"seq": 3, "text": "Odlično. Potrebno mi je vaše ime i prezime kako bismo rezervisali termin.", "prva": "", "usage": {"in": 3251, "out": 125, "in_cached": 0, "ukupno": 3572, "misli": 196, "alat_ulaz": 0, "in_detalji": [{"modality": "TEXT", "tokenCount": 2954}, {"modality": "AUDIO", "tokenCount": 64}], "out_detalji": [{"modality": "AUDIO", "tokenCount": 125}], "alat_detalji": null, "model": "models/gemini-4-live"}, "tts_chars": 35, "ev": "mozak_kraj", "t": 524501.258849477, "_rx_i": 1675}
+{"seq": 3, "ev": "odgovor_odsviran", "t": 524505.764624826, "_rx_i": 1943}
+{"ev": "vad_kraj", "t": 524508.128663594, "_rx_i": 2061}
+{"ev": "commit", "t": 524508.22851958, "_rx_i": 2066}
+{"pauza_ms": 200, "ev": "nastavak_posle_pauze", "t": 524508.328985763, "_rx_i": 2071}
+{"text": "Jelena Stojanović.", "t_stt": 524508.423866593, "ev": "stt_final", "t": 524508.423917493, "_rx_i": 2075}
+{"ev": "vad_kraj", "t": 524510.008672247, "_rx_i": 2155}
+{"ev": "commit", "t": 524510.108255985, "_rx_i": 2160}
+{"pauza_ms": 140, "ev": "nastavak_posle_pauze", "t": 524510.148523804, "_rx_i": 2162}
+{"text": "Broj nula šezdeset četiri.", "t_stt": 524510.338251454, "ev": "stt_final", "t": 524510.338313454, "_rx_i": 2171}
+{"ev": "vad_kraj", "t": 524511.48827705, "_rx_i": 2229}
+{"ev": "commit", "t": 524511.588320676, "_rx_i": 2234}
+{"pauza_ms": 260, "ev": "nastavak_posle_pauze", "t": 524511.748457656, "_rx_i": 2242}
+{"text": "Dvesta dvadeset dva.", "t_stt": 524511.771979945, "ev": "stt_final", "t": 524511.772037125, "_rx_i": 2243}
+{"seq": 4, "user": "Jelena Stojanović. Broj nula šezdeset četiri. Dvesta dvadeset dva.", "ev": "mozak_start", "t": 524511.772269803, "_rx_i": 2243}
+{"seq": 4, "zvuk_ms": 5440, "model": "models/gemini-4-live", "ev": "s2s_ulaz", "t": 524511.773487977, "_rx_i": 2243}
+{"seq": 4, "ms": 0, "ev": "s2s_sesija", "t": 524511.773627147, "_rx_i": 2243}
+{"ev": "vad_kraj", "t": 524512.64802614, "_rx_i": 2287}
+{"ev": "commit", "t": 524512.748430034, "_rx_i": 2292}
+{"seq": 4, "razlog": "zvonjac_nastavio", "ev": "otkazano", "t": 524512.928759729, "_rx_i": 2301}
+{"pauza_ms": 280, "ev": "nastavak_posle_pauze", "t": 524512.928841188, "_rx_i": 2301}
+{"seq": null, "odobreno": "", "ev": "s2s_odbaceno", "t": 524512.929210667, "_rx_i": 2301}
+{"text": "Trideset tri.", "t_stt": 524512.948135867, "ev": "stt_final", "t": 524512.948172947, "_rx_i": 2302}
+{"seq": 5, "user": "Jelena Stojanović. Broj nula šezdeset četiri. Dvesta dvadeset dva. Trideset tri.", "ev": "mozak_start", "t": 524512.948370096, "_rx_i": 2302}
+{"seq": 5, "zvuk_ms": 1180, "model": "models/gemini-4-live", "ranije": "Jelena Stojanović. Broj nula šezdeset četiri. Dvesta dvadeset dva.", "ev": "s2s_ulaz", "t": 524512.949365771, "_rx_i": 2302}
+{"seq": 5, "ms": 0, "ev": "s2s_sesija", "t": 524512.949464081, "_rx_i": 2302}
+{"seq": 5, "hedge_pobednik": null, "ev": "llm_prvi", "t": 524514.048798907, "_rx_i": 2357}
+{"ev": "vad_kraj", "t": 524514.087986791, "_rx_i": 2359}
+{"ev": "commit", "t": 524514.187582779, "_rx_i": 2364}
+{"seq": 5, "ev": "tts_tekst", "t": 524514.331423017, "_rx_i": 2371}
+{"text": "Četrdeset četiri.", "t_stt": 524514.397951801, "ev": "stt_final", "t": 524514.398018011, "_rx_i": 2374}
+{"seq": 6, "user": "Jelena Stojanović. Broj nula šezdeset četiri. Dvesta dvadeset dva. Trideset tri. Četrdeset četiri.", "ev": "mozak_start", "t": 524514.398359279, "_rx_i": 2374}
+{"seq": 6, "zvuk_ms": 1440, "model": "models/gemini-4-live", "ranije": "Jelena Stojanović. Broj nula šezdeset četiri. Dvesta dvadeset dva. Trideset tri.", "ev": "s2s_ulaz", "t": 524514.399794383, "_rx_i": 2374}
+{"seq": 6, "ms": 0, "ev": "s2s_sesija", "t": 524514.399931242, "_rx_i": 2374}
+{"seq": 6, "odobreno": "Hvala, zapisujem. ", "ev": "s2s_odbaceno", "t": 524514.40252266, "_rx_i": 2374}
+{"ev": "kapija", "t": 524514.527981815, "_rx_i": 2381}
+{"seq": 6, "ima_zvuka": false, "ev": "pusten", "t": 524514.528067494, "_rx_i": 2381}
+{"seq": 6, "hedge_pobednik": null, "ev": "llm_prvi", "t": 524515.421107989, "_rx_i": 2425}
+{"seq": 6, "ev": "tts_tekst", "t": 524515.421783886, "_rx_i": 2425}
+{"ime": "zakazi", "tag": "[ZAKAZI|Jelena Stojanović|0642223344|četvrtak 10:30|dr Jelena Marković|nije navedeno]", "ev": "s2s_funkcija", "t": 524516.796311008, "_rx_i": 2494}
+{"seq": 6, "razlog": "perebivanje", "bez_zvuka": [6], "ev": "prekid", "t": 524526.667551442, "_rx_i": 2988}
+{"seq": 6, "odobreno": "Hvala, zapisujem. ", "ev": "s2s_odbaceno", "t": 524526.66789899, "_rx_i": 2988}
+{"ev": "vad_kraj", "t": 524526.887964237, "_rx_i": 2999}
+{"ev": "commit", "t": 524526.988387091, "_rx_i": 3004}
+{"pauza_ms": 180, "ev": "nastavak_posle_pauze", "t": 524527.068310272, "_rx_i": 3008}
+{"text": "Да.", "t_stt": 524527.166958734, "ev": "stt_final", "t": 524527.167015303, "_rx_i": 3013}
+{"ev": "vad_kraj", "t": 524527.648430301, "_rx_i": 3037}
+{"ev": "commit", "t": 524527.74785108, "_rx_i": 3042}
+{"text": "Тачно је.", "t_stt": 524527.937092082, "ev": "stt_final", "t": 524527.937147822, "_rx_i": 3051}
+{"seq": 7, "user": "Jelena Stojanović. Broj nula šezdeset četiri. Dvesta dvadeset dva. Trideset tri. Četrdeset četiri. Да. Тачно је.", "ev": "mozak_start", "t": 524527.937438521, "_rx_i": 3051}
+{"seq": 7, "zvuk_ms": 1960, "model": "models/gemini-4-live", "ranije": "Jelena Stojanović. Broj nula šezdeset četiri. Dvesta dvadeset dva. Trideset tri. Četrdeset četiri.", "ev": "s2s_ulaz", "t": 524527.939138053, "_rx_i": 3051}
+{"seq": 7, "ms": 0, "ev": "s2s_sesija", "t": 524527.939279712, "_rx_i": 3051}
+{"ev": "kapija", "t": 524528.088051117, "_rx_i": 3059}
+{"seq": 7, "ima_zvuka": false, "ev": "pusten", "t": 524528.088135996, "_rx_i": 3059}
+{"seq": 7, "hedge_pobednik": null, "ev": "llm_prvi", "t": 524529.229121827, "_rx_i": 3116}
+{"seq": 7, "odobreno": "", "ev": "s2s_odbaceno", "t": 524541.028256141, "_rx_i": 3706}
+{"chars": 0, "ev": "tts_chars", "t": 524541.276152146, "_rx_i": 3707}

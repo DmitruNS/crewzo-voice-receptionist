@@ -1,0 +1,17 @@
+== tests/data/gemini_rate/cascade_g3: turns with usageMetadata in the raw log 5, s2s_ulaz 8, mozak_kraj with usage 4
+  turn 0: audio output 12.400 s, AUDIO out 228 (18.39 tok/s), out non-audio 0, in 3169, in AUDIO 76, misli 289, clientContent since the previous usage 2 - EXCLUDED: audio of several sessions
+  turn 1: audio output 5.840 s, AUDIO out 146 (25.00 tok/s), out non-audio 0, in 3246, in AUDIO 64, misli 175, clientContent since the previous usage 1
+  turn 2: audio output 14.700 s, AUDIO out 278 (18.91 tok/s), out non-audio 0, in 3363, in AUDIO 35, misli 915, clientContent since the previous usage 4 - EXCLUDED: audio of several sessions
+  turn 3: audio output 0.000 s, AUDIO out 0 (0.00 tok/s), out non-audio 71, in 3543, in AUDIO 42, misli 32, clientContent since the previous usage 1
+  turn 4: audio output 2.160 s, AUDIO out 54 (25.00 tok/s), out non-audio 0, in 3694, in AUDIO 42, misli 244, clientContent since the previous usage 0
+  seq 2: s2s_ulaz zvuk_ms 3160, in AUDIO 76 (24.05 tok/s)
+  seq 3: s2s_ulaz zvuk_ms 2880, in AUDIO 64 (22.22 tok/s)
+  seq 7: s2s_ulaz zvuk_ms 1460, in AUDIO 35 (23.97 tok/s)
+  seq 8: s2s_ulaz zvuk_ms 1980, in AUDIO 42 (21.21 tok/s)
+== tests/data/gemini_rate/s2s_k9pg: turns with usageMetadata in the raw log 2, s2s_ulaz 7, mozak_kraj with usage 2
+  turn 0: audio output 8.160 s, AUDIO out 209 (25.61 tok/s), out non-audio 0, in 3171, in AUDIO 78, misli 224, clientContent since the previous usage 2 - EXCLUDED: audio of several sessions
+  turn 1: audio output 5.000 s, AUDIO out 125 (25.00 tok/s), out non-audio 0, in 3251, in AUDIO 64, misli 196, clientContent since the previous usage 1
+  seq 2: s2s_ulaz zvuk_ms 3220, in AUDIO 78 (24.22 tok/s)
+  seq 3: s2s_ulaz zvuk_ms 2880, in AUDIO 64 (22.22 tok/s)
+OUTPUT: n=3 sum 325 tok / 13.000 s = 25.000 tok/s; per turn min 25.00 med 25.00 max 25.00
+INPUT: n=6 sum 359 tok / 15.580 s = 23.042 tok/s; per turn min 21.21 med 23.97 max 24.22

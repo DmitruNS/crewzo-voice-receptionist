@@ -1,0 +1,462 @@
+{"t": 517251.159, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "ff6b14a7-fb97-497d-8f5d-71ed7236c8ab", "resumable": true}}}
+{"t": 517260.078, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 3}}}
+{"t": 517260.08, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517260.081, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517260.352, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_START", "audioOffset": "0.600s"}}}
+{"t": 517260.565, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "ce70b1d4-3ec4-4b5a-ba30-b6c26266330c", "resumable": true}}}
+{"t": 517260.732, "v": "gemini", "smer": "in", "m": {"serverContent": {"inputTranscription": {"text": "Dobar dan."}}}}
+{"t": 517260.732, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_END", "audioOffset": "1.540s"}}}
+{"t": 517261.035, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.035, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517261.156, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.156, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.167, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}, "outputTranscription": {"text": "Dobar dan. Kako mogu "}}}}
+{"t": 517261.176, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517261.186, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.197, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517261.203, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.208, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517261.593, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.595, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517261.61, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.613, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517261.626, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.63, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517261.713, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.735, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 33280}}], "role": "model"}, "outputTranscription": {"text": "da vam pomognem"}}}}
+{"t": 517261.742, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517261.753, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}}}}
+{"t": 517262.075, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517262.076, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517262.154, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517262.164, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 30720}}], "role": "model"}, "outputTranscription": {"text": " u vezi sa stomatološkim"}}}}
+{"t": 517262.635, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517262.641, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517262.914, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517262.92, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517263.155, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517263.162, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}, "outputTranscription": {"text": " uslugama?"}}}}
+{"t": 517263.227, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 4}}}
+{"t": 517263.23, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517263.231, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517263.37, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_START", "audioOffset": "0.200s"}}}
+{"t": 517263.614, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "0a14e655-5ecd-46df-9849-7ca7eb4eaaf6", "resumable": true}}}
+{"t": 517264.287, "v": "gemini", "smer": "in", "m": {"serverContent": {"inputTranscription": {"text": "Treba mi da zakažem pregled kod doktorke Marković."}}}}
+{"t": 517264.287, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_END", "audioOffset": "3.100s"}}}
+{"t": 517264.669, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517264.67, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517264.796, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517264.796, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517264.802, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}, "outputTranscription": {"text": "Za pregled kod "}}}}
+{"t": 517264.812, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517264.813, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517264.831, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517264.843, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517264.855, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517265.178, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517265.182, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517265.224, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517265.23, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517265.3, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517265.315, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}, "outputTranscription": {"text": "doktorke Marković"}}}}
+{"t": 517265.317, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517265.328, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517265.436, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517265.446, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}
+{"t": 517265.795, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517265.808, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 28160}}], "role": "model"}, "outputTranscription": {"text": " slobodni termini"}}}}
+{"t": 517266.242, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517266.247, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517266.555, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517266.564, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517266.795, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517266.807, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}, "outputTranscription": {"text": " su četvrtak"}}}}
+{"t": 517267.117, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517267.124, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517267.435, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517267.447, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517267.681, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517267.685, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517267.802, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517267.824, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}, "outputTranscription": {"text": " u deset i trideset,"}}}}
+{"t": 517268.201, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517268.208, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517268.439, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517268.445, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517268.718, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517268.718, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517268.795, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517268.803, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}, "outputTranscription": {"text": " petak"}}}}
+{"t": 517269.049, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517269.065, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517269.315, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517269.323, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517269.561, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517269.565, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517269.796, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517269.804, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}, "outputTranscription": {"text": " u dvanaest ili"}}}}
+{"t": 517270.116, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517270.124, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517270.395, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517270.402, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517270.639, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517270.643, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517270.798, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517270.806, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}, "outputTranscription": {"text": " subota u deset"}}}}
+{"t": 517271.155, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517271.164, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517271.445, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517271.452, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517271.675, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517271.684, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517271.998, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517272.006, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}, "outputTranscription": {"text": " časova."}}}}
+{"t": 517272.319, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517272.339, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}}}}
+{"t": 517272.715, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517272.722, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517273.917, "v": "gemini", "smer": "in", "m": {"serverContent": {"generationComplete": true}}}
+{"t": 517273.918, "v": "gemini", "smer": "in", "m": {"serverContent": {"turnComplete": true}, "usageMetadata": {"promptTokenCount": 3169, "responseTokenCount": 228, "totalTokenCount": 3686, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 2870}, {"modality": "AUDIO", "tokenCount": 76}], "responseTokensDetails": [{"modality": "AUDIO", "tokenCount": 228}], "thoughtsTokenCount": 289}}}
+{"t": 517284.506, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 5}}}
+{"t": 517284.508, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517284.51, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517284.747, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_START", "audioOffset": "0.600s"}}}
+{"t": 517284.897, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "98f9110f-5b22-4a63-a665-aa7f2c0bf951", "resumable": true}}}
+{"t": 517285.49, "v": "gemini", "smer": "in", "m": {"serverContent": {"inputTranscription": {"text": "Može četvrtak u 10:30."}}}}
+{"t": 517285.492, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_END", "audioOffset": "2.880s"}}}
+{"t": 517285.862, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517285.862, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517285.998, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.007, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}, "outputTranscription": {"text": "Odlično. Potrebno mi je "}}}}
+{"t": 517286.015, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.031, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517286.033, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.039, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517286.047, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.053, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517286.364, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.373, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517286.385, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.385, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517286.537, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.537, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.551, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 28160}}], "role": "model"}, "outputTranscription": {"text": "vaše ime i prezime,"}}}}
+{"t": 517286.56, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}
+{"t": 517286.795, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517286.802, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517286.997, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517287.009, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}, "outputTranscription": {"text": " kao"}}}}
+{"t": 517287.316, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517287.327, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}}}}
+{"t": 517287.715, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517287.72, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517287.954, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517287.955, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 2560}}], "role": "model"}}}}
+{"t": 517287.994, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517288.005, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}, "outputTranscription": {"text": " i broj telefona"}}}}
+{"t": 517288.409, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517288.418, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517288.677, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517288.682, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517288.954, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517288.96, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517289.194, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517289.201, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}, "outputTranscription": {"text": " radi potvrde termina."}}}}
+{"t": 517289.474, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517289.48, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517289.719, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517289.722, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517289.957, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517289.965, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517290.275, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517290.283, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517290.517, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517290.529, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517290.754, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517290.755, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517291.836, "v": "gemini", "smer": "in", "m": {"serverContent": {"generationComplete": true}}}
+{"t": 517291.836, "v": "gemini", "smer": "in", "m": {"serverContent": {"turnComplete": true}, "usageMetadata": {"promptTokenCount": 3246, "responseTokenCount": 146, "totalTokenCount": 3567, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 2949}, {"modality": "AUDIO", "tokenCount": 64}], "responseTokensDetails": [{"modality": "AUDIO", "tokenCount": 146}], "thoughtsTokenCount": 175}}}
+{"t": 517296.273, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 7}}}
+{"t": 517296.274, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517296.276, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517296.521, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_START", "audioOffset": "0.600s"}}}
+{"t": 517296.689, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "bab30417-cb26-479e-a26f-50988d51f1b1", "resumable": true}}}
+{"t": 517297.047, "v": "gemini", "smer": "in", "m": {"serverContent": {"inputTranscription": {"text": "Jelena Stojanović"}}}}
+{"t": 517297.047, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_END", "audioOffset": "2.020s"}}}
+{"t": 517297.407, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.407, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517297.567, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.567, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.576, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}, "outputTranscription": {"text": "Hvala, zapisujem. "}}}}
+{"t": 517297.587, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517297.587, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.603, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517297.603, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.612, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517297.919, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.925, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517297.935, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.939, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517297.951, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517297.955, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517298.005, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517298.014, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}, "outputTranscription": {"text": "Broj je"}}}}
+{"t": 517298.018, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517298.029, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517298.367, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517298.379, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517298.398, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517298.404, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517298.558, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517298.57, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}, "outputTranscription": {"text": " plus tri osam"}}}}
+{"t": 517298.919, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517298.928, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517299.238, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517299.246, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517299.404, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517299.404, "v": "gemini", "smer": "in", "m": {"toolCall": {"functionCalls": [{"name": "zakazi", "args": {"ime_prezime": "Jelena Stojanović", "telefon": "381642223344", "termin": "četvrtak 10:30", "razlog": "nije navedeno", "lekar": "dr Jelena Marković"}, "id": "call_2335818609183843840"}]}}}
+{"t": 517299.478, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517299.479, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517299.559, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517299.568, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}, "outputTranscription": {"text": " jedan šest čiriti"}}}}
+{"t": 517299.638, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 8}}}
+{"t": 517299.64, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517299.643, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517300.007, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "050bced5-5d42-44f8-a43b-fa8e4e5793b7", "resumable": true}}}
+{"t": 517300.812, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 8}}}
+{"t": 517300.813, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517300.814, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517300.955, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_START", "audioOffset": "0.200s"}}}
+{"t": 517301.246, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "545a41c9-2872-4953-b4fd-ac6719c462fd", "resumable": true}}}
+{"t": 517301.328, "v": "gemini", "smer": "in", "m": {"serverContent": {"inputTranscription": {"text": "33"}}}}
+{"t": 517301.328, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_END", "audioOffset": "1.180s"}}}
+{"t": 517301.725, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517301.726, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517301.849, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517301.849, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 4}}], "role": "model"}, "outputTranscription": {"text": "Hvala, "}}}}
+{"t": 517301.852, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517301.864, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517301.871, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517301.875, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517301.902, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517301.911, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517302.267, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 8}}}
+{"t": 517302.268, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517302.27, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517302.449, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_START", "audioOffset": "0.320s"}}}
+{"t": 517302.632, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "cb8655bf-951e-45cf-9803-503bb6aef271", "resumable": true}}}
+{"t": 517302.881, "v": "gemini", "smer": "in", "m": {"serverContent": {"inputTranscription": {"text": "74"}}}}
+{"t": 517302.882, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_END", "audioOffset": "1.460s"}}}
+{"t": 517303.436, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517303.436, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517303.574, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517303.574, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 4}}], "role": "model"}, "outputTranscription": {"text": "Hvala, zapisujem. "}}}}
+{"t": 517303.577, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517303.582, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 6400}}], "role": "model"}}}}
+{"t": 517303.626, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517303.639, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517303.659, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517303.669, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517304.042, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.059, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517304.11, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.126, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}, "outputTranscription": {"text": "Vaš broj"}}}}
+{"t": 517304.131, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.147, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517304.337, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.347, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517304.369, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.377, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517304.426, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.436, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}, "outputTranscription": {"text": " je nula šest"}}}}
+{"t": 517304.564, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.574, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517304.883, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517304.895, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}
+{"t": 517305.243, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517305.244, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517305.323, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517305.335, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}, "outputTranscription": {"text": " četiri, dva"}}}}
+{"t": 517305.683, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517305.695, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}}}}
+{"t": 517306.082, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517306.091, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517306.323, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517306.336, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 28160}}], "role": "model"}, "outputTranscription": {"text": " dva dva, tri"}}}}
+{"t": 517306.763, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517306.773, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517307.082, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517307.091, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517307.323, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517307.334, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}, "outputTranscription": {"text": " tri četiri četiri."}}}}
+{"t": 517307.683, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517307.691, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517307.923, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517307.934, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}
+{"t": 517308.283, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517308.287, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 2560}}], "role": "model"}}}}
+{"t": 517308.323, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517308.337, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 28160}}], "role": "model"}, "outputTranscription": {"text": " Jelena"}}}}
+{"t": 517308.763, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517308.771, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517309.002, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517309.011, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517309.243, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517309.244, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517309.328, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517309.339, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}, "outputTranscription": {"text": " Stojanović, četvrtak"}}}}
+{"t": 517309.723, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517309.732, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517309.965, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517309.972, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517310.203, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517310.206, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517310.324, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517310.332, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}, "outputTranscription": {"text": " u deset i trideset,"}}}}
+{"t": 517310.563, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517310.574, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}
+{"t": 517310.925, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517310.935, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517311.163, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517311.171, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517311.403, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517311.412, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}, "outputTranscription": {"text": " je li sve tačno?"}}}}
+{"t": 517311.643, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517311.654, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517311.963, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517311.975, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}
+{"t": 517312.323, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517312.332, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517312.603, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517312.615, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517312.922, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517312.935, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}}}}
+{"t": 517313.323, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517313.326, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517314.443, "v": "gemini", "smer": "in", "m": {"serverContent": {"generationComplete": true}}}
+{"t": 517314.445, "v": "gemini", "smer": "in", "m": {"serverContent": {"turnComplete": true}, "usageMetadata": {"promptTokenCount": 3363, "responseTokenCount": 278, "totalTokenCount": 4556, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 3085}, {"modality": "AUDIO", "tokenCount": 35}], "responseTokensDetails": [{"modality": "AUDIO", "tokenCount": 278}], "thoughtsTokenCount": 915}}}
+{"t": 517324.788, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": false, "n_turns": 9}}}
+{"t": 517324.789, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityStart": {}}}}
+{"t": 517324.79, "v": "gemini", "smer": "out", "m": {"realtimeInput": {"activityEnd": {}}}}
+{"t": 517325.034, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_START", "audioOffset": "0.640s"}}}
+{"t": 517325.276, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "bc588f89-a70c-4a17-9bba-a5fbb3903fd8", "resumable": true}}}
+{"t": 517325.515, "v": "gemini", "smer": "in", "m": {"serverContent": {"inputTranscription": {"text": "Да, точное."}}}}
+{"t": 517325.515, "v": "gemini", "smer": "in", "m": {"voiceActivity": {"type": "ACTIVITY_END", "audioOffset": "1.980s"}}}
+{"t": 517326.304, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517326.307, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517326.307, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517326.307, "v": "gemini", "smer": "in", "m": {"toolCall": {"functionCalls": [{"name": "zakazi", "args": {"ime_prezime": "Jelena Stojanović", "termin": "četvrtak 10:30", "razlog": "nije navedeno", "lekar": "dr Jelena Marković", "telefon": "0642223344"}, "id": "call_4809454339301597298"}]}}}
+{"t": 517326.307, "v": "gemini", "smer": "in", "m": {"serverContent": {"generationComplete": true}}}
+{"t": 517326.309, "v": "gemini", "smer": "in", "m": {"serverContent": {"turnComplete": true}, "usageMetadata": {"promptTokenCount": 3543, "responseTokenCount": 71, "totalTokenCount": 3646, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 3248}, {"modality": "AUDIO", "tokenCount": 42}], "thoughtsTokenCount": 32}}}
+{"t": 517326.31, "v": "gemini", "smer": "out", "m": {"toolResponse": {"functionResponses": [{"id": "call_4809454339301597298", "name": "zakazi", "response": {"result": "Zahtev je primljen i čeka potvrdu pozivaoca: ništa još nije upisano, sistem upisuje tek posle njegovog «da». Sada izgovori pozivaocu svoj odgovor iz ovog koraka, bez ponovnog poziva funkcije.", "scheduling": "WHEN_IDLE"}}]}}}
+{"t": 517326.696, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517326.7, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517326.838, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517326.839, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517326.852, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}, "outputTranscription": {"text": "Odlično, zabeležila "}}}}
+{"t": 517326.862, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517326.862, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517326.879, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517326.879, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517326.889, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517327.316, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517327.318, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517327.345, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517327.351, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517327.406, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517327.421, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 28160}}], "role": "model"}, "outputTranscription": {"text": "sam vaš"}}}}
+{"t": 517327.445, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517327.456, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}
+{"t": 517327.638, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517327.648, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517327.878, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517327.881, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517327.999, "v": "gemini", "smer": "in", "m": {"serverContent": {"outputTranscription": {"text": " zahtev."}}}}
+{"t": 517328.999, "v": "gemini", "smer": "in", "m": {"serverContent": {"generationComplete": true}}}
+{"t": 517329.0, "v": "gemini", "smer": "in", "m": {"serverContent": {"turnComplete": true}, "usageMetadata": {"promptTokenCount": 3694, "responseTokenCount": 54, "totalTokenCount": 3992, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 3361}, {"modality": "AUDIO", "tokenCount": 42}], "responseTokensDetails": [{"modality": "AUDIO", "tokenCount": 54}], "thoughtsTokenCount": 244}}}
+{"t": 517329.351, "v": "gemini", "smer": "out", "m": {"clientContent": {"turnComplete": true, "n_turns": 1}}}
+{"t": 517329.352, "v": "gemini", "smer": "in", "m": {"sessionResumptionUpdate": {"newHandle": "74605ec5-bb47-4673-ade4-7894b0ee3609", "resumable": true}}}
+{"t": 517329.791, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517329.791, "v": "gemini", "smer": "in", "m": {"serverContent": {}}}
+{"t": 517329.927, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517329.928, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 4}}], "role": "model"}, "outputTranscription": {"text": "Upisujem: Jelena "}}}}
+{"t": 517329.935, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517329.936, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 3840}}], "role": "model"}}}}
+{"t": 517329.967, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517329.975, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517330.002, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.017, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517330.019, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.024, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517330.035, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.042, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517330.076, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.083, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}, "outputTranscription": {"text": "Stojanović,"}}}}
+{"t": 517330.085, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.094, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517330.118, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.124, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517330.273, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.28, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517330.472, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.476, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517330.593, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.595, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 2560}}], "role": "model"}}}}
+{"t": 517330.633, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.641, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}, "outputTranscription": {"text": " telefon"}}}}
+{"t": 517330.873, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517330.881, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517331.072, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517331.079, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517331.233, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517331.236, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517331.358, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517331.36, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 7680}}], "role": "model"}}}}
+{"t": 517331.472, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517331.479, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517331.632, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517331.647, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 28160}}], "role": "model"}, "outputTranscription": {"text": " nula šest"}}}}
+{"t": 517332.073, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517332.082, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517332.313, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517332.322, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517332.634, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517332.65, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 28160}}], "role": "model"}, "outputTranscription": {"text": " četiri, dva"}}}}
+{"t": 517333.073, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517333.081, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517333.313, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517333.322, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517333.633, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517333.642, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}, "outputTranscription": {"text": " dva dva, tri"}}}}
+{"t": 517333.954, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517333.962, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517334.235, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517334.245, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}}}}
+{"t": 517334.633, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517334.645, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 25600}}], "role": "model"}, "outputTranscription": {"text": " tri četiri četiri,"}}}}
+{"t": 517335.033, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517335.043, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517335.284, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517335.293, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}}}}
+{"t": 517335.553, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517335.556, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 5120}}], "role": "model"}}}}
+{"t": 517335.633, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517335.646, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 17920}}], "role": "model"}, "outputTranscription": {"text": " četvrtak,"}}}}
+{"t": 517335.913, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517335.92, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517336.153, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517336.162, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}}}}
+{"t": 517336.477, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517336.479, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 10240}}], "role": "model"}}}}
+{"t": 517336.633, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517336.642, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}, "outputTranscription": {"text": " deset"}}}}
+{"t": 517336.954, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517336.961, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517337.192, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517337.201, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 15360}}], "role": "model"}}}}
+{"t": 517337.433, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517337.442, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 12800}}], "role": "model"}}}}
+{"t": 517337.636, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517337.643, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 20480}}], "role": "model"}, "outputTranscription": {"text": " i trideset,"}}}}
+{"t": 517337.957, "v": "gemini", "smer": "in", "m": {}}
+{"t": 517337.964, "v": "gemini", "smer": "in", "m": {"serverContent": {"modelTurn": {"parts": [{"inlineData": {"mimeType": "audio/pcm;rate=24000", "data": 23040}}], "role": "model"}}}}

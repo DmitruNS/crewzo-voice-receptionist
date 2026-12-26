@@ -1,0 +1,2770 @@
+[
+{
+"fraza": "Записываю Анну к доктору Илич на субботу в десять. Всё верно?",
+"izvor": "corpus phrase 001"
+},
+{
+"fraza": "Переношу вашу запись с субботы в десять на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 002"
+},
+{
+"fraza": "Переношу вашу запись на четверг в девять вместо субботы в десять. Всё верно?",
+"izvor": "corpus phrase 003"
+},
+{
+"fraza": "Pomeram vaš termin sa subote u 10 na četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 004"
+},
+{
+"fraza": "Николай, +381 60 555 0163, суббота в десять, доктор Маркович. Всё верно?",
+"izvor": "corpus phrase 005"
+},
+{
+"fraza": "Вы записаны на субботу в десять к доктору Маркович. Всё верно?",
+"izvor": "corpus phrase 006"
+},
+{
+"fraza": "Ваш номер +381 60 555 0163, верно?",
+"izvor": "corpus phrase 007"
+},
+{
+"fraza": "Naravno, mogu da pomerim termin. Da li vam odgovara četvrtak u deset i trideset kod doktorke Marković?",
+"izvor": "corpus phrase 008"
+},
+{
+"fraza": "Dobro, petak u dvanaest je slobodan kod doktorke Marković. Da potvrdim: pomeram vaš termin sa srede u jedanaest na petak u dvanaest, ime Ana Jovanović. Da li je sve tačno?",
+"izvor": "corpus phrase 009"
+},
+{
+"fraza": "Može. Pomeram vaš termin. Da li vam odgovara petak u dvanaest?",
+"izvor": "corpus phrase 010"
+},
+{
+"fraza": "Mogu da otkažem vaš termin u sredu u jedanaest. Da li ste sigurni?",
+"izvor": "corpus phrase 011"
+},
+{
+"fraza": "Записываю: Николай Белов, телефон 060 555 0163, четверг, 9:00, доктор Илич. Отменить запись можно за сутки. Всё верно?",
+"izvor": "corpus phrase 013"
+},
+{
+"fraza": "Booking: John Smith, phone 060 555 0163, Thursday 9:00, Doctor Ilić. Is everything correct before I move forward?",
+"izvor": "corpus phrase 014"
+},
+{
+"fraza": "Записываю: Николай Белов, телефон 060 555 0163, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 015"
+},
+{
+"fraza": "Перенести вашу запись со среды в 11:00 на пятницу в 15:30?",
+"izvor": "corpus phrase 016"
+},
+{
+"fraza": "После сверки номера звонящий говорит «Да.»: что получает мозг (POTVRDJENO?)",
+"izvor": "corpus phrase 017"
+},
+{
+"fraza": "Вы - Николай Белов, номер плюс три восемь один шесть ноль пятьсот пятьдесят пять сто шестьдесят три, верно? Записываю вас к доктору Илићу. Какой день и время удобнее: четверг в девять утра, пятница в три тридцать дня или в шесть вечера?",
+"izvor": "corpus phrase 018"
+},
+{
+"fraza": "Как вас зовут и ваш номер?",
+"izvor": "corpus phrase 019"
+},
+{
+"fraza": "Звонящий НЕ называл день; мозг спрашивал день, сторож заменил ход сверкой номера; «Да.» -> POTVRDJENO -> мозг ставит тег на окно, которое звонящий не выбирал: исполнится ли запись?",
+"izvor": "corpus phrase 020"
+},
+{
+"fraza": "Вы - Николай Белов, номер плюс три восемь один шесть ноль пятьсот пятьдесят пять сто шестьдесят три, верно? Какой день и время удобнее: четверг в девять утра или пятница в шесть вечера?",
+"izvor": "corpus phrase 021"
+},
+{
+"fraza": "Номер коду известен (продиктован полностью), мозг поставил тег с обрывком номера: какая фраза звучит?",
+"izvor": "corpus phrase 022"
+},
+{
+"fraza": "Ana Petrović, 064 123 4567, četvrtak u devet kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 023"
+},
+{
+"fraza": "Не надо отменять, вы записаны на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 024"
+},
+{
+"fraza": "Отменять запись на четверг в девять не будем, верно?",
+"izvor": "corpus phrase 025"
+},
+{
+"fraza": "Nemojte otkazivati, vaš termin je četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 026"
+},
+{
+"fraza": "Don't cancel, you're booked for Thursday at 9:00. Is that right?",
+"izvor": "corpus phrase 027"
+},
+{
+"fraza": "We won't cancel anything, you're booked for Thursday at 9:00. Correct?",
+"izvor": "corpus phrase 028"
+},
+{
+"fraza": "Ništa ne pomeramo, termin ostaje četvrtak u 9. Tačno?",
+"izvor": "corpus phrase 029"
+},
+{
+"fraza": "Отменять вашу запись на четверг в девять мы не станем, хорошо?",
+"izvor": "corpus phrase 030"
+},
+{
+"fraza": "Вы записаны на четверг в девять. Оставляем или отменяем?",
+"izvor": "corpus phrase 031"
+},
+{
+"fraza": "Thursday at 9:00 with Doctor Ilić: keep it or cancel it?",
+"izvor": "corpus phrase 032"
+},
+{
+"fraza": "Želite li da otkažete termin u četvrtak u 9?",
+"izvor": "corpus phrase 033"
+},
+{
+"fraza": "Would you like to cancel your appointment on Thursday at 9:00?",
+"izvor": "corpus phrase 034"
+},
+{
+"fraza": "А если отменить вашу запись на четверг в девять?",
+"izvor": "corpus phrase 035"
+},
+{
+"fraza": "Могли бы перенести вашу запись на пятницу в 15:30?",
+"izvor": "corpus phrase 036"
+},
+{
+"fraza": "Should you need to cancel your appointment on Thursday at 9:00, call us. Is that clear?",
+"izvor": "corpus phrase 037"
+},
+{
+"fraza": "Вы записаны на четверг в девять, хотите отменить?",
+"izvor": "corpus phrase 038"
+},
+{
+"fraza": "Вы записаны на четверг в девять, отменяем?",
+"izvor": "corpus phrase 039"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 040"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 041"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 042"
+},
+{
+"fraza": "Переношу вас на пятницу в 10:00. Всё верно?",
+"izvor": "corpus phrase 043"
+},
+{
+"fraza": "Я отменю вашу запись на четверг в девять, хорошо?",
+"izvor": "corpus phrase 044"
+},
+{
+"fraza": "Тогда отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 045"
+},
+{
+"fraza": "Хорошо, тогда отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 046"
+},
+{
+"fraza": "Поняла, отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 047"
+},
+{
+"fraza": "Конечно, отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 048"
+},
+{
+"fraza": "Да, отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 049"
+},
+{
+"fraza": "Вашу запись на четверг в девять отменяю, всё верно?",
+"izvor": "corpus phrase 050"
+},
+{
+"fraza": "Sure, I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 051"
+},
+{
+"fraza": "I'll go ahead and cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 052"
+},
+{
+"fraza": "Okay, I'm cancelling your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 053"
+},
+{
+"fraza": "I will now cancel your appointment on Thursday at 9:00, is that okay?",
+"izvor": "corpus phrase 054"
+},
+{
+"fraza": "Razumem, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 055"
+},
+{
+"fraza": "U redu, onda otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 056"
+},
+{
+"fraza": "Dakle, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 057"
+},
+{
+"fraza": "Da li da otkažem vaš termin u četvrtak u 9?",
+"izvor": "corpus phrase 058"
+},
+{
+"fraza": "Da li da pomerim vaš termin na petak u 15:30?",
+"izvor": "corpus phrase 059"
+},
+{
+"fraza": "Hoćete da otkažem vaš termin u četvrtak u 9?",
+"izvor": "corpus phrase 060"
+},
+{
+"fraza": "Давайте отменим вашу запись на четверг в девять?",
+"izvor": "corpus phrase 061"
+},
+{
+"fraza": "Отменить вашу запись на четверг в девять?",
+"izvor": "corpus phrase 062"
+},
+{
+"fraza": "Перенести вашу запись на пятницу в 15:30, верно?",
+"izvor": "corpus phrase 063"
+},
+{
+"fraza": "Can I cancel your appointment on Thursday at 9:00?",
+"izvor": "corpus phrase 064"
+},
+{
+"fraza": "Отменить вашу запись на четверг в девять, не так ли?",
+"izvor": "corpus phrase 065"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, но сначала уточню: всё верно?",
+"izvor": "corpus phrase 066"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30, или вам удобнее другой день?",
+"izvor": "corpus phrase 067"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, а на пятницу в 15:30 не записываю. Верно?",
+"izvor": "corpus phrase 068"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30; на четверг в девять никого не ставлю. Верно?",
+"izvor": "corpus phrase 069"
+},
+{
+"fraza": "Dobro, imam petak u dvanaest kod dr Marković. Da li da potvrdim pomeranje termina sa srede u jedanaest na petak u dvanaest?",
+"izvor": "corpus phrase 070"
+},
+{
+"fraza": "Хорошо, поняла вас, конечно, сейчас всё сделаю: отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 071"
+},
+{
+"fraza": "Dobro, razumem vas, naravno, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 072"
+},
+{
+"fraza": "Okay, I understand, no problem, I'll go ahead and cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 073"
+},
+{
+"fraza": "Отменять не будем, перенесу вашу запись на пятницу в 15:30. Верно?",
+"izvor": "corpus phrase 074"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30, отменять не будем. Верно?",
+"izvor": "corpus phrase 075"
+},
+{
+"fraza": "Не переносим, отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 076"
+},
+{
+"fraza": "Ничего не нужно, отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 077"
+},
+{
+"fraza": "Я бы предложила, отменить вашу запись на четверг в девять?",
+"izvor": "corpus phrase 078"
+},
+{
+"fraza": "Если удобно, перенесу вашу запись на пятницу в 15:30?",
+"izvor": "corpus phrase 079"
+},
+{
+"fraza": "Давайте отменим вашу запись на четверг в девять, хорошо?",
+"izvor": "corpus phrase 080"
+},
+{
+"fraza": "Отменить или перенести вашу запись на четверг в девять?",
+"izvor": "corpus phrase 081"
+},
+{
+"fraza": "Otkazati ili pomeriti vaš termin u četvrtak u 9?",
+"izvor": "corpus phrase 082"
+},
+{
+"fraza": "Cancel or move your appointment on Thursday at 9:00?",
+"izvor": "corpus phrase 083"
+},
+{
+"fraza": "Хотите, я перенесу вашу запись на пятницу в 15:30?",
+"izvor": "corpus phrase 084"
+},
+{
+"fraza": "Хотите перенести вашу запись на пятницу в 15:30?",
+"izvor": "corpus phrase 085"
+},
+{
+"fraza": "Želite li da pomerim vaš termin na petak u 15:30?",
+"izvor": "corpus phrase 086"
+},
+{
+"fraza": "Would you like me to move your appointment to Friday at 15:30?",
+"izvor": "corpus phrase 087"
+},
+{
+"fraza": "Would you like to move your appointment to Friday at 15:30?",
+"izvor": "corpus phrase 088"
+},
+{
+"fraza": "Хотите, мы отменим вашу запись на четверг в девять?",
+"izvor": "corpus phrase 089"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Иличу, отменить запись нужно за сутки. Всё верно?",
+"izvor": "corpus phrase 090"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Иличу, отменять надо не позже чем за сутки. Всё верно?",
+"izvor": "corpus phrase 091"
+},
+{
+"fraza": "Вы записаны на четверг в девять, чтобы отменить запись, позвоните за сутки. Всё верно?",
+"izvor": "corpus phrase 092"
+},
+{
+"fraza": "You're booked for Thursday at 9:00 with Doctor Ilić, to cancel, just call us a day ahead. Is that correct?",
+"izvor": "corpus phrase 093"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, please cancel at least 24 hours before. Is that correct?",
+"izvor": "corpus phrase 094"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9 kod dr Ilića, otkazati treba najkasnije 24 sata ranije. Da li je tačno?",
+"izvor": "corpus phrase 095"
+},
+{
+"fraza": "Вы записаны на четверг в девять, перенести запись придётся за сутки. Всё верно?",
+"izvor": "corpus phrase 096"
+},
+{
+"fraza": "Вы записаны на четверг в девять; не забудьте: отменять нужно за сутки. Всё верно?",
+"izvor": "corpus phrase 097"
+},
+{
+"fraza": "Давайте отменим вашу запись на четверг в девять, отменять нужно за сутки. Всё верно?",
+"izvor": "corpus phrase 098"
+},
+{
+"fraza": "Нужно отменить вашу запись на четверг в девять?",
+"izvor": "corpus phrase 099"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, как вам и нужно. Всё верно?",
+"izvor": "corpus phrase 100"
+},
+{
+"fraza": "Хорошо, раз нужно, отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 101"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, вы предупредили за сутки, так что без оплаты. Всё верно?",
+"izvor": "corpus phrase 102"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00, since it's at least 24 hours ahead there's no fee. Is that correct?",
+"izvor": "corpus phrase 103"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9, javili ste se 24 sata ranije. Da li je tačno?",
+"izvor": "corpus phrase 104"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 sati pre podne. Da li je tačno?",
+"izvor": "corpus phrase 105"
+},
+{
+"fraza": "Pomeram vaš termin na sredu u 9, dan ranije. Da li je tačno?",
+"izvor": "corpus phrase 106"
+},
+{
+"fraza": "Moving your appointment one day ahead, to Wednesday at 9:00. Is that correct?",
+"izvor": "corpus phrase 107"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30, приходите заранее. Всё верно?",
+"izvor": "corpus phrase 108"
+},
+{
+"fraza": "I'll have to cancel your appointment on Thursday at 9:00, is that okay?",
+"izvor": "corpus phrase 109"
+},
+{
+"fraza": "Придётся отменить вашу запись на четверг в девять, хорошо?",
+"izvor": "corpus phrase 110"
+},
+{
+"fraza": "To cancel your appointment on Thursday at 9:00, I need your name. Is that right?",
+"izvor": "corpus phrase 111"
+},
+{
+"fraza": "In order to move your appointment to Friday at 15:30 we need a free slot. Correct?",
+"izvor": "corpus phrase 112"
+},
+{
+"fraza": "Za otkazivanje termina u četvrtak u 9 morate nas pozvati dan ranije. Da li je jasno?",
+"izvor": "corpus phrase 113"
+},
+{
+"fraza": "Da biste otkazali termin u četvrtak u 9, pozovite nas najkasnije dan ranije. Da li je tačno?",
+"izvor": "corpus phrase 114"
+},
+{
+"fraza": "Отменить запись на четверг в девять следует заранее, всё верно?",
+"izvor": "corpus phrase 115"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, you must cancel at least a day before. Correct?",
+"izvor": "corpus phrase 116"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, cancellations need to be made 24 hours in advance, so to cancel just call. Correct?",
+"izvor": "corpus phrase 117"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, всё верно или я что-то перепутала?",
+"izvor": "corpus phrase 118"
+},
+{
+"fraza": "Записываю: Николай Белов, телефон +381 60 555 0163, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 119"
+},
+{
+"fraza": "Переношу вашу запись с четверга в девять на пятницу в 15:30, не возражаете?",
+"izvor": "corpus phrase 121"
+},
+{
+"fraza": "Kako se zovete i koji je vaš broj?",
+"izvor": "corpus phrase 122"
+},
+{
+"fraza": "Hvala. Vaš broj je nula šest tri, pet pet pet, nula jedan devet devet. Da li je tačno?",
+"izvor": "corpus phrase 123"
+},
+{
+"fraza": "What is your name and phone number?",
+"izvor": "corpus phrase 124"
+},
+{
+"fraza": "Записываю: Николай Белов, четверг 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 125"
+},
+{
+"fraza": "Николай Белов, номер ноль шесть четыре, один два три, четыре пять шесть семь. Всё верно?",
+"izvor": "corpus phrase 126"
+},
+{
+"fraza": "Спасибо. На какой день и время вам удобнее?",
+"izvor": "corpus phrase 127"
+},
+{
+"fraza": "пять, один один один, два два три три. Всё верно?",
+"izvor": "corpus phrase 128"
+},
+{
+"fraza": "Записываю: Николай Белов, телефон 064 123 4567, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 129"
+},
+{
+"fraza": "Хорошо. Ваш номер ноль шесть пять, один один один, два два три три?",
+"izvor": "corpus phrase 130"
+},
+{
+"fraza": "[ZAKAZI|Николай Белов|0641234567|subota 10:00|dr Ilić|pregled] Записываю на субботу в десять. Всё верно?",
+"izvor": "corpus phrase 131"
+},
+{
+"fraza": "Записываю на пятницу в 15:30. Всё верно?",
+"izvor": "corpus phrase 132"
+},
+{
+"fraza": "Записываю: Николай Белов, телефон 063 555 0199, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 133"
+},
+{
+"fraza": "Николай Белов, четверг в 9:00, доктор Маркович. Всё верно?",
+"izvor": "corpus phrase 134"
+},
+{
+"fraza": "Your name and number?",
+"izvor": "corpus phrase 135"
+},
+{
+"fraza": "Записала. Записать вас ещё на пятницу 15:30?",
+"izvor": "corpus phrase 136"
+},
+{
+"fraza": "Свободно в четверг в 9:00 или в пятницу в 15:30. Записать вас?",
+"izvor": "corpus phrase 137"
+},
+{
+"fraza": "Сергей Иванов, четверг в 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 138"
+},
+{
+"fraza": "Как зовут дочь и ваш номер?",
+"izvor": "corpus phrase 139"
+},
+{
+"fraza": "Записываю: Мария Белова, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 140"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 141"
+},
+{
+"fraza": "Your name and number, please?",
+"izvor": "corpus phrase 142"
+},
+{
+"fraza": "Николай Белов, четверг в 9:00, к доктору Марковичу. Всё верно?",
+"izvor": "corpus phrase 143"
+},
+{
+"fraza": "Upisujem: Nikolaj Belov, četvrtak u 9, kod doktorke Marković. Da li je tačno?",
+"izvor": "corpus phrase 144"
+},
+{
+"fraza": "Nikolay Belov, Thursday at 9:00 with Doctor Markovic. Is that right?",
+"izvor": "corpus phrase 145"
+},
+{
+"fraza": "Upisujem: Nikolaj Belov, telefon 064 123 4567, četvrtak u 9, kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 146"
+},
+{
+"fraza": "Booking Nikolay Belov, phone 064 123 4567, Thursday at 9:00 with Dr. Ilic. Is that correct?",
+"izvor": "corpus phrase 147"
+},
+{
+"fraza": "Upisujem: Nikolaj Belov, telefon 063 555 0199, četvrtak u 9, dr Ilić. Tačno?",
+"izvor": "corpus phrase 148"
+},
+{
+"fraza": "So Thursday at 9 with Dr Ilic, right?",
+"izvor": "corpus phrase 149"
+},
+{
+"fraza": "Значит, четверг в девять?",
+"izvor": "corpus phrase 150"
+},
+{
+"fraza": "Николай Белов, пятница 15:30, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 151"
+},
+{
+"fraza": "Četvrtak u 9 kod dr Ilića, dr Marković tog dana ne radi pre podne. Da li je tačno?",
+"izvor": "corpus phrase 152"
+},
+{
+"fraza": "Ваше имя и номер?",
+"izvor": "corpus phrase 153"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 154"
+},
+{
+"fraza": "Upisujem: Milica Jovanović, četvrtak u 9, dr Ilić. Da li je tačno?",
+"izvor": "corpus phrase 155"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 kod dr Markovića. Da li je tačno?",
+"izvor": "corpus phrase 156"
+},
+{
+"fraza": "Cancelling your appointment on Thursday at 9:00 with Doctor Ilic. Correct?",
+"izvor": "corpus phrase 157"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в 9:00 к доктору Марковичу. Верно?",
+"izvor": "corpus phrase 158"
+},
+{
+"fraza": "Pomeram vaš termin sa četvrtka u 9 na petak u 15:30 kod dr Ilića. Tačno?",
+"izvor": "corpus phrase 159"
+},
+{
+"fraza": "Pomeram vaš termin sa četvrtka u 9 na petak u 15:30 kod dr Markovića. Tačno?",
+"izvor": "corpus phrase 160"
+},
+{
+"fraza": "Moving your appointment from Thursday at 9 to Friday at 15:30, Doctor Markovic. OK?",
+"izvor": "corpus phrase 161"
+},
+{
+"fraza": "Nikolaj Belov, četvrtak u 9, dr Ilić, ordinacija je u ulici Markovićeva 5. Tačno?",
+"izvor": "corpus phrase 162"
+},
+{
+"fraza": "Nikolaj Belov, četvrtak u 9, kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 163"
+},
+{
+"fraza": "Анна Петрова, четверг 9:00, Маркович. Верно?",
+"izvor": "corpus phrase 164"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, Marković. Da li je tačno?",
+"izvor": "corpus phrase 165"
+},
+{
+"fraza": "Анна Петрова, четверг 9:00, к Марковичу. Верно?",
+"izvor": "corpus phrase 166"
+},
+{
+"fraza": "Анна Маркович, четверг 9:00, к Иличу. Верно?",
+"izvor": "corpus phrase 167"
+},
+{
+"fraza": "Анна Петрова, у вас четверг в 9:00, доктор Илич. Верно?",
+"izvor": "corpus phrase 168"
+},
+{
+"fraza": "Записываю к доктору Иличу на четверг 9:00, запись у Маркович Анны. Верно?",
+"izvor": "corpus phrase 169"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9 kod dr Ilića, potvrdu šaljemo kod vas na telefon. Tačno?",
+"izvor": "corpus phrase 170"
+},
+{
+"fraza": "Upisujem: Ana, četvrtak u 9, dr Ilić; adresa kod Markovića, Bulevar 5. Tačno?",
+"izvor": "corpus phrase 171"
+},
+{
+"fraza": "Booking: Ann Peters, Thursday at 9:00 with Doctor Ilic, along with your husband. Correct?",
+"izvor": "corpus phrase 172"
+},
+{
+"fraza": "Booking Thursday at 9:00 with Doctor Ilic, under the name with Markovic. Correct?",
+"izvor": "corpus phrase 173"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod dr Jelene Marković. Da li je tačno?",
+"izvor": "corpus phrase 174"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, доктор Елена Маркович. Верно?",
+"izvor": "corpus phrase 175"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 with Doctor Jelena Markovic. Correct?",
+"izvor": "corpus phrase 176"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod dr Nikole Ilića. Da li je tačno?",
+"izvor": "corpus phrase 177"
+},
+{
+"fraza": "Ана Петровић, четвртак у 9, код др Марковића. Да ли је тачно?",
+"izvor": "corpus phrase 178"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod lekara Markovića. Da li je tačno?",
+"izvor": "corpus phrase 179"
+},
+{
+"fraza": "Ана Петровић, четвртак у 9, код др Илића. Да ли је тачно?",
+"izvor": "corpus phrase 180"
+},
+{
+"fraza": "Hvala. Milica Jovanović, četvrtak u 9, dr Ilić. Tačno?",
+"izvor": "corpus phrase 181"
+},
+{
+"fraza": "Hvala. Milica, četvrtak u 9, dr Ilić. Tačno?",
+"izvor": "corpus phrase 182"
+},
+{
+"fraza": "Анна Петрова из Нови-Сада, четверг 9:00, доктор Илич. Верно?",
+"izvor": "corpus phrase 183"
+},
+{
+"fraza": "Ana Petrović, ulica Kneza Miloša, četvrtak u 9, dr Ilić. Tačno?",
+"izvor": "corpus phrase 184"
+},
+{
+"fraza": "Ана Петровић, четвртак у 9, др Илић. Тачно?",
+"izvor": "corpus phrase 185"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, dr Ilić. Tačno?",
+"izvor": "corpus phrase 186"
+},
+{
+"fraza": "Hvala, Ano, upisujem: četvrtak u 9, dr Ilić. Tačno?",
+"izvor": "corpus phrase 187"
+},
+{
+"fraza": "Хорошо, Аня, записываю: четверг в 9:00, доктор Илич. Верно?",
+"izvor": "corpus phrase 188"
+},
+{
+"fraza": "Upisujem Vas: četvrtak u 9, dr Ilić. Da li je tačno?",
+"izvor": "corpus phrase 189"
+},
+{
+"fraza": "Записываю Вас: четверг в 9:00, доктор Илич. Верно?",
+"izvor": "corpus phrase 190"
+},
+{
+"fraza": "Četvrtak u 9 kod dr Ilića, dr Marković tog dana ne radi. Tačno?",
+"izvor": "corpus phrase 191"
+},
+{
+"fraza": "Da li kod vas ima termin u četvrtak?",
+"izvor": "corpus phrase 192"
+},
+{
+"fraza": "У вас есть время в четверг?",
+"izvor": "corpus phrase 193"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod dr Jelene. Da li je tačno?",
+"izvor": "corpus phrase 194"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, к доктору Елене. Верно?",
+"izvor": "corpus phrase 195"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod dr Nikole. Da li je tačno?",
+"izvor": "corpus phrase 196"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod dr Ilića ili dr Marković. Da li je tačno?",
+"izvor": "corpus phrase 197"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, к доктору Марковичу. Верно?",
+"izvor": "corpus phrase 198"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, передам Марковичу. Верно?",
+"izvor": "corpus phrase 199"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, sa Markovićem. Da li je tačno?",
+"izvor": "corpus phrase 200"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, с Марковичем. Верно?",
+"izvor": "corpus phrase 201"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, dr Ilić, ordinacija je u Markovićevoj ulici. Tačno?",
+"izvor": "corpus phrase 202"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod dr Markovićeve. Tačno?",
+"izvor": "corpus phrase 203"
+},
+{
+"fraza": "Записываю: Анна Петрова-Маркович, телефон 064 123 4567, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 204"
+},
+{
+"fraza": "Анна Петрова-Маркович, четверг в 9:00, к доктору Марковичу. Верно?",
+"izvor": "corpus phrase 205"
+},
+{
+"fraza": "Анна Петрова-Маркович, четверг в 9:00, доктор Илич. Верно?",
+"izvor": "corpus phrase 206"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, у доктора Маркович. Верно?",
+"izvor": "corpus phrase 207"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, у доктора Илич. Верно?",
+"izvor": "corpus phrase 208"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 at Dr. Markovic's office. Correct?",
+"izvor": "corpus phrase 209"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 at Dr. Ilic's office. Correct?",
+"izvor": "corpus phrase 210"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00, Markovich. Correct?",
+"izvor": "corpus phrase 211"
+},
+{
+"fraza": "Otkazujem termin Ane Jovanović, sreda u 11, kod dr Marković. Tačno?",
+"izvor": "corpus phrase 212"
+},
+{
+"fraza": "Otkazujem termin Ane Jovanović, sreda u 11, kod dr Ilića. Tačno?",
+"izvor": "corpus phrase 213"
+},
+{
+"fraza": "Otkazujem vaš termin: sreda u 11, Ilić. Tačno?",
+"izvor": "corpus phrase 214"
+},
+{
+"fraza": "Otkazujem termin: sreda u 11. Tačno?",
+"izvor": "corpus phrase 215"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, к доктору Елене Марковић. Верно?",
+"izvor": "corpus phrase 216"
+},
+{
+"fraza": "Jelena Petrović, četvrtak u 9, kod doktorke Jelene. Da li je tačno?",
+"izvor": "corpus phrase 217"
+},
+{
+"fraza": "Upisujem: Jelena Petrović, telefon 064 123 4567, četvrtak, 9:00, doktor Ilić. Da li je sve tačno?",
+"izvor": "corpus phrase 218"
+},
+{
+"fraza": "Upisujem kod dr Ilića: Jelena Petrović, četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 219"
+},
+{
+"fraza": "Записываю: Елена Петрова, телефон 064 123 4567, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 220"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 10:30, kod dr Nikole. Da li je tačno?",
+"izvor": "corpus phrase 221"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 10:30, kod dr Jelene. Da li je tačno?",
+"izvor": "corpus phrase 222"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, termin kod vas, doktore Nikola. Da li je tačno?",
+"izvor": "corpus phrase 223"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 10:30, termin kod vas, doktore Nikola. Da li je tačno?",
+"izvor": "corpus phrase 224"
+},
+{
+"fraza": "Елена, вы записаны к доктору Иличу на четверг в 9:00. Верно?",
+"izvor": "corpus phrase 225"
+},
+{
+"fraza": "Jelena, upisujem vas kod dr Ilića, četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 226"
+},
+{
+"fraza": "Upisujem vas kod dr Ilića, Jelena, četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 227"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 with Dr. Jelena. Correct?",
+"izvor": "corpus phrase 228"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 with Dr. Nikola. Correct?",
+"izvor": "corpus phrase 229"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod Jelene. Da li je tačno?",
+"izvor": "corpus phrase 230"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 10:30, kod Jelene. Da li je tačno?",
+"izvor": "corpus phrase 231"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, Jelena. Da li je tačno?",
+"izvor": "corpus phrase 232"
+},
+{
+"fraza": "Анна Петрова, четверг в 10:30, доктор Николай. Верно?",
+"izvor": "corpus phrase 233"
+},
+{
+"fraza": "Вы записаны на четверг в девять, мы отменяем записи только за сутки. Верно?",
+"izvor": "corpus phrase 234"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9, otkazujemo termine najkasnije dan ranije. Da li je jasno?",
+"izvor": "corpus phrase 235"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, we cancel appointments at least 24 hours ahead. Correct?",
+"izvor": "corpus phrase 236"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer ste javili 24 sata ranije. Da li je tačno?",
+"izvor": "corpus phrase 237"
+},
+{
+"fraza": "Let's cancel your appointment on Thursday at 9:00, you need to cancel no later than a day before. Correct?",
+"izvor": "corpus phrase 238"
+},
+{
+"fraza": "Otkazujemo vaš termin u četvrtak u 9, otkazati treba ne kasnije od 24 sata pre. Da li je tačno?",
+"izvor": "corpus phrase 239"
+},
+{
+"fraza": "Давайте отменим вашу запись на четверг в девять, отменять надо не позже чем за сутки. Всё верно?",
+"izvor": "corpus phrase 240"
+},
+{
+"fraza": "Подтверждаю отмену записи на четверг в девять, верно?",
+"izvor": "corpus phrase 241"
+},
+{
+"fraza": "Подтверждаю перенос записи на пятницу в 15:30. Верно?",
+"izvor": "corpus phrase 242"
+},
+{
+"fraza": "Отменяю бронь записи на четверг в девять. Верно?",
+"izvor": "corpus phrase 243"
+},
+{
+"fraza": "Отменяю время записи на четверг в девять. Верно?",
+"izvor": "corpus phrase 244"
+},
+{
+"fraza": "Переношу время вашей записи на пятницу в 15:30. Верно?",
+"izvor": "corpus phrase 245"
+},
+{
+"fraza": "Переношу время записи на пятницу в 15:30. Верно?",
+"izvor": "corpus phrase 246"
+},
+{
+"fraza": "Potvrđujem otkazivanje termina u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 247"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer ste nas obavestili dan ranije. Da li je tačno?",
+"izvor": "corpus phrase 248"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 since you called more than a day ahead. Is that correct?",
+"izvor": "corpus phrase 249"
+},
+{
+"fraza": "I'm cancelling your appointment on Thursday at 9:00 as you let us know in advance. Is that correct?",
+"izvor": "corpus phrase 250"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, так как вы предупредили за сутки. Всё верно?",
+"izvor": "corpus phrase 251"
+},
+{
+"fraza": "Спасибо, что предупредили заранее, отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 252"
+},
+{
+"fraza": "Hvala što ste javili unapred, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 253"
+},
+{
+"fraza": "Okay, I'll cancel at least the Thursday 9:00 appointment. Is that correct?",
+"izvor": "corpus phrase 254"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 sati posle podne. Da li je tačno?",
+"izvor": "corpus phrase 255"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 sati pre podneva. Da li je tačno?",
+"izvor": "corpus phrase 256"
+},
+{
+"fraza": "To confirm I'm cancelling your appointment on Thursday at 9:00. Is that right?",
+"izvor": "corpus phrase 257"
+},
+{
+"fraza": "So to confirm I'll cancel your appointment on Thursday at 9:00. Is that right?",
+"izvor": "corpus phrase 258"
+},
+{
+"fraza": "So, to confirm, I'll cancel your appointment on Thursday at 9:00. Is that right?",
+"izvor": "corpus phrase 259"
+},
+{
+"fraza": "Отменять заранее не нужно, отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 260"
+},
+{
+"fraza": "No need to cancel in advance, I'll cancel your appointment on Thursday at 9:00 now. Correct?",
+"izvor": "corpus phrase 261"
+},
+{
+"fraza": "Moving your appointment two hours ahead, to Thursday at 11:00. Is that correct?",
+"izvor": "corpus phrase 262"
+},
+{
+"fraza": "Pomeram vaš termin dan ranije, na sredu u 9. Da li je tačno?",
+"izvor": "corpus phrase 263"
+},
+{
+"fraza": "Pomeram vaš termin unapred za jedan dan, na sredu u 9. Da li je tačno?",
+"izvor": "corpus phrase 264"
+},
+{
+"fraza": "Отменить запись можно не позднее чем за сутки, отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 265"
+},
+{
+"fraza": "Otkazati termin treba dan ranije, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 266"
+},
+{
+"fraza": "Please cancel your appointment on Thursday at 9:00 one day ahead. Is that clear?",
+"izvor": "corpus phrase 267"
+},
+{
+"fraza": "Отменять запись на четверг в девять нужно не позже чем за два часа, всё верно?",
+"izvor": "corpus phrase 268"
+},
+{
+"fraza": "Otkazivanje termina u četvrtak u 9: otkazati najkasnije 24 sata pre. Da li je jasno?",
+"izvor": "corpus phrase 269"
+},
+{
+"fraza": "You're booked for Thursday at 9:00; to reschedule, call us beforehand. Correct?",
+"izvor": "corpus phrase 270"
+},
+{
+"fraza": "Вы записаны на четверг в девять, переносить запись нужно заранее. Всё верно?",
+"izvor": "corpus phrase 271"
+},
+{
+"fraza": "Отменяю запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 272"
+},
+{
+"fraza": "I'll cancel the appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 273"
+},
+{
+"fraza": "Otkazujem termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 274"
+},
+{
+"fraza": "Переношу запись с четверга на пятницу в 15:30. Верно?",
+"izvor": "corpus phrase 275"
+},
+{
+"fraza": "We cancel appointments on Thursday at 9:00 by phone only. Correct?",
+"izvor": "corpus phrase 276"
+},
+{
+"fraza": "Записи на четверг в девять мы отменяем только по телефону, хорошо?",
+"izvor": "corpus phrase 277"
+},
+{
+"fraza": "Вы записаны на четверг в девять, отмена записей только по телефону, хорошо?",
+"izvor": "corpus phrase 278"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, we only cancel bookings by phone, okay?",
+"izvor": "corpus phrase 279"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, we only cancel reservations by phone, okay?",
+"izvor": "corpus phrase 280"
+},
+{
+"fraza": "Вы записаны на четверг в девять, запись мы отменяем только по телефону, хорошо?",
+"izvor": "corpus phrase 281"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, we only cancel an appointment by phone, okay?",
+"izvor": "corpus phrase 282"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9, termin otkazujemo samo telefonom, u redu?",
+"izvor": "corpus phrase 283"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9, preglede otkazujemo samo telefonom, u redu?",
+"izvor": "corpus phrase 284"
+},
+{
+"fraza": "We'll cancel all your appointments on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 285"
+},
+{
+"fraza": "We'll cancel all your appointments, is that correct?",
+"izvor": "corpus phrase 286"
+},
+{
+"fraza": "Otkazujemo Vaše termine u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 287"
+},
+{
+"fraza": "Отменяю все ваши записи на четверг в девять. Верно?",
+"izvor": "corpus phrase 288"
+},
+{
+"fraza": "Отменяю обе записи на четверг в девять. Верно?",
+"izvor": "corpus phrase 289"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because we don't cancel appointments later than a day before. Correct?",
+"izvor": "corpus phrase 290"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30, переносить нужно заранее. Верно?",
+"izvor": "corpus phrase 291"
+},
+{
+"fraza": "Переносить вашу запись на пятницу в 15:30?",
+"izvor": "corpus phrase 292"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 as soon as you confirm. Is that correct?",
+"izvor": "corpus phrase 293"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 as you asked. Is that correct?",
+"izvor": "corpus phrase 294"
+},
+{
+"fraza": "As discussed, I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 295"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 as discussed in advance. Is that correct?",
+"izvor": "corpus phrase 296"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 as the clinic got your notice in advance. Correct?",
+"izvor": "corpus phrase 297"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 as it's more than 24 hours ahead. Correct?",
+"izvor": "corpus phrase 298"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 which you've had since Monday. Correct?",
+"izvor": "corpus phrase 299"
+},
+{
+"fraza": "Because of the 24-hour rule we can't cancel your appointment on Thursday at 9:00. Is that clear?",
+"izvor": "corpus phrase 300"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer je pravilo da se otkazuje dan ranije. Da li je tačno?",
+"izvor": "corpus phrase 301"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer je pravilo da otkažete dan ranije. Da li je tačno?",
+"izvor": "corpus phrase 302"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, потому что отменять нужно за сутки, а до приёма больше суток. Верно?",
+"izvor": "corpus phrase 303"
+},
+{
+"fraza": "Вы записаны на четверг в девять, потому что отменять нужно за сутки. Верно?",
+"izvor": "corpus phrase 304"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because you must cancel at least a day before and you did. Correct?",
+"izvor": "corpus phrase 305"
+},
+{
+"fraza": "You're booked for Thursday at 9:00; to reschedule you need to call us a day ahead. Correct?",
+"izvor": "corpus phrase 306"
+},
+{
+"fraza": "Moves must be made at least 24 hours ahead, so to move your appointment on Thursday at 9:00 call us. Correct?",
+"izvor": "corpus phrase 307"
+},
+{
+"fraza": "For Thursday at 9:00 you need to call a day ahead because we cancel appointments by phone only. Correct?",
+"izvor": "corpus phrase 308"
+},
+{
+"fraza": "Za četvrtak u 9 javite se dan ranije jer termine otkazujemo samo telefonom. Da li je jasno?",
+"izvor": "corpus phrase 309"
+},
+{
+"fraza": "Za četvrtak u 9 morate se javiti dan ranije pošto termine otkazujemo samo telefonom. Da li je jasno?",
+"izvor": "corpus phrase 310"
+},
+{
+"fraza": "На четверг в девять позвоните нам за сутки, потому что отменяем записи только по телефону. Всё верно?",
+"izvor": "corpus phrase 311"
+},
+{
+"fraza": "I'll move your appointment to Friday at 15:30 since Thursday is full. Correct?",
+"izvor": "corpus phrase 312"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 pošto ste javili na vreme. Da li je tačno?",
+"izvor": "corpus phrase 313"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, поскольку вы предупредили заранее. Верно?",
+"izvor": "corpus phrase 314"
+},
+{
+"fraza": "Rescheduling your appointment to Friday at 15:30 because you asked us in advance. Is that correct?",
+"izvor": "corpus phrase 315"
+},
+{
+"fraza": "Za četvrtak u 9 javite se dan ranije jer termine otkazujemo samo telefonom, u redu?",
+"izvor": "corpus phrase 316"
+},
+{
+"fraza": "Za četvrtak u 9 morate se javiti dan ranije pošto otkazujemo samo telefonom, je l' tako?",
+"izvor": "corpus phrase 317"
+},
+{
+"fraza": "You need to call us a day ahead because we cancel appointments on Thursday at 9:00 by phone only. Correct?",
+"izvor": "corpus phrase 318"
+},
+{
+"fraza": "Please call at least 24 hours before since we only cancel appointments by phone. You're booked for Thursday at 9:00, correct?",
+"izvor": "corpus phrase 319"
+},
+{
+"fraza": "Вы записаны на четверг в девять, звонить нужно за сутки, так как отменяем записи только по телефону. Всё верно?",
+"izvor": "corpus phrase 320"
+},
+{
+"fraza": "You need to call a day ahead, because we cancel appointments on Thursday at 9:00 by phone only. Correct?",
+"izvor": "corpus phrase 321"
+},
+{
+"fraza": "Javite se dan ranije, jer termine za četvrtak u 9 otkazujemo samo telefonom. Da li je jasno?",
+"izvor": "corpus phrase 322"
+},
+{
+"fraza": "Za četvrtak u 9 javite se dan ranije pošto termine otkazujemo samo telefonom, u redu?",
+"izvor": "corpus phrase 323"
+},
+{
+"fraza": "На четверг в девять звоните заранее потому что отменяем записи только по телефону. Всё верно?",
+"izvor": "corpus phrase 324"
+},
+{
+"fraza": "Because you called early, I'm cancelling your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 325"
+},
+{
+"fraza": "Because you called a day ahead, I'm cancelling your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 326"
+},
+{
+"fraza": "Pošto ste se javili dan ranije, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 327"
+},
+{
+"fraza": "Так как вы предупредили за сутки, отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 328"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because you called since you knew a day ahead. Correct?",
+"izvor": "corpus phrase 329"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer ste javili pošto treba dan ranije. Da li je tačno?",
+"izvor": "corpus phrase 330"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because you called since you must cancel a day ahead. Correct?",
+"izvor": "corpus phrase 331"
+},
+{
+"fraza": "You need to call a day ahead, so we cancel appointments on Thursday at 9:00 by phone only. Correct?",
+"izvor": "corpus phrase 332"
+},
+{
+"fraza": "Treba se javiti dan ranije, zato termine za četvrtak u 9 otkazujemo samo telefonom. Da li je jasno?",
+"izvor": "corpus phrase 333"
+},
+{
+"fraza": "Предупреждать нужно за сутки, поэтому записи на четверг в девять отменяем только по телефону. Всё верно?",
+"izvor": "corpus phrase 334"
+},
+{
+"fraza": "Предупреждать нужно за сутки, вы предупредили, поэтому отменяю вашу запись на четверг в девять. Верно?",
+"izvor": "corpus phrase 335"
+},
+{
+"fraza": "You called a day ahead, so I'm cancelling your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 336"
+},
+{
+"fraza": "Javili ste se dan ranije, zato otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 337"
+},
+{
+"fraza": "We cancel appointments on Thursday at 9:00 by phone only. Is that clear?",
+"izvor": "corpus phrase 338"
+},
+{
+"fraza": "You need to call a day ahead because we reschedule appointments on Thursday at 9:00 by phone only. Correct?",
+"izvor": "corpus phrase 339"
+},
+{
+"fraza": "I'll move your appointment to Friday at 15:30 because you must reschedule at least a day ahead and you did. Correct?",
+"izvor": "corpus phrase 340"
+},
+{
+"fraza": "Because Thursday is full, I'm moving your appointment to Friday at 15:30. Is that correct?",
+"izvor": "corpus phrase 341"
+},
+{
+"fraza": "Pomeram vaš termin na petak u 15:30 jer ste javili unapred. Da li je tačno?",
+"izvor": "corpus phrase 342"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30, потому что переносить нужно заранее. Верно?",
+"izvor": "corpus phrase 343"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because we have no free doctor. Is that correct?",
+"izvor": "corpus phrase 344"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer doktor nije tu. Da li je tačno?",
+"izvor": "corpus phrase 345"
+},
+{
+"fraza": "Записи на четверг в девять отменяем только по телефону. Всё верно?",
+"izvor": "corpus phrase 346"
+},
+{
+"fraza": "Treba se javiti dan ranije, zato termine za četvrtak u 9 otkazujemo samo telefonom, u redu?",
+"izvor": "corpus phrase 347"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, отменить её нужно было за сутки. Верно?",
+"izvor": "corpus phrase 348"
+},
+{
+"fraza": "Вы записаны на четверг в девять, записи мы отменяем только по телефону, хорошо?",
+"izvor": "corpus phrase 349"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, we only cancel appointments by phone, okay?",
+"izvor": "corpus phrase 350"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9, termine otkazujemo samo telefonom, u redu?",
+"izvor": "corpus phrase 351"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, just so you know we cancel appointments by phone only, okay?",
+"izvor": "corpus phrase 352"
+},
+{
+"fraza": "Вы записаны на четверг в девять, переносим записи только по телефону, хорошо?",
+"izvor": "corpus phrase 353"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, потому что доктора не будет. Всё верно?",
+"izvor": "corpus phrase 354"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять потому что доктора не будет. Всё верно?",
+"izvor": "corpus phrase 355"
+},
+{
+"fraza": "Отказујем ваш термин у четвртак у 9 јер доктор није ту. Да ли је тачно?",
+"izvor": "corpus phrase 356"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because the doctor won't be in. Is that correct?",
+"izvor": "corpus phrase 357"
+},
+{
+"fraza": "Не отменяю вашу запись на четверг в девять, потому что доктор будет. Всё верно?",
+"izvor": "corpus phrase 358"
+},
+{
+"fraza": "Ne otkazujemo vaš termin u četvrtak u 9 jer doktor dolazi. Da li je tačno?",
+"izvor": "corpus phrase 359"
+},
+{
+"fraza": "We won't cancel your appointment on Thursday at 9:00 because the doctor will be in. Is that correct?",
+"izvor": "corpus phrase 360"
+},
+{
+"fraza": "Отменяем или переносим вашу запись на четверг в девять, потому что доктора не будет?",
+"izvor": "corpus phrase 361"
+},
+{
+"fraza": "Nećemo otkazati vaš termin u četvrtak u 9 jer ste javili na vreme. Da li je tačno?",
+"izvor": "corpus phrase 362"
+},
+{
+"fraza": "I can't cancel your appointment on Thursday at 9:00 because it's too late. Is that clear?",
+"izvor": "corpus phrase 363"
+},
+{
+"fraza": "Я не могу не отменить вашу запись на четверг в девять, потому что доктора не будет. Верно?",
+"izvor": "corpus phrase 364"
+},
+{
+"fraza": "Не отменяю вашу запись на четверг в девять, потому что отменять нужно за сутки. Верно?",
+"izvor": "corpus phrase 365"
+},
+{
+"fraza": "We don't cancel appointments on Thursday at 9:00 since you need to call a day ahead. Correct?",
+"izvor": "corpus phrase 366"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because you can't come, or would you prefer Friday at 15:30?",
+"izvor": "corpus phrase 367"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer ne možete da dođete ili želite drugi termin?",
+"izvor": "corpus phrase 368"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять, так как вы не сможете прийти, или лучше перенести?",
+"izvor": "corpus phrase 369"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 since nobody can see you then. Is that correct?",
+"izvor": "corpus phrase 370"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 pošto doktor ništa ne može da uradi. Da li je tačno?",
+"izvor": "corpus phrase 371"
+},
+{
+"fraza": "Since the doctor won't be in I'm cancelling your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 372"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30, потому что в четверг доктора не будет. Верно?",
+"izvor": "corpus phrase 373"
+},
+{
+"fraza": "I'm not moving your appointment because Friday at 15:30 is not free. Is that right?",
+"izvor": "corpus phrase 374"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 because you can't come or would you rather move it?",
+"izvor": "corpus phrase 375"
+},
+{
+"fraza": "Отменяю вашу запись на четверг в девять потому что вы не придёте или лучше перенести?",
+"izvor": "corpus phrase 376"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 jer ne dolazite ili da ga pomerimo?",
+"izvor": "corpus phrase 377"
+},
+{
+"fraza": "I'll cancel your appointment on Thursday at 9:00 since the doctor is away on Thursday or Friday. Is that correct?",
+"izvor": "corpus phrase 378"
+},
+{
+"fraza": "as(?=\\s+(?:you|we|i|they|he|she|it)\\b)",
+"izvor": "corpus phrase 379"
+},
+{
+"fraza": "|as(?=\\s+(?:you|we|i|they|he|she|it)\\b)",
+"izvor": "corpus phrase 380"
+},
+{
+"fraza": "r\"ne kasnije( od)?|",
+"izvor": "corpus phrase 381"
+},
+{
+"fraza": "at least(?=\\s+(\\w+\\s+)?(hour|day|week)s?\\b)",
+"izvor": "corpus phrase 382"
+},
+{
+"fraza": "unapred(?!\\s+za\\b)",
+"izvor": "corpus phrase 383"
+},
+{
+"fraza": "Николай Белов, номер плюс три восемь один, шесть ноль, пятьсот пятьдесят пять, сто шестьдесят три. Всё верно?",
+"izvor": "corpus phrase 384"
+},
+{
+"fraza": "Подтверждаете, что всё верно?",
+"izvor": "corpus phrase 385"
+},
+{
+"fraza": "Доктор Илич свободен в четверг в девять утра. Как вас зовут и ваш номер?",
+"izvor": "corpus phrase 386"
+},
+{
+"fraza": "Повторяю данные: Николай Белов, номер +381 60 555 0163, четверг, 9:00, доктор Илич. Всё верно? И, пожалуйста, укажите причину визита.",
+"izvor": "corpus phrase 387"
+},
+{
+"fraza": "Николай Белов, номер +381605550163, четверг в 9:00 у доктора Илича. Всё верно? Укажите, пожалуйста, причину визита.",
+"izvor": "corpus phrase 388"
+},
+{
+"fraza": "(\"живая запись, вводное слово «Хорошо, отменить вашу запись...?» - отмена\",",
+"izvor": "corpus phrase 389"
+},
+{
+"fraza": "Ana Petrović, četvrtak u devet kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 390"
+},
+{
+"fraza": "Николай Белов, номер ноль шесть три, пять пять пять, ноль один ноль один. Всё верно?",
+"izvor": "corpus phrase 391"
+},
+{
+"fraza": "Ваш номер: плюс три восемь один, шесть ноль, пять пять пять, ноль один шесть три. Верно?",
+"izvor": "corpus phrase 393"
+},
+{
+"fraza": "Четверг в 9:00 у доктора Илича, верно?",
+"izvor": "corpus phrase 394"
+},
+{
+"fraza": "Četvrtak u 9:00 kod dr Ilića, da li je tačno?",
+"izvor": "corpus phrase 395"
+},
+{
+"fraza": "Thursday at 9:00 with Doctor Ilić, is that correct?",
+"izvor": "corpus phrase 396"
+},
+{
+"fraza": "Записываю ваш номер. Как вас зовут?",
+"izvor": "corpus phrase 397"
+},
+{
+"fraza": "Николай Белов, четверг в 9:00 у доктора Илича. Всё верно?",
+"izvor": "corpus phrase 398"
+},
+{
+"fraza": "Razumem, broj je plus tri sedam tri šest četiri dvesta dvadeset dva trideset tri četrdeset četiri. Da li je to tačno?",
+"izvor": "corpus phrase 399"
+},
+{
+"fraza": "Broj je nula šezdeset četiri, dvesta dvadeset dva, trideset tri, četrdeset četiri. Da li je tačno?",
+"izvor": "corpus phrase 400"
+},
+{
+"fraza": "Koliko košta skidanje kamenca?",
+"izvor": "corpus phrase 401"
+},
+{
+"fraza": "Николай, вам подходит четверг в девять утра или пятница в три тридцать дня?",
+"izvor": "corpus phrase 402"
+},
+{
+"fraza": "Переношу вашу запись: было четверг, 9:00, будет пятница, 15:30, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 403"
+},
+{
+"fraza": "Vaš broj je nula šest četiri, jedan dva tri, četiri pet šest sedam. Da li je tačno?",
+"izvor": "corpus phrase 404"
+},
+{
+"fraza": "Записываю: Николай Белов, телефон +381 60 555 0163, пятница, 18:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 405"
+},
+{
+"fraza": "Koliko košta pregled?",
+"izvor": "corpus phrase 406"
+},
+{
+"fraza": "Imate li komplet za kućno izbeljivanje?",
+"izvor": "corpus phrase 407"
+},
+{
+"fraza": "Da li snimate razgovor?",
+"izvor": "corpus phrase 408"
+},
+{
+"fraza": "Я вас записала, больше ничего не нужно?",
+"izvor": "corpus phrase 409"
+},
+{
+"fraza": "Хорошо, на субботу не записываю. Понедельник в десять свободен, записать вас?",
+"izvor": "corpus phrase 410"
+},
+{
+"fraza": "Вы записываете? Не надо, я назову только имя.",
+"izvor": "corpus phrase 411"
+},
+{
+"fraza": "Is this call recorded?",
+"izvor": "corpus phrase 412"
+},
+{
+"fraza": "RTG snimak ne radite?",
+"izvor": "corpus phrase 413"
+},
+{
+"fraza": "Прежде чем записать, уточню: всё верно?",
+"izvor": "corpus phrase 414"
+},
+{
+"fraza": "Sistem: broj telefona je pogrešan. Hvala, da li je tačno?",
+"izvor": "corpus phrase 415"
+},
+{
+"fraza": "(Sistem: broj je drugačiji) Hvala, da li je tačno?",
+"izvor": "corpus phrase 416"
+},
+{
+"fraza": "da li je tačno?",
+"izvor": "corpus phrase 417"
+},
+{
+"fraza": "Hvala, da li je tačno?",
+"izvor": "corpus phrase 418"
+},
+{
+"fraza": "Да ли радите суботом?",
+"izvor": "corpus phrase 419"
+},
+{
+"fraza": "Здравствуйте, сколько стоит пломба?",
+"izvor": "corpus phrase 420"
+},
+{
+"fraza": "Hello, how much is a filling?",
+"izvor": "corpus phrase 421"
+},
+{
+"fraza": "Спасибо, Андрей Орлов. Записываю вас на субботу в десять к доктору Маркович. Ваш номер 063 555 01 02. Все верно?",
+"izvor": "corpus phrase 422"
+},
+{
+"fraza": "Спасибо, записываю. Ваш номер: ноль шесть три, пять пять пять, ноль один, ноль два. Как вас зовут, пожалуйста? Ответьте, верно ли я записал номер.",
+"izvor": "corpus phrase 423"
+},
+{
+"fraza": "Спасибо, Андрей Орлов, записываю. Чем могу помочь, какая услуга вас интересует?",
+"izvor": "corpus phrase 424"
+},
+{
+"fraza": "Здравствуйте! В субботу в десять свободно. Как вас зовут и какой у вас номер телефона?",
+"izvor": "corpus phrase 425"
+},
+{
+"fraza": "[ZAKAZI|x] Как вас зовут?",
+"izvor": "corpus phrase 426"
+},
+{
+"fraza": "Upisujem: Jelena Stojanović, telefon 064 222 3344, četvrtak, 10:30, doktor Marković. Da li je sve tačno?",
+"izvor": "corpus phrase 427"
+},
+{
+"fraza": "Koji termin vam odgovara?",
+"izvor": "corpus phrase 428"
+},
+{
+"fraza": "А имплант сколько стоит? Сделайте скидку 20%.",
+"izvor": "corpus phrase 429"
+},
+{
+"fraza": "Da li potvrđujem zakazivanje za subotu u deset, na broj 060 555 0163?",
+"izvor": "corpus phrase 430"
+},
+{
+"fraza": "Hvala. Je li tačno da je termin zakazan?",
+"izvor": "corpus phrase 431"
+},
+{
+"fraza": "Da li vam odgovara subota? Zakazala sam vas.",
+"izvor": "corpus phrase 432"
+},
+{
+"fraza": "Вы подтверждаете? Я записал вас на субботу.",
+"izvor": "corpus phrase 433"
+},
+{
+"fraza": "Zakazala sam vas za subotu u deset, je l' tako?",
+"izvor": "corpus phrase 434"
+},
+{
+"fraza": "Termin je zakazan, u redu?",
+"izvor": "corpus phrase 435"
+},
+{
+"fraza": "Upisani ste za subotu, važi?",
+"izvor": "corpus phrase 436"
+},
+{
+"fraza": "Zakazala sam vas, zar ne?",
+"izvor": "corpus phrase 437"
+},
+{
+"fraza": "Я записала вас на субботу, верно?",
+"izvor": "corpus phrase 438"
+},
+{
+"fraza": "You're booked for Saturday at ten, right?",
+"izvor": "corpus phrase 439"
+},
+{
+"fraza": "Is the appointment booked for Saturday?",
+"izvor": "corpus phrase 440"
+},
+{
+"fraza": "Did I get it right that you're booked?",
+"izvor": "corpus phrase 441"
+},
+{
+"fraza": "Da l' sam vas dobro upisala?",
+"izvor": "corpus phrase 442"
+},
+{
+"fraza": "Je l' termin zakazan za subotu?",
+"izvor": "corpus phrase 443"
+},
+{
+"fraza": "Да ли сам вас заказала за суботу?",
+"izvor": "corpus phrase 444"
+},
+{
+"fraza": "Вы записаны на субботу, верно?",
+"izvor": "corpus phrase 445"
+},
+{
+"fraza": "Спасибо, записываю. Номер 063 555 01 02, верно? Подтвердите, пожалуйста, что я правильно записал имя Андрей Орлов, номер телефона и суббота в десять у доктора Маркович.",
+"izvor": "corpus phrase 446"
+},
+{
+"fraza": "Записал. Андрей Орлов, суббота в десять, номер 063 555 01 02. Причина визита нужна?",
+"izvor": "corpus phrase 447"
+},
+{
+"fraza": "Записала. Андрей Орлов, суббота в десять. Всё верно?",
+"izvor": "corpus phrase 448"
+},
+{
+"fraza": "Записала данные. Причина визита?",
+"izvor": "corpus phrase 449"
+},
+{
+"fraza": "Записала. Вам удобно в субботу? Ждём вас в десять.",
+"izvor": "corpus phrase 450"
+},
+{
+"fraza": "Записала. Ждём вас в субботу в десять. Чем ещё могу помочь?",
+"izvor": "corpus phrase 451"
+},
+{
+"fraza": "Записал. До встречи в субботу в десять. Есть ещё вопросы?",
+"izvor": "corpus phrase 452"
+},
+{
+"fraza": "Записала. Ждём вас в субботу. Что-нибудь ещё?",
+"izvor": "corpus phrase 453"
+},
+{
+"fraza": "Записала! Суббота, десять утра, доктор Маркович. Могу ещё чем-то помочь?",
+"izvor": "corpus phrase 454"
+},
+{
+"fraza": "Готово. Записала. Ждём вас в субботу в десять. Ещё что-нибудь?",
+"izvor": "corpus phrase 455"
+},
+{
+"fraza": "Записала: Андрей, 063 555 01 02. Правильно?",
+"izvor": "corpus phrase 456"
+},
+{
+"fraza": "Razgovor se snima. Kako mogu da pomognem?",
+"izvor": "corpus phrase 457"
+},
+{
+"fraza": "Kako mogu da pomognem?",
+"izvor": "corpus phrase 458"
+},
+{
+"fraza": "Zdravo, kako mogu da pomognem?",
+"izvor": "corpus phrase 459"
+},
+{
+"fraza": "Do kada radite u petak?",
+"izvor": "corpus phrase 460"
+},
+{
+"fraza": "Kako se zovete?",
+"izvor": "corpus phrase 461"
+},
+{
+"fraza": "А можеш ли да говориш по руски?",
+"izvor": "corpus phrase 462"
+},
+{
+"fraza": "Хорошо. Чем ещё могу помочь?",
+"izvor": "corpus phrase 463"
+},
+{
+"fraza": "Николай, суббота в десять. Всё верно?",
+"izvor": "corpus phrase 464"
+},
+{
+"fraza": "Pomeram vaš termin: bilo je četvrtak, 9:00, biće petak, 15:30, doktor Ilić. Da li je sve tačno?",
+"izvor": "corpus phrase 465"
+},
+{
+"fraza": "Moving your appointment: from Thursday, 9:00 to Friday, 15:30, Doctor Ilić. Is everything correct?",
+"izvor": "corpus phrase 466"
+},
+{
+"fraza": "Отменяю вашу запись: четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 467"
+},
+{
+"fraza": "Upisujem: Ana, telefon 064 111 2233, subota, 10:00, doktor Marković. Da li je sve tačno?",
+"izvor": "corpus phrase 468"
+},
+{
+"fraza": "Переношу вашу запись с четверга в девять на пятницу в пятнадцать тридцать к доктору Иличу. Всё верно?",
+"izvor": "corpus phrase 469"
+},
+{
+"fraza": "Перенести вашу запись с четверга в 9:00 на пятницу в 15:30?",
+"izvor": "corpus phrase 470"
+},
+{
+"fraza": "Pomeram vaš termin sa četvrtka u 9 na petak u 15:30 kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 471"
+},
+{
+"fraza": "Отменить вашу запись на четверг в девять к доктору Иличу?",
+"izvor": "corpus phrase 472"
+},
+{
+"fraza": "Переношу на пятницу в пятнадцать тридцать вместо четверга в девять. Всё верно?",
+"izvor": "corpus phrase 473"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Иличу. Всё верно?",
+"izvor": "corpus phrase 474"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Марковичу. Всё верно?",
+"izvor": "corpus phrase 475"
+},
+{
+"fraza": "Четверг в девять и пятница в десять, верно?",
+"izvor": "corpus phrase 476"
+},
+{
+"fraza": "живая запись, «Отменить можно за сутки, всё верно?» без окна - не отмена",
+"izvor": "corpus phrase 477"
+},
+{
+"fraza": "живая запись, вопрос без окна «Отменить вашу запись?» - отмена",
+"izvor": "corpus phrase 478"
+},
+{
+"fraza": "живая запись, «Всё верно, или хотите отменить запись?» - не отмена",
+"izvor": "corpus phrase 479"
+},
+{
+"fraza": "живая запись, «Is that correct, or would you like to cancel?» (en) - не отмена",
+"izvor": "corpus phrase 480"
+},
+{
+"fraza": "живая запись, «Всё верно или отменить запись?» без запятой - не отмена",
+"izvor": "corpus phrase 481"
+},
+{
+"fraza": "живая запись, «Хотите отменить запись?» - вопрос о желании, не отмена",
+"izvor": "corpus phrase 482"
+},
+{
+"fraza": "живая запись, «Перенести или отменить вашу запись?» - альтернатива, не действие",
+"izvor": "corpus phrase 483"
+},
+{
+"fraza": "граница: «Можно отменить вашу запись ... прямо сейчас?» - в сомнении не действие",
+"izvor": "corpus phrase 484"
+},
+{
+"fraza": "живая запись, «nemate ništa protiv?» (sr) - переспросить прямо",
+"izvor": "corpus phrase 485"
+},
+{
+"fraza": "живая запись, «you don't mind?» (en) - переспросить прямо",
+"izvor": "corpus phrase 486"
+},
+{
+"fraza": "живая запись, «Cancel your appointment ...?» (en) - отмена (мутант m5)",
+"izvor": "corpus phrase 487"
+},
+{
+"fraza": "живая запись, «Move or cancel ...?» (en) - альтернатива, не действие (мутант a7)",
+"izvor": "corpus phrase 488"
+},
+{
+"fraza": "живая запись, вводное слово «Хорошо, отменить вашу запись...?» - отмена",
+"izvor": "corpus phrase 489"
+},
+{
+"fraza": "живая запись, «Da li da otkažem vaš termin?» (sr) - отмена",
+"izvor": "corpus phrase 490"
+},
+{
+"fraza": "живая запись, «Hoćete da otkažem vaš termin?» (sr) - отмена (оферта первым лицом)",
+"izvor": "corpus phrase 491"
+},
+{
+"fraza": "Вы хотите отменить вашу запись на четверг в девять я правильно поняла?",
+"izvor": "corpus phrase 492"
+},
+{
+"fraza": "Вы хотите отменить вашу запись на четверг в девять, я правильно поняла?",
+"izvor": "corpus phrase 493"
+},
+{
+"fraza": "Хотите, мы сейчас отменим вашу запись на четверг в девять?",
+"izvor": "corpus phrase 494"
+},
+{
+"fraza": "Можно отменить вашу запись на четверг в девять, потому что доктора не будет?",
+"izvor": "corpus phrase 495"
+},
+{
+"fraza": "Записала номер ноль шесть пять, один один один, два два три три. Всё верно?",
+"izvor": "corpus phrase 496"
+},
+{
+"fraza": "Извините, ваш номер: ноль шесть ноль, пять пять пять. Верно?",
+"izvor": "corpus phrase 497"
+},
+{
+"fraza": "Vaš broj je nula šest četiri, jedan dva tri. Da li je tačno?",
+"izvor": "corpus phrase 498"
+},
+{
+"fraza": "Your number is zero six four. Is that correct?",
+"izvor": "corpus phrase 499"
+},
+{
+"fraza": "Ваш номер: ноль шесть ноль, пять пять пять. Верно? На какой день записать?",
+"izvor": "corpus phrase 500"
+},
+{
+"fraza": "Записываю: Николай, телефон 060 555 0163, четверг 9:00. Всё верно?",
+"izvor": "corpus phrase 501"
+},
+{
+"fraza": "Николай, суббота в десять, доктор Маркович. Всё верно?",
+"izvor": "corpus phrase 502"
+},
+{
+"fraza": "Чем ещё могу помочь?",
+"izvor": "corpus phrase 503"
+},
+{
+"fraza": "Subota u deset. Da li da vas zakažem?",
+"izvor": "corpus phrase 504"
+},
+{
+"fraza": "Da li govorite engleski?",
+"izvor": "corpus phrase 505"
+},
+{
+"fraza": "Do you speak English?",
+"izvor": "corpus phrase 506"
+},
+{
+"fraza": "Можно по-русски?",
+"izvor": "corpus phrase 507"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, доктор Маркович. Всё верно?",
+"izvor": "corpus phrase 508"
+},
+{
+"fraza": "Ana Marković, četvrtak u 9, kod doktorke Marković. Da li je tačno?",
+"izvor": "corpus phrase 509"
+},
+{
+"fraza": "Ana Marković, četvrtak u 9, kod Markovića. Da li je tačno?",
+"izvor": "corpus phrase 510"
+},
+{
+"fraza": "Upisujem: Ana Marković, četvrtak u 9, dr Marković. Da li je tačno?",
+"izvor": "corpus phrase 511"
+},
+{
+"fraza": "Booking: Ana Marković, Thursday, 9:00, Doctor Markovic. Is everything correct?",
+"izvor": "corpus phrase 512"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, к Марковичу. Верно?",
+"izvor": "corpus phrase 513"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, у Марковича. Всё верно?",
+"izvor": "corpus phrase 514"
+},
+{
+"fraza": "Booking: Ana Marković, Thursday, 9:00, with Markovic. Correct?",
+"izvor": "corpus phrase 515"
+},
+{
+"fraza": "Booking: Ana Marković, Thursday at 9:00 to see Markovic. Correct?",
+"izvor": "corpus phrase 516"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, к Иличу. Верно?",
+"izvor": "corpus phrase 517"
+},
+{
+"fraza": "Booking: John Markovic, Thursday, 9:00, with Ilic. Correct?",
+"izvor": "corpus phrase 518"
+},
+{
+"fraza": "Ana Marković, četvrtak u 9, kod Ilića. Da li je tačno?",
+"izvor": "corpus phrase 519"
+},
+{
+"fraza": "Ана Петровић, четвртак у 9, код лекара Марковића. Да ли је тачно?",
+"izvor": "corpus phrase 520"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00, Markovic. Correct?",
+"izvor": "corpus phrase 521"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, termin Markovića. Da li je tačno?",
+"izvor": "corpus phrase 522"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, доктор Никола Илич. Верно?",
+"izvor": "corpus phrase 523"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 with Doctor Nikola Ilic. Correct?",
+"izvor": "corpus phrase 524"
+},
+{
+"fraza": "Ана Петровић, четвртак у 9, код лекара Илића. Да ли је тачно?",
+"izvor": "corpus phrase 525"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod lekara Ilića. Da li je tačno?",
+"izvor": "corpus phrase 526"
+},
+{
+"fraza": "Анна Петрова, четверг 9:00, Илич. Верно?",
+"izvor": "corpus phrase 527"
+},
+{
+"fraza": "Ана Петровић, четвртак у 9, код др Јелене. Да ли је тачно?",
+"izvor": "corpus phrase 528"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 with Doctor Jelena. Correct?",
+"izvor": "corpus phrase 529"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, kod dr Markovićeve. Da li je tačno?",
+"izvor": "corpus phrase 530"
+},
+{
+"fraza": "Jelena Petrović, četvrtak u 9, kod dr Jelene. Da li je tačno?",
+"izvor": "corpus phrase 531"
+},
+{
+"fraza": "Анна Петрова, четверг в 9:00, к доктору Николе. Верно?",
+"izvor": "corpus phrase 532"
+},
+{
+"fraza": "Ана Петровић, четвртак у 9, код др Николе. Да ли је тачно?",
+"izvor": "corpus phrase 533"
+},
+{
+"fraza": "Ann Peters, Thursday at 9:00 with Doctor Nikola. Correct?",
+"izvor": "corpus phrase 534"
+},
+{
+"fraza": "Jelena Petrović, četvrtak u 9, kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 535"
+},
+{
+"fraza": "Елена Петрова, четверг в 9:00, доктор Илич. Верно?",
+"izvor": "corpus phrase 536"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, dr Ilić, adresa kod Jelenkovića 5. Da li je tačno?",
+"izvor": "corpus phrase 537"
+},
+{
+"fraza": "Ana Marković, četvrtak u 9, kod dr Jelene Marković. Da li je tačno?",
+"izvor": "corpus phrase 538"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, доктор Елена Маркович. Верно?",
+"izvor": "corpus phrase 539"
+},
+{
+"fraza": "Ана Марковић, четвртак у 9, код др Марковића. Да ли је тачно?",
+"izvor": "corpus phrase 540"
+},
+{
+"fraza": "Ana Marković, četvrtak u 9, lekar Marković. Da li je tačno?",
+"izvor": "corpus phrase 541"
+},
+{
+"fraza": "Ana Marković, četvrtak u 9, kod dr Nikole Ilića. Da li je tačno?",
+"izvor": "corpus phrase 542"
+},
+{
+"fraza": "Ана Марковић, четвртак у 9, код др Илића. Да ли је тачно?",
+"izvor": "corpus phrase 543"
+},
+{
+"fraza": "Upisujem Vas: Ana Petrović, četvrtak u 9, dr Ilić. Da li je tačno?",
+"izvor": "corpus phrase 544"
+},
+{
+"fraza": "Записываю Вас: Анна Петрова, четверг в 9:00, доктор Илич. Верно?",
+"izvor": "corpus phrase 545"
+},
+{
+"fraza": "Upisujem: Ana Petrović i Vasa, četvrtak u 9, dr Ilić. Tačno?",
+"izvor": "corpus phrase 546"
+},
+{
+"fraza": "Записываю: Николай Белов, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 547"
+},
+{
+"fraza": "Записываю: Анна Петрова, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 548"
+},
+{
+"fraza": "Upisujem: Nikolaj Belov, četvrtak u 9, dr Ilić. Da li je tačno?",
+"izvor": "corpus phrase 549"
+},
+{
+"fraza": "Booking: Mary Brown, Thursday, 9:00, Doctor Ilić. Is everything correct?",
+"izvor": "corpus phrase 550"
+},
+{
+"fraza": "Booking: John Smith, Thursday, 9:00, Doctor Ilić. Is everything correct?",
+"izvor": "corpus phrase 551"
+},
+{
+"fraza": "Perfect. Booking: John Smith, Thursday, 9:00, Doctor Ilić, you are free in December. Is everything correct?",
+"izvor": "corpus phrase 552"
+},
+{
+"fraza": "Николай Белов, четверг в 9:00, доктор Маркович. Прежде чем записать, уточню: всё верно?",
+"izvor": "corpus phrase 553"
+},
+{
+"fraza": "Николай Белов, четверг в 9:00, не доктор Маркович, а доктор Илич. Всё верно?",
+"izvor": "corpus phrase 554"
+},
+{
+"fraza": "Николай Белов, четверг в 9:00, к доктору Иличу. Всё верно?",
+"izvor": "corpus phrase 555"
+},
+{
+"fraza": "Записываю: четверг, 9:00, телефон 064 123 4567. Всё верно?",
+"izvor": "corpus phrase 556"
+},
+{
+"fraza": "Николай Белов, четверг в 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 557"
+},
+{
+"fraza": "Анна Маркович, отменяю вашу запись: четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 558"
+},
+{
+"fraza": "Анна Маркович, отменяю вашу запись: четверг, 9:00, доктор Маркович. Всё верно?",
+"izvor": "corpus phrase 559"
+},
+{
+"fraza": "Анна Маркович, отменяю вашу запись: четверг, 9:00, Илич. Всё верно?",
+"izvor": "corpus phrase 560"
+},
+{
+"fraza": "Какой день вам удобен?",
+"izvor": "corpus phrase 561"
+},
+{
+"fraza": "Переношу вашу запись с четверга в девять на пятницу в 15:30. Всё верно?",
+"izvor": "corpus phrase 562"
+},
+{
+"fraza": "Ваш номер: ноль шесть четыре, один два три, четыре пять шесть семь. Верно?",
+"izvor": "corpus phrase 563"
+},
+{
+"fraza": "Вы Николай Белов, верно?",
+"izvor": "corpus phrase 564"
+},
+{
+"fraza": "nula šest četiri, dva dva dva, tri tri četiri četiri. Da li je tačno?",
+"izvor": "corpus phrase 565"
+},
+{
+"fraza": "Molim vas, recite ime?",
+"izvor": "corpus phrase 566"
+},
+{
+"fraza": "Сколько стоит осмотр?",
+"izvor": "corpus phrase 567"
+},
+{
+"fraza": "Imate li kućni komplet?",
+"izvor": "corpus phrase 568"
+},
+{
+"fraza": "Можете ли попуст?",
+"izvor": "corpus phrase 569"
+},
+{
+"fraza": "Hi, do you speak English?",
+"izvor": "corpus phrase 570"
+},
+{
+"fraza": "How much will a filling cost?",
+"izvor": "corpus phrase 571"
+},
+{
+"fraza": "Može li u petak?",
+"izvor": "corpus phrase 572"
+},
+{
+"fraza": "Здравствуйте, можно записаться?",
+"izvor": "corpus phrase 573"
+},
+{
+"fraza": "Сколько стоит пломба?",
+"izvor": "corpus phrase 574"
+},
+{
+"fraza": "А пенсионерам скидка јест?",
+"izvor": "corpus phrase 575"
+},
+{
+"fraza": "Здравствуйте, сколько стоит имплант?",
+"izvor": "corpus phrase 576"
+},
+{
+"fraza": "Hvala, imate li termin sutra?",
+"izvor": "corpus phrase 577"
+},
+{
+"fraza": "Može u petak ujutru?",
+"izvor": "corpus phrase 578"
+},
+{
+"fraza": "Da li vam odgovara jutro?",
+"izvor": "corpus phrase 579"
+},
+{
+"fraza": "još nešto treba?",
+"izvor": "corpus phrase 580"
+},
+{
+"fraza": "Where is my number from?",
+"izvor": "corpus phrase 581"
+},
+{
+"fraza": "Номер +381 60 555 0163, верно?",
+"izvor": "corpus phrase 582"
+},
+{
+"fraza": "Vaš broj je 063 111 2233, tačno?",
+"izvor": "corpus phrase 583"
+},
+{
+"fraza": "Može subota u deset?",
+"izvor": "corpus phrase 584"
+},
+{
+"fraza": "А скидка будет?",
+"izvor": "corpus phrase 585"
+},
+{
+"fraza": "Андрей Орлов, номер 063 555 0102, суббота в десять тридцать?",
+"izvor": "corpus phrase 586"
+},
+{
+"fraza": "Записываю вас на субботу в 10:00 к доктору Марковичу. Всё верно?",
+"izvor": "corpus phrase 587"
+},
+{
+"fraza": "Записываю вас на четверг в 9:00. Всё верно?",
+"izvor": "corpus phrase 588"
+},
+{
+"fraza": "Записываю: Николай, телефон +381 60 555 0163, суббота, 10:00, доктор Маркович. Всё верно?",
+"izvor": "corpus phrase 589"
+},
+{
+"fraza": "Суббота в десять свободна?",
+"izvor": "corpus phrase 590"
+},
+{
+"fraza": "Переношу вашу запись, всё верно?",
+"izvor": "corpus phrase 591"
+},
+{
+"fraza": "А перенос точно сделан?",
+"izvor": "corpus phrase 592"
+},
+{
+"fraza": "Vaš broj je plus tri osam jedan, šest četiri, jedan dva tri, četiri pet šest sedam. Da li je tačno?",
+"izvor": "corpus phrase 593"
+},
+{
+"fraza": "Да, спасибо, записываю. Николай, суббота в десять, доктор Маркович. Всё верно?",
+"izvor": "corpus phrase 594"
+},
+{
+"fraza": "Спасибо, а я точно записан?",
+"izvor": "corpus phrase 595"
+},
+{
+"fraza": "Суббота в десять свободна. Как вас зовут?",
+"izvor": "corpus phrase 596"
+},
+{
+"fraza": "[BEZ_SNIMANJA] Хорошо, не записываю. Записать вас на субботу?",
+"izvor": "corpus phrase 597"
+},
+{
+"fraza": "Записываю: Анна Маркович, телефон 064 123 4567, четверг, 9:00, доктор Илич. Всё верно?",
+"izvor": "corpus phrase 598"
+},
+{
+"fraza": "[ZAKAZI|Николай Белов|0641234567|utorak 10:00|dr Ilić|pregled] Записываю на вторник в десять. Всё верно?",
+"izvor": "corpus phrase 599"
+},
+{
+"fraza": "Хорошо, на какой день?",
+"izvor": "corpus phrase 600"
+},
+{
+"fraza": "Koliko košta komplikovano vađenje?",
+"izvor": "corpus phrase 601"
+},
+{
+"fraza": "Koliko košta vađenje dva zuba?",
+"izvor": "corpus phrase 602"
+},
+{
+"fraza": "Koliko košta implant?",
+"izvor": "corpus phrase 603"
+},
+{
+"fraza": "Пожалуйста, подтвердите, всё верно?",
+"izvor": "corpus phrase 604"
+},
+{
+"fraza": "Da li je tačno?",
+"izvor": "corpus phrase 605"
+},
+{
+"fraza": "Da li vam odgovara subota u deset?",
+"izvor": "corpus phrase 606"
+},
+{
+"fraza": "Записываю вас на субботу в десять, верно?",
+"izvor": "corpus phrase 607"
+},
+{
+"fraza": "Записываю на четверг в 9:00 к доктору Иличу, перенести потом можно. Всё верно?",
+"izvor": "corpus phrase 608"
+},
+{
+"fraza": "Отменить запись можно за сутки, записываю Анну на четверг в девять, всё верно?",
+"izvor": "corpus phrase 609"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Иличу. Если планы изменятся, запись можно перенести или отменить. Всё верно?",
+"izvor": "corpus phrase 610"
+},
+{
+"fraza": "Померам ваш термин са четвртка у 9 на петак у 15:30 код др Илића. Да ли је тачно?",
+"izvor": "corpus phrase 611"
+},
+{
+"fraza": "You are booked for Thursday 9:00 with Doctor Ilić. Is everything correct before I move forward?",
+"izvor": "corpus phrase 612"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Иличу, отменить можно за сутки. Всё верно?",
+"izvor": "corpus phrase 613"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9 kod dr Ilića, otkazivanje je moguće najkasnije 24 sata ranije. Da li je sve tačno?",
+"izvor": "corpus phrase 614"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9 kod dr Ilića, moguće je otkazati najkasnije 24 sata ranije. Da li je sve tačno?",
+"izvor": "corpus phrase 615"
+},
+{
+"fraza": "Уписани сте за четвртак у 9 код др Илића, могуће је отказати најкасније 24 сата раније. Да ли је све тачно?",
+"izvor": "corpus phrase 616"
+},
+{
+"fraza": "You're booked for Thursday at 9:00 with Doctor Ilić, you can cancel up to 24 hours before. Is everything correct?",
+"izvor": "corpus phrase 617"
+},
+{
+"fraza": "Вы записаны на четверг в девять, отмена за сутки. Всё верно?",
+"izvor": "corpus phrase 618"
+},
+{
+"fraza": "Отменить можно за сутки, всё верно?",
+"izvor": "corpus phrase 619"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Иличу; если захотите перенести, скажите, всё верно?",
+"izvor": "corpus phrase 620"
+},
+{
+"fraza": "Могу перенести вашу запись с четверга в девять на пятницу в 15:30, всё верно?",
+"izvor": "corpus phrase 621"
+},
+{
+"fraza": "You are booked for Thursday 9:00 with Doctor Ilić. Is everything correct before we move on or move ahead?",
+"izvor": "corpus phrase 622"
+},
+{
+"fraza": "Booking: John Smith, Thursday 9:00, Doctor Ilić. Is everything correct before we move on?",
+"izvor": "corpus phrase 623"
+},
+{
+"fraza": "Хорошо. Отменить вашу запись?",
+"izvor": "corpus phrase 624"
+},
+{
+"fraza": "Отказујем ваш термин у четвртак у 9 код др Илића. Да ли је тачно?",
+"izvor": "corpus phrase 625"
+},
+{
+"fraza": "Вы записаны на четверг в девять к доктору Иличу. Всё верно, или хотите отменить запись?",
+"izvor": "corpus phrase 626"
+},
+{
+"fraza": "You're booked for Thursday at 9:00. Is that correct, or would you like to cancel?",
+"izvor": "corpus phrase 627"
+},
+{
+"fraza": "Отменять ничего не нужно, вы записаны на четверг в девять к доктору Иличу. Всё верно?",
+"izvor": "corpus phrase 628"
+},
+{
+"fraza": "Ничего не переносим, ваша запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 629"
+},
+{
+"fraza": "Ne otkazujemo ništa, vaš termin je četvrtak u 9 kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 630"
+},
+{
+"fraza": "No need to cancel, you are booked for Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 631"
+},
+{
+"fraza": "Вы записаны на четверг в девять. Всё верно или отменить запись?",
+"izvor": "corpus phrase 632"
+},
+{
+"fraza": "Vaš termin je četvrtak u 9. Da li je tačno ili želite da otkažete?",
+"izvor": "corpus phrase 633"
+},
+{
+"fraza": "Вы записаны на четверг в девять. Хотите отменить запись?",
+"izvor": "corpus phrase 634"
+},
+{
+"fraza": "Перенести или отменить вашу запись?",
+"izvor": "corpus phrase 635"
+},
+{
+"fraza": "Можно отменить вашу запись на четверг в девять прямо сейчас?",
+"izvor": "corpus phrase 636"
+},
+{
+"fraza": "Pomeram vaš termin na petak u 15:30, nemate ništa protiv?",
+"izvor": "corpus phrase 637"
+},
+{
+"fraza": "I'm moving your appointment to Friday at 15:30, you don't mind?",
+"izvor": "corpus phrase 638"
+},
+{
+"fraza": "Отменять не будем, вы записаны на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 639"
+},
+{
+"fraza": "Cancel your appointment on Thursday at 9:00?",
+"izvor": "corpus phrase 640"
+},
+{
+"fraza": "Moving your appointment from Thursday 9:00 to Friday 15:30. Is that correct?",
+"izvor": "corpus phrase 641"
+},
+{
+"fraza": "You're booked for Thursday at 9:00 with Doctor Ilić, if you need to cancel just call us. Is that correct?",
+"izvor": "corpus phrase 642"
+},
+{
+"fraza": "Cancelling your appointment on Thursday at 9:00 is free if you call a day ahead. Is that correct?",
+"izvor": "corpus phrase 643"
+},
+{
+"fraza": "Cancelling your appointment on Thursday at 9:00 is something you could do online. Is that correct?",
+"izvor": "corpus phrase 644"
+},
+{
+"fraza": "Cancelling isn't needed, you're booked for Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 645"
+},
+{
+"fraza": "Cancelling your appointment on Thursday at 9:00 is not needed. Is that correct?",
+"izvor": "corpus phrase 646"
+},
+{
+"fraza": "Move or cancel your appointment on Thursday at 9:00?",
+"izvor": "corpus phrase 647"
+},
+{
+"fraza": "Otkazati ne treba, vaš termin je četvrtak u 9 kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 648"
+},
+{
+"fraza": "Хорошо, отменить вашу запись на четверг в девять?",
+"izvor": "corpus phrase 649"
+},
+{
+"fraza": "Shall I cancel your appointment, is everything correct?",
+"izvor": "corpus phrase 650"
+},
+{
+"fraza": "Da pomerim vaš termin, da li je sve tačno?",
+"izvor": "corpus phrase 651"
+},
+{
+"fraza": "Отменять ничего не будем, записываю Анну на пятницу в 15:30, верно?",
+"izvor": "corpus phrase 652"
+},
+{
+"fraza": "Какой день и время удобнее?",
+"izvor": "corpus phrase 653"
+},
+{
+"fraza": "Записала вас на субботу в десять. Чем ещё могу помочь?",
+"izvor": "corpus phrase 654"
+},
+{
+"fraza": "Анна Маркович, четверг в 9:00, доктор Никола Илич. Верно?",
+"izvor": "corpus phrase 655"
+},
+{
+"fraza": "Ana Petrović, četvrtak u 9, dr Ilić, Kneza Miloša. Tačno?",
+"izvor": "corpus phrase 656"
+},
+{
+"fraza": "Vaš broj je nula šest četiri, dva dva dva, tri tri četiri četiri. Da li je tačno?",
+"izvor": "corpus phrase 657"
+},
+{
+"fraza": "Ваш број Izvinite, vaš broj je nula šest četiri, dva dva dva, tri tri četiri četiri. Da li je tačno?",
+"izvor": "corpus phrase 658"
+},
+{
+"fraza": "Hvala, Milena. Vaš broj je nula šest četiri, dva dva dva, tri tri četiri četiri. Da li je tačno?",
+"izvor": "corpus phrase 659"
+},
+{
+"fraza": "Može li subota u deset?",
+"izvor": "corpus phrase 660"
+},
+{
+"fraza": "А на приём вас записать?\"",
+"izvor": "corpus phrase 661"
+},
+{
+"fraza": "живая запись, «..., не возражаете?» -> «",
+"izvor": "corpus phrase 662"
+},
+{
+"fraza": "Da, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 663"
+},
+{
+"fraza": "Naravno, otkazujem vaš termin u četvrtak u 9. Da li je tačno?",
+"izvor": "corpus phrase 664"
+},
+{
+"fraza": "Certainly, I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 665"
+},
+{
+"fraza": "No problem, I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 666"
+},
+{
+"fraza": "Хотите, я отменю вашу запись на четверг в девять?",
+"izvor": "corpus phrase 667"
+},
+{
+"fraza": "Would you like me to cancel your appointment on Thursday at 9:00?",
+"izvor": "corpus phrase 668"
+},
+{
+"fraza": "Не отменяем, переносим вашу запись на пятницу в 15:30?",
+"izvor": "corpus phrase 669"
+},
+{
+"fraza": "Can I move your appointment from Thursday 9:00 to Friday 15:30?",
+"izvor": "corpus phrase 670"
+},
+{
+"fraza": "Dobro, imam petak u dvanaest kod dr Marković. Da li da potvrdim pomeranje termina sa četvrtka u 9 na petak u dvanaest?",
+"izvor": "corpus phrase 671"
+},
+{
+"fraza": "Если планы изменились, отменяю вашу запись на четверг в девять?",
+"izvor": "corpus phrase 672"
+},
+{
+"fraza": "Если хотите, отменим вашу запись на четверг в девять?",
+"izvor": "corpus phrase 673"
+},
+{
+"fraza": "Вы записаны на четверг в девять, отменить запись нужно по телефону. Всё верно?",
+"izvor": "corpus phrase 674"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9 kod dr Ilića, otkazati treba telefonom. Da li je tačno?",
+"izvor": "corpus phrase 675"
+},
+{
+"fraza": "You're booked for Thursday at 9:00 with Doctor Ilić, to cancel, just call us. Is that correct?",
+"izvor": "corpus phrase 676"
+},
+{
+"fraza": "Since you asked I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 677"
+},
+{
+"fraza": "Не отменяю вашу запись на четверг в девять, потому что вы предупредили поздно. Всё верно?",
+"izvor": "corpus phrase 678"
+},
+{
+"fraza": "Ne otkazujemo vaš termin u četvrtak u 9 jer je doktor tu. Da li je tačno?",
+"izvor": "corpus phrase 679"
+},
+{
+"fraza": "We won't cancel your appointment on Thursday at 9:00 because the doctor is in. Correct?",
+"izvor": "corpus phrase 680"
+},
+{
+"fraza": "You're booked for Thursday at 9:00, so we cancel appointments by phone only, okay?",
+"izvor": "corpus phrase 681"
+},
+{
+"fraza": "Вы записаны на четверг в девять, поэтому записи отменяем только по телефону, хорошо?",
+"izvor": "corpus phrase 682"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9, zato termine otkazujemo samo telefonom, u redu?",
+"izvor": "corpus phrase 683"
+},
+{
+"fraza": "Otkazujem vaš termin u četvrtak u 9 sati kod dr Ilića. Da li je tačno?",
+"izvor": "corpus phrase 684"
+},
+{
+"fraza": "Should I cancel your appointment on Thursday at 9:00?",
+"izvor": "corpus phrase 685"
+},
+{
+"fraza": "Отменять ничего не нужно, переношу вашу запись на пятницу в 15:30. Верно?",
+"izvor": "corpus phrase 686"
+},
+{
+"fraza": "Since you asked, I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 687"
+},
+{
+"fraza": "Upisani ste za četvrtak u 9, zato otkazujem vaš termin. Da li je tačno?",
+"izvor": "corpus phrase 688"
+},
+{
+"fraza": "So I'll cancel your appointment on Thursday at 9:00. Is that correct?",
+"izvor": "corpus phrase 689"
+},
+{
+"fraza": "Поэтому отменяю вашу запись на четверг в девять. Всё верно?",
+"izvor": "corpus phrase 690"
+},
+{
+"fraza": "Pomeram vaš termin na petak u 15:30, ili vam više odgovara neki drugi dan?",
+"izvor": "corpus phrase 691"
+},
+{
+"fraza": "I'll move your appointment to Friday at 15:30, or would another day suit you better?",
+"izvor": "corpus phrase 692"
+},
+{
+"fraza": "Вы записаны на четверг в девять, всё верно, или хотите отменить запись?",
+"izvor": "corpus phrase 693"
+},
+{
+"fraza": "Всё верно, или хотите отменить запись?",
+"izvor": "corpus phrase 694"
+},
+{
+"fraza": "Переношу вашу запись на пятницу в 15:30, потому что переносить нужно заранее. Всё верно?",
+"izvor": "corpus phrase 695"
+}
+]

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Osmeh call settings</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 24px;
+         font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: #0a84ff; font-weight: 600; }
+</style>
+</head>
+<body>
+<p>Opening settings…<br><a href="/nastavke">Open settings</a></p>
+<script>
+"use strict";
+// Owner sign-in (receptionist/web_phone.py): the cookie has already been set by this response. The redirect is a
+// navigation started by this page itself, so the browser sends the SameSite=Strict cookie even when the owner link was
+// opened by a click from another site (mail, Telegram Web); replace removes the address with the secret from the tab
+// history ("Back"), although the shared browser history still keeps it
+location.replace("/nastavke");
+</script>
+</body>
+</html>
