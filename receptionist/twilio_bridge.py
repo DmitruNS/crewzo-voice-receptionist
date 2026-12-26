@@ -47,6 +47,7 @@ from .call_bridge import KORAK, AgentCall, start_zvonka, zapisi_sboj, zurnal
 from .config import KONFIGI
 
 POSLE_ZVUKA_S = 8.0  # longest wait for Twilio to play the buffered audio before the stream is closed
+PREBACI_S = 60.0  # a transfer waits this long for its <Connect> action; a caller who hung up meanwhile never gets one
 KRAJEVI = {"kraj_agenta", "agent_zatvorio"}  # agent-side endings: the last phrase must be heard before the hang-up
 _E164 = re.compile(r"^\+[1-9]\d{6,14}$")
 
@@ -61,8 +62,9 @@ def e164(broj: str) -> str:
 
 def potpis(auth_token: str, url: str, params: dict[str, list[str]]) -> str:
     """Twilio request signature: base64 of HMAC-SHA1 over the full URL followed by every POST parameter name and value,
-    sorted by name (values of a repeated name in the order received)."""
-    data = url + "".join(k + v for k in sorted(params) for v in params[k])
+    sorted by name; the values of a repeated name are sorted and taken once each, the way the twilio-python
+    RequestValidator.compute_signature does (sorted(set(params)), then sorted(set(values)))."""
+    data = url + "".join(k + v for k in sorted(params) for v in sorted(set(params[k])))
     return base64.b64encode(hmac.new(auth_token.encode(), data.encode(), hashlib.sha1).digest()).decode()
 
 
@@ -70,9 +72,33 @@ def token_poziva(tajna: bytes, call_sid: str) -> str:
     return hmac.new(tajna, call_sid.encode(), hashlib.sha256).hexdigest()
 
 
+def log(poruka: str):
+    print(f"twilio_bridge: {poruka}", flush=True)
+
+
+def poruka_toka(m) -> dict | None:
+    """A Media Streams text message as a dict, or None (logged) when it is not a JSON object: one malformed message
+    does not end the call."""
+    try:
+        d = json.loads(m.data)
+    except ValueError:
+        log(f"preskocena poruka: nije JSON ({len(m.data)} znakova)")
+        return None
+    if not isinstance(d, dict):
+        log("preskocena poruka: nije JSON objekat")
+        return None
+    return d
+
+
 def twiml(telo: str) -> web.Response:
     return web.Response(text=f'<?xml version="1.0" encoding="UTF-8"?><Response>{telo}</Response>',
                         content_type="text/xml")
+
+
+def _zapisi_ishod(t: asyncio.Task):
+    """Done callback of the transfer task: its exception would otherwise be lost (nobody awaits the task)."""
+    if not t.cancelled() and (e := t.exception()) is not None:
+        log(f"prebacivanje nije uspelo: {type(e).__name__}: {e}")
 
 
 class TwilioPoziv(AgentCall):
@@ -98,10 +124,15 @@ class TwilioPoziv(AgentCall):
         async for m in self.tws:
             if m.type != WSMsgType.TEXT:
                 break
-            d = json.loads(m.data)
+            if (d := poruka_toka(m)) is None:
+                continue
             ev = d.get("event")
             if ev == "media":
-                self.buf += base64.b64decode(d["media"]["payload"])
+                try:
+                    self.buf += base64.b64decode(d["media"]["payload"], validate=True)
+                except (KeyError, TypeError, ValueError):
+                    log("preskocen media bez ispravnog payload")
+                    continue
                 while len(self.buf) >= audio.FRAME:
                     fr, self.buf = self.buf[:audio.FRAME], self.buf[audio.FRAME:]
                     await self.caller_frame(aws, fr, audio.ulaw2lin(fr))
@@ -137,6 +168,8 @@ class TwilioPoziv(AgentCall):
         _, broj = self.prebaci
         odsviralo = await self._odsviraj()
         self.prebacivanja[self.call_sid] = broj
+        # Twilio asks for the <Connect> action only while the call is still up: an entry it never collects is dropped
+        asyncio.get_running_loop().call_later(PREBACI_S, self.prebacivanja.pop, self.call_sid, None)
         self.snimak.dogadjaj(dogadjaj := {"ev": "twilio_prebaci", "broj": broj, "odsviralo": odsviralo,
                                           "_t_rx": time.monotonic()})
         self.ev.append(dogadjaj)
@@ -155,6 +188,7 @@ class TwilioPoziv(AgentCall):
         # the transfer turn has left the agent (its odgovor_odsviran may come before or after prebacivanje)
         if self.prebaci is not None and self.zatvaranje is None and self.odsviran_seq >= self.prebaci[0]:
             self.zatvaranje = asyncio.ensure_future(self._prebaci_kad_odsvira())
+            self.zatvaranje.add_done_callback(_zapisi_ishod)
 
     def caller_closed(self) -> bool:
         return self.tws.closed
@@ -211,16 +245,17 @@ def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, ma
         async for m in tws:  # "connected", then "start" with the stream and call identifiers
             if m.type != WSMsgType.TEXT:
                 break
-            d = json.loads(m.data)
-            if d.get("event") == "start":
+            if (d := poruka_toka(m)) is not None and d.get("event") == "start":
                 start = d
                 break
         if start is None:
             await tws.close()
             return tws
-        s = start.get("start", {})
-        par = s.get("customParameters", {})
-        sid = s.get("callSid", "")
+        s = start.get("start")
+        s = s if isinstance(s, dict) else {}
+        par = s.get("customParameters")
+        par = par if isinstance(par, dict) else {}
+        sid = str(s.get("callSid") or "")
         if not sid or not hmac.compare_digest(str(par.get("k", "")).encode(), token_poziva(tajna, sid).encode()):
             await tws.close(message=b"token")
             return tws
@@ -231,7 +266,7 @@ def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, ma
             try:
                 start_agenta = start_zvonka(konfig)
             except settings.Greska as e:
-                print(f"twilio_bridge: greska_nastavki {e.kod}: {e.poruka}", flush=True)
+                log(f"greska_nastavki {e.kod}: {e.poruka}")
                 zapisi_sboj(out, {"vreme": time.time(), "dvizhok": "", "korak": KORAK["nastavke"], "razlog": e.poruka,
                                   "detalj": ""})
                 await tws.close(message=b"nastavke")

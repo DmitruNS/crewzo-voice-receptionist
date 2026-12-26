@@ -8,6 +8,8 @@ Run: .venv/bin/python -m tests.twilio_bridge   (exit code 1 on any failure)
 """
 import asyncio
 import base64
+import contextlib
+import io
 import json
 import os
 import sys
@@ -114,6 +116,11 @@ def potpis_vektor():
               "From": ["+14158675309"], "To": ["+18005551212"]}
     p = twilio_bridge.potpis("12345", "https://mycompany.com/myapp.php?foo=1&bar=2", params)
     proveri(p == "RSOYDt4T1cUTdK1PDd93/VVr8B8=", "signature: matches the reference vector of the Twilio validator", p)
+    # a repeated parameter: twilio-python 9.14.1 RequestValidator.compute_signature over a MultiDict with Digits sent
+    # as 5, 1, 5 (values sorted, each once) gives this value
+    p = twilio_bridge.potpis("12345", "https://mycompany.com/myapp.php?foo=1&bar=2",
+                             {"CallSid": ["CA1234567890ABCDE"], "Digits": ["5", "1", "5"], "From": ["+14158675309"]})
+    proveri(p == "Nis+shFFtqlrd6u2A/+XjRTS2KU=", "signature: repeated parameter values as the Twilio validator", p)
     proveri(twilio_bridge.e164("+381 64 111-2233") == "+381641112233", "e164: spaces and dashes removed")
     for los in ("064 111 2233", "+0123456789", "+1", ""):
         try:
@@ -261,6 +268,95 @@ async def bez_eha():
             srv.close()
 
 
+async def lose_poruke():
+    """Malformed stream messages are skipped with a log line; the call goes on. A start without a usable body is
+    refused before the agent."""
+    with tempfile.TemporaryDirectory() as out:
+        primljeno, start = [], []
+        srv = await lazni_agent(primljeno, start, {1: ["kraj_agenta"]})
+        c = await most(out, srv.sockets[0].getsockname()[1])
+        try:
+            ws = await c.ws_connect("/twilio/media")
+            await ws.send_str("{not json")
+            await ws.send_str(json.dumps({"event": "start", "start": "x"}))
+            m = await asyncio.wait_for(ws.receive(), 5)
+            proveri(m.type == WSMsgType.CLOSE and m.extra == "token" and not start,
+                    "a start without a usable body: refused like a wrong token (no handler error), the agent is not "
+                    "reached", f"{m.type} {m.data} {m.extra}")
+            sid = "CA" + "9" * 32
+            ws = await stream(c, sid, await zovi(c, sid))
+            nazad: list = []
+            slusalac = asyncio.ensure_future(slusaj(ws, nazad))
+            izlaz = io.StringIO()
+            with contextlib.redirect_stdout(izlaz):
+                for losa in ("{not json", "[1, 2]", json.dumps({"event": "media", "media": {}}),
+                             json.dumps({"event": "media", "media": {"payload": "%%%"}}),
+                             json.dumps({"event": "media"})):
+                    await ws.send_str(losa)
+                await media(ws, b"\x7f" * audio.FRAME)
+                await asyncio.wait_for(slusalac, 10)
+            redom = [d["event"] for d in nazad]
+            proveri(primljeno == [b"\x7f" * audio.FRAME] and redom == ["media", "mark"] and ws.closed,
+                    "malformed messages are skipped: the next frame reaches the agent, the call ends normally",
+                    f"{[len(f) for f in primljeno]} {redom}")
+            log = izlaz.getvalue()
+            proveri(log.count("preskocena poruka") == 2 and log.count("preskocen media") == 3,
+                    "malformed messages: one log line each", log)
+        finally:
+            await c.close()
+            srv.close()
+
+
+async def prebacivanje_istice():
+    """A transfer whose <Connect> action never comes (the caller hung up) is dropped after PREBACI_S."""
+    stari = twilio_bridge.PREBACI_S
+    twilio_bridge.PREBACI_S = 0.2
+    with tempfile.TemporaryDirectory() as out:
+        primljeno, start = [], []
+        skript = {1: [{"ev": "prebacivanje", "seq": 1, "dezurni": "+381 64 111 2233", "sazetak": "Hitno."},
+                      {"ev": "odgovor_odsviran", "seq": 1}]}
+        srv = await lazni_agent(primljeno, start, skript)
+        c = await most(out, srv.sockets[0].getsockname()[1])
+        sid = "CA" + "a" * 32
+        try:
+            ws = await stream(c, sid, await zovi(c, sid))
+            nazad: list = []
+            slusalac = asyncio.ensure_future(slusaj(ws, nazad))
+            await media(ws, b"\x7f" * audio.FRAME)
+            await asyncio.wait_for(slusalac, 10)
+            proveri(ws.closed and [d["event"] for d in nazad][-1] == "mark", "transfer: stream closed after the mark")
+            await asyncio.sleep(0.4)
+            proveri("<Hangup/>" in await posle(c, sid),
+                    "a transfer not collected within PREBACI_S is dropped: the late action gets Hangup")
+        finally:
+            twilio_bridge.PREBACI_S = stari
+            await c.close()
+            srv.close()
+
+
+async def ishod_zadatka():
+    """The transfer task runs unawaited: its exception goes to the log, a cancellation is silent."""
+    async def pada():
+        raise RuntimeError("zatvaranje")
+
+    async def visi():
+        await asyncio.sleep(10)
+
+    izlaz = io.StringIO()
+    with contextlib.redirect_stdout(izlaz):
+        t = asyncio.ensure_future(pada())
+        t.add_done_callback(twilio_bridge._zapisi_ishod)
+        await asyncio.sleep(0.05)
+        u = asyncio.ensure_future(visi())
+        u.add_done_callback(twilio_bridge._zapisi_ishod)
+        await asyncio.sleep(0)
+        u.cancel()
+        await asyncio.sleep(0.05)
+    log = izlaz.getvalue()
+    proveri("prebacivanje nije uspelo: RuntimeError: zatvaranje" in log and log.count("\n") == 1,
+            "transfer task: an exception is logged once, a cancellation is not", log)
+
+
 async def main():
     os.environ["SEKRETAR_TOKEN"] = "r" * 32
     os.environ["TWILIO_AUTH_TOKEN"] = TOKEN
@@ -269,6 +365,9 @@ async def main():
     await poziv()
     await kraj_agenta()
     await bez_eha()
+    await lose_poruke()
+    await prebacivanje_istice()
+    await ishod_zadatka()
     print(f"failures: {len(greske)}")
     sys.exit(1 if greske else 0)
 
