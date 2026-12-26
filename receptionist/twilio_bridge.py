@@ -16,13 +16,23 @@ public https address (`--public-url`, e.g. a cloudflared tunnel):
   for a transfer (tag [PREBACI], event `prebacivanje`), the answer is `<Dial>` to the person on duty; otherwise
   `<Hangup/>`.
 
+The person on duty (`--dezurni`) is a phone number (E.164, `<Dial>+1...</Dial>`) or a browser: `client:<identity>`
+(`<Dial><Client>identity</Client></Dial>`, Twilio Voice JavaScript SDK). In the browser mode the bridge also serves the
+on-call page, signed in by its own secret link (receptionist/link_login.py, SEKRETAR_DEZURNI_KLJUC):
+- GET /dezurni?d=<secret>: sign-in (cookie, hop page); GET /dezurni: the page (assets/duty.html);
+- GET /dezurni/token: a Twilio Access Token for the page, valid TOKEN_S seconds, with a Voice grant for incoming calls to
+  the identity (the page refreshes it before it expires); signed with an API key (TWILIO_API_KEY_SID and
+  TWILIO_API_KEY_SECRET) of TWILIO_ACCOUNT_SID, and carrying TWILIO_TWIML_APP_SID, which Twilio requires in every Voice
+  SDK token (the page makes no outgoing calls);
+- GET /dezurni/sdk.js: the SDK file shipped in the repository (assets/vendor, version and license next to it).
+
 Ending a call from our side waits for the audio to play out: the bridge sends a `mark` after the last agent frame and
 closes the stream only when Twilio echoes it (it echoes a mark once the audio before it has played), at most
 POSLE_ZVUKA_S seconds. That is how "I am connecting you with the doctor on duty" and the agent's last phrase before it
 hangs up are heard in full.
 
-The Twilio auth token comes from the environment or the key file (TWILIO_AUTH_TOKEN, receptionist/keys.py); it only
-signs requests, the bridge makes no Twilio API calls. Calls are recorded and logged by receptionist/call_bridge.py.
+The Twilio secrets come from the environment or the key file (receptionist/keys.py): TWILIO_AUTH_TOKEN checks webhook
+signatures, the API key signs the on-call page tokens; the bridge makes no Twilio API calls. Calls are recorded and logged by receptionist/call_bridge.py.
 
 Start: `./run_twilio.sh [configuration]` (agent, bridge and tunnel), then point the number's voice webhook to the
 printed address.
@@ -45,11 +55,22 @@ from aiohttp import WSMsgType, web
 from . import audio, keys, settings
 from .call_bridge import KORAK, AgentCall, start_zvonka, zapisi_sboj, zurnal
 from .config import KONFIGI
+from .link_login import UlazPoLinku
+
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+STRANA_DEZURNOG = os.path.join(ASSETS, "duty.html")
+SDK_VERZIJA = "2.19.2"  # @twilio/voice-sdk from npm, dist/twilio.min.js, Apache-2.0 (LICENSE.md in the same folder)
+SDK = os.path.join(ASSETS, "vendor", f"twilio-voice-sdk-{SDK_VERZIJA}", "twilio.min.js")
+DEZURNI_ULAZ = UlazPoLinku("SEKRETAR_DEZURNI_KLJUC", "d", "__Host-sekretar_dezurni", b"receptionist-dezurni-kolacic",
+                           os.path.join(ASSETS, "duty_login.html"))
+TOKEN_S = 600  # lifetime of an on-call page token; the page asks for a new one before it expires
+KLIJENT = "client:"
 
 POSLE_ZVUKA_S = 8.0  # longest wait for Twilio to play the buffered audio before the stream is closed
 PREBACI_S = 60.0  # a transfer waits this long for its <Connect> action; a caller who hung up meanwhile never gets one
 KRAJEVI = {"kraj_agenta", "agent_zatvorio"}  # agent-side endings: the last phrase must be heard before the hang-up
 _E164 = re.compile(r"^\+[1-9]\d{6,14}$")
+_IDENTITET = re.compile(r"^[A-Za-z0-9_]{1,121}$")  # what the Voice JavaScript SDK accepts as an identity
 
 
 def e164(broj: str) -> str:
@@ -58,6 +79,42 @@ def e164(broj: str) -> str:
     if not _E164.match(b):
         raise ValueError(f"not an E.164 phone number: {broj!r}")
     return b
+
+
+def dezurni_cilj(vrednost: str) -> str:
+    """--dezurni: an E.164 number ("+1 202 555 0143" -> "+12025550143") or "client:<identity>" (letters, digits and
+    underscores, at most 121); anything else raises ValueError."""
+    if vrednost.startswith(KLIJENT):
+        if not _IDENTITET.match(ime := vrednost[len(KLIJENT):]):
+            raise ValueError(f"not a Twilio Client identity (letters, digits, _; at most 121): {ime!r}")
+        return vrednost
+    return e164(vrednost)
+
+
+def dial(cilj: str) -> str:
+    """The TwiML that rings the person on duty."""
+    if cilj.startswith(KLIJENT):
+        return f"<Dial><Client>{escape(cilj[len(KLIJENT):])}</Client></Dial>"
+    return f"<Dial>{escape(cilj)}</Dial>"
+
+
+def _b64url(b: bytes) -> str:
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+
+def pristupni_token(account_sid: str, kljuc_sid: str, kljuc_tajna: str, app_sid: str, identitet: str,
+                    ttl: int = TOKEN_S, sada: int | None = None) -> str:
+    """A Twilio Access Token (JWT, HS256, signed with the API key secret) with a Voice grant that lets `identitet`
+    receive calls; the fields are the ones twilio-python AccessToken with VoiceGrant(incoming_allow=True,
+    outgoing_application_sid=app_sid) writes."""
+    t = int(time.time()) if sada is None else sada
+    zaglavlje = {"alg": "HS256", "cty": "twilio-fpa;v=1", "typ": "JWT"}  # PyJWT writes it sorted
+    telo = {"jti": f"{kljuc_sid}-{t}",
+            "grants": {"voice": {"incoming": {"allow": True}, "outgoing": {"application_sid": app_sid}},
+                       "identity": identitet},
+            "iss": kljuc_sid, "exp": t + ttl, "nbf": t, "sub": account_sid}
+    deo = ".".join(_b64url(json.dumps(x, separators=(",", ":")).encode()) for x in (zaglavlje, telo))
+    return deo + "." + _b64url(hmac.new(kljuc_tajna.encode(), deo.encode(), hashlib.sha256).digest())
 
 
 def potpis(auth_token: str, url: str, params: dict[str, list[str]]) -> str:
@@ -110,8 +167,8 @@ class TwilioPoziv(AgentCall):
         self.tws = tws
         self.stream_sid = stream_sid
         self.call_sid = call_sid
-        self.dezurni = dezurni  # --dezurni of the bridge (E.164): the real number behind [PREBACI]
-        self.prebacivanja = prebacivanja  # CallSid -> number to dial, read by /twilio/posle
+        self.dezurni = dezurni  # --dezurni of the bridge (dezurni_cilj): who [PREBACI] rings
+        self.prebacivanja = prebacivanja  # CallSid -> who to ring, read by /twilio/posle
         self.buf = b""  # caller audio that has not yet filled a frame
         self.marke: dict[str, asyncio.Event] = {}
         self.n_marke = 0
@@ -236,7 +293,7 @@ def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, ma
         if p is None:
             raise web.HTTPForbidden()
         broj = prebacivanja.pop(p.get("CallSid", [""])[0], None)
-        return twiml(f"<Dial>{escape(broj)}</Dial>" if broj else "<Hangup/>")
+        return twiml(dial(broj) if broj else "<Hangup/>")
 
     async def media(req: web.Request):
         tws = web.WebSocketResponse(max_msg_size=2**20)
@@ -280,6 +337,38 @@ def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, ma
     app.router.add_post("/twilio/voice", voice)
     app.router.add_post("/twilio/posle", posle)
     app.router.add_get("/twilio/media", media)
+    if dezurni.startswith(KLIJENT):
+        identitet = dezurni[len(KLIJENT):]
+        bez_kesa = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
+
+        async def dezurni_strana(req: web.Request):
+            if "d" in req.query:
+                if not DEZURNI_ULAZ.ulaz(req):
+                    raise web.HTTPForbidden()
+                return DEZURNI_ULAZ.odgovor_ulaza()
+            if not DEZURNI_ULAZ.ok(req):
+                raise web.HTTPForbidden()
+            return web.FileResponse(STRANA_DEZURNOG, headers=bez_kesa)
+
+        async def dezurni_token(req: web.Request):
+            if not DEZURNI_ULAZ.ok(req):
+                raise web.HTTPForbidden()
+            try:  # read on every request: a rotated API key needs no bridge restart
+                token = pristupni_token(keys.get("TWILIO_ACCOUNT_SID"), keys.get("TWILIO_API_KEY_SID"),
+                                        keys.get("TWILIO_API_KEY_SECRET"), keys.get("TWILIO_TWIML_APP_SID"), identitet)
+            except keys.NemaKljuca as e:
+                log(f"token dezurnog: {e}")
+                return web.json_response({"greska": "The bridge has no Twilio API key: see README, Twilio Client."},
+                                         status=503, headers=bez_kesa)
+            return web.json_response({"token": token, "identitet": identitet, "vazi_s": TOKEN_S}, headers=bez_kesa)
+
+        async def sdk(req: web.Request):
+            return web.FileResponse(SDK, headers={"Cache-Control": "public, max-age=86400",
+                                                  "Content-Type": "text/javascript; charset=utf-8"})
+
+        app.router.add_get("/dezurni", dezurni_strana)
+        app.router.add_get("/dezurni/token", dezurni_token)
+        app.router.add_get("/dezurni/sdk.js", sdk)
     return app
 
 
@@ -289,7 +378,8 @@ def main():
     ap.add_argument("--agent", default="ws://127.0.0.1:18781")
     ap.add_argument("--public-url", required=True, help="the https address Twilio reaches the bridge at")
     ap.add_argument("--konfig", default=None)
-    ap.add_argument("--dezurni", required=True, help="E.164 number of the person on duty that [PREBACI] dials")
+    ap.add_argument("--dezurni", required=True,
+                    help="who [PREBACI] rings: an E.164 number, or client:<identity> for the on-call browser page")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-min", type=float, default=15.0)
     a = ap.parse_args()
@@ -299,9 +389,14 @@ def main():
         raise SystemExit("--public-url must be an https address: Twilio streams only to wss")
     keys.get("TWILIO_AUTH_TOKEN")  # refuse to start without it: every webhook would answer 403
     try:
-        dezurni = e164(a.dezurni)
+        dezurni = dezurni_cilj(a.dezurni)
     except ValueError as greska:
         raise SystemExit(str(greska))
+    if dezurni.startswith(KLIJENT):
+        if len(os.environ.get("SEKRETAR_DEZURNI_KLJUC", "")) < 22:
+            raise SystemExit("SEKRETAR_DEZURNI_KLJUC missing or shorter than 128 bits: run_twilio.sh starts the bridge")
+        for k in ("TWILIO_ACCOUNT_SID", "TWILIO_API_KEY_SID", "TWILIO_API_KEY_SECRET", "TWILIO_TWIML_APP_SID"):
+            keys.get(k)  # refuse to start without them: the on-call page could not receive the transfer
     if a.konfig and a.konfig not in KONFIGI:
         raise SystemExit(f"unknown configuration {a.konfig}")
     os.makedirs(a.out, exist_ok=True)

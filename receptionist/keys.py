@@ -6,7 +6,9 @@ customer's secret store feeds the environment). File format: lines `NAME=value`;
 are skipped; only the owner may access the file (mode 600), otherwise the key is refused with a reason: keys are not
 taken from a file that other users can read. The file is re-read on every key request, so rotating a key needs no agent
 restart. Key names: ELEVENLABS_API_KEY (Scribe and voice), ANTHROPIC_API_KEY (cascade brain), OPENAI_API_KEY (openai_rt,
-openai_polu), GEMINI_API_KEY (gemini_live), GROQ_API_KEY (fast model of K10P). Keys are not read from shell profile
+openai_polu), GEMINI_API_KEY (gemini_live), GROQ_API_KEY (fast model of K10P); Twilio (twilio_bridge.py): TWILIO_AUTH_TOKEN
+(webhook signatures), TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET and TWILIO_TWIML_APP_SID (tokens of
+the on-call page). Keys are not read from shell profile
 `export` lines or from hardcoded per-file paths: that is unacceptable for a product."""
 import os
 import re

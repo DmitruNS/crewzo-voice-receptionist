@@ -64,6 +64,8 @@ flowchart LR
 | `receptionist/web_phone.py` | Browser phone: a web page with a microphone that streams mu-law frames to the agent |
 | `receptionist/twilio_bridge.py` | Phone number: Twilio Media Streams to the agent, barge-in, transfer to a person |
 | `receptionist/call_bridge.py` | The agent side of a live call shared by both bridges: recording, call log, failures |
+| `receptionist/link_login.py` | Sign-in by a secret link for the private pages (owner settings, on-call line) |
+| `assets/duty.html`, `assets/vendor/twilio-voice-sdk-2.19.2/` | On-call browser page and the Twilio Voice JavaScript SDK it uses (Apache-2.0, `SOURCE.md`) |
 | `receptionist/caller_bot.py`, `scenarios.py`, `analysis.py` | Synthetic caller that plays 27 scripted calls and measures the agent |
 | `receptionist/cost.py` | Per-call vendor usage and cost accounting |
 | `tools/make_street_noise.py` | Generates `assets/street_noise.wav`, the synthetic street noise under the synthetic caller |
@@ -90,6 +92,7 @@ API keys are read from environment variables, or from a key file `~/.config/crew
 | `GROQ_API_KEY` | Optional: fast first-phrase model (configuration `K10P`) |
 | `TWILIO_AUTH_TOKEN` | Phone number only: checks that webhooks come from Twilio (the bridge makes no API calls) |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_NUMBER_SID` | Optional: `run_twilio.sh` points the number's webhook at the tunnel |
+| `TWILIO_API_KEY_SID`, `TWILIO_API_KEY_SECRET`, `TWILIO_TWIML_APP_SID` | On-call browser page only (with `TWILIO_ACCOUNT_SID`): signs its 10-minute access tokens |
 
 Check which engines your keys allow, without spending anything:
 
@@ -117,6 +120,19 @@ Twilio streams the call as mu-law 8 kHz, the agent's own format, so nothing is t
 of the interrupted reply, and a transfer closes the stream after the "connecting you" phrase has played, which makes
 Twilio dial the person on duty.
 
+The person on duty can also take transfers in a browser instead of a phone (Twilio Client, no second number):
+
+```bash
+./run_twilio.sh client:dezurni   # a transfer rings the on-call page signed in as the identity "dezurni"
+```
+
+The script prints an on-call link (its own secret, separate from everything else); open it, press "Start receiving
+calls" and keep the tab open. A transfer is answered with `<Dial><Client>dezurni</Client></Dial>`, the page rings and
+shows the caller's number. One-time setup in the Twilio console: an API key (Standard, gives `TWILIO_API_KEY_SID` and
+`TWILIO_API_KEY_SECRET`) and a TwiML App (`TWILIO_TWIML_APP_SID`; Twilio requires one in every Voice SDK token, its
+voice URL is not used because the page makes no outgoing calls). The page gets a token valid for 10 minutes from
+`/dezurni/token` and renews it before it expires.
+
 ## Tests
 
 The suite runs offline: vendors are replaced by fakes, no keys and no network calls are needed.
@@ -134,8 +150,9 @@ lines are the expected output of its negative cases). The same loop runs in CI o
 ## Status
 
 - Working today: the full call loop, all three engines, the browser phone, the synthetic caller and the offline suite.
-- Twilio Media Streams bridge: covered by the offline suite against a fake Twilio; the first live call on a real number
-  is the next step.
+- Twilio Media Streams bridge and the on-call browser page: covered by the offline suite against a fake Twilio (the
+  page's access token matches twilio-python byte for byte); the first live call on a real number, including a transfer
+  to the browser, is the next step.
 
 All names and phone numbers in scenarios, tests and test data are fictional.
 

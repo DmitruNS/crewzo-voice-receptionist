@@ -7,7 +7,7 @@ stay on the bench machine.
 
 Access: the caller link with a secret `?k=<SEKRETAR_TELEFON_KLJUC>` (at least 128 bits, constant-time comparison);
 without it the page and the ws answer 403. Settings use a separate owner link `/nastavke?n=<SEKRETAR_NASTAVKE_KLJUC>`
-(its own secret, its own key file): the call secret does not open them (403), and a caller can neither see nor change
+(its own secret, its own key file; the sign-in is receptionist/link_login.py): the call secret does not open them (403), and a caller can neither see nor change
 the settings (the bridge is exposed through a tunnel, and the caller receives the call link). The owner link is only a
 sign-in: the bridge sets the cookie `__Host-sekretar_vlasnik` (HMAC of the secret, HttpOnly, Secure, SameSite=Strict)
 and answers 200 with the page `assets/settings_login.html`, which itself navigates to /nastavke without the parameter
@@ -45,6 +45,7 @@ from aiohttp import WSMsgType, web
 from . import audio, settings
 from .call_bridge import KORAK, AgentCall, procitaj_sboj, start_zvonka, zapisi_sboj, zurnal
 from .config import KONFIGI
+from .link_login import UlazPoLinku, pregled
 
 STRANA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "web_phone.html")
 STRANA_NASTAVKI = os.path.join(os.path.dirname(STRANA), "settings.html")
@@ -58,46 +59,18 @@ NEDOSTUPNO = "The call is unavailable right now: the server is not configured. P
 PRIKAZ = {"spreman", "stt_final", "mozak_kraj", "pusten", "zamena", "start_pao"}
 
 
-# link previews of messengers and social networks: a link with a secret is opened by the messenger server, not by the
-# caller (a TelegramBot request used to get the page with 200). Such a request gets 403 and a log line, no page
-_PREVJU = ("telegrambot", "whatsapp", "facebookexternalhit", "slackbot", "twitterbot", "discordbot", "skypeuripreview",
-           "viber", "linkedinbot", "vkshare", "googlebot", "bingbot")
-
-
 def kljuc_ok(req: web.Request) -> bool:
-    """The link secret is right and the request is not a messenger preview. Compared as bytes: compare_digest on strings
-    with non-ASCII characters raises TypeError, and a Telegram preview with a malformed query used to get 500 instead of
-    403."""
-    if any(b in req.headers.get("User-Agent", "").lower() for b in _PREVJU):
+    """The call link secret is right and the request is not a messenger preview. Compared as bytes: compare_digest on
+    strings with non-ASCII characters raises TypeError, and a Telegram preview with a malformed query used to get 500
+    instead of 403."""
+    if pregled(req):
         return False
     return hmac.compare_digest(req.query.get("k", "").encode(), os.environ["SEKRETAR_TELEFON_KLJUC"].encode())
 
 
 KOLACIC = "__Host-sekretar_vlasnik"  # __Host-: this host only, Path=/, Secure; a neighbouring subdomain cannot set it
-
-
-def _vlasnik_token() -> bytes | None:
-    """Owner cookie value: an HMAC of the settings secret (the cookie does not hold the link secret itself). No secret
-    gives None."""
-    tajna = os.environ.get("SEKRETAR_NASTAVKE_KLJUC", "")
-    return hmac.new(tajna.encode(), b"receptionist-nastavke-kolacic", "sha256").hexdigest().encode() if tajna else None
-
-
-def vlasnik_ulaz(req: web.Request) -> bool:
-    """The owner link `?n=` is right and the request is not a messenger preview. It is its own secret, not the call
-    secret: the caller receives the call link. Without an owner secret in the environment the settings are closed to
-    everyone."""
-    tajna = os.environ.get("SEKRETAR_NASTAVKE_KLJUC", "")
-    if not tajna or any(b in req.headers.get("User-Agent", "").lower() for b in _PREVJU):
-        return False
-    return hmac.compare_digest(req.query.get("n", "").encode(), tajna.encode())
-
-
-def vlasnik_ok(req: web.Request) -> bool:
-    """The owner cookie set by the link sign-in is right (constant-time comparison). The `?n=` parameter has no effect
-    here: the secret must not travel in request addresses."""
-    t = _vlasnik_token()
-    return t is not None and hmac.compare_digest(req.cookies.get(KOLACIC, "").encode(), t)
+# the owner link `?n=` is its own secret, not the call secret: the caller receives the call link
+VLASNIK = UlazPoLinku("SEKRETAR_NASTAVKE_KLJUC", "n", KOLACIC, b"receptionist-nastavke-kolacic", STRANA_ULAZA)
 
 
 def svoj_origin(req: web.Request) -> bool:
@@ -198,17 +171,15 @@ def aplikacija(agent_url: str, konfig: str | None, out: str, max_min: float) -> 
             # the address without the secret. Not a 303: a redirect chain started by a click on a foreign site (mail,
             # Telegram Web) is treated by the browser as cross-site and does not carry a SameSite=Strict cookie, so
             # /nastavke would answer 403
-            if not vlasnik_ulaz(req):
+            if not VLASNIK.ulaz(req):
                 raise web.HTTPForbidden()
-            r = web.FileResponse(STRANA_ULAZA, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
-            r.set_cookie(KOLACIC, _vlasnik_token().decode(), path="/", secure=True, httponly=True, samesite="Strict")
-            return r
-        if not vlasnik_ok(req):
+            return VLASNIK.odgovor_ulaza()
+        if not VLASNIK.ok(req):
             raise web.HTTPForbidden()
         return web.FileResponse(STRANA_NASTAVKI, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
     async def nastavke_get(req: web.Request):
-        if not vlasnik_ok(req):
+        if not VLASNIK.ok(req):
             raise web.HTTPForbidden()
         var = await settings.dostupnost(osvezi=req.query.get("osvezi") == "1")
         return web.json_response({"trenutno": _trenutno(), "varijante": var, "provereno": settings.provereno(),
@@ -216,7 +187,7 @@ def aplikacija(agent_url: str, konfig: str | None, out: str, max_min: float) -> 
                                  headers={"Cache-Control": "no-store"})
 
     async def nastavke_post(req: web.Request):
-        if not vlasnik_ok(req):
+        if not VLASNIK.ok(req):
             raise web.HTTPForbidden()
         if req.content_type != "application/json":
             return web.json_response({"ok": False, "kod": "nije_json", "poruka": "The request must be JSON."},

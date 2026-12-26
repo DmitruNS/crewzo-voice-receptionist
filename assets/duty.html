@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Osmeh on-call line</title>
+<style>
+  :root { color-scheme: light dark; --ok: #1f9d55; --stop: #d64545; --fg: #1d1d1f; --muted: #6e6e73; --bg: #f5f5f7;
+          --card: #fff; --line: rgba(0,0,0,.08); }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111; --card: #1c1c1e;
+                                                --line: rgba(255,255,255,.1); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+         font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg);
+         padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+  h1 { font-size: 22px; font-weight: 600; margin: 8px 0 4px; text-align: center; }
+  .podnaslov { color: var(--muted); text-align: center; margin: 0 0 28px; max-width: 420px; }
+  .kartica { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+             padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  #stanje { font-size: 20px; font-weight: 600; margin: 0; }
+  #detalj { color: var(--muted); margin: 0; min-height: 1.45em; font-variant-numeric: tabular-nums; }
+  #broj { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; letter-spacing: .01em; }
+  .tacka { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); display: inline-block;
+           margin-right: 8px; vertical-align: middle; }
+  [data-stanje="spreman"] .tacka, [data-stanje="razgovor"] .tacka { background: var(--ok); }
+  [data-stanje="poziv"] .tacka { background: var(--ok); animation: puls 1s ease-in-out infinite; }
+  [data-stanje="greska"] .tacka { background: var(--stop); }
+  @keyframes puls { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { [data-stanje="poziv"] .tacka { animation: none; } }
+  .dugmad { display: flex; gap: 12px; width: 100%; }
+  button { flex: 1; min-height: 52px; border-radius: 14px; border: 0; font: inherit; font-weight: 600; cursor: pointer;
+           -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible { outline: 3px solid #0a84ff; outline-offset: 2px; }
+  .glavno { background: var(--ok); color: #fff; }
+  .opasno { background: var(--stop); color: #fff; }
+  .sporedno { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  .savet { color: var(--muted); font-size: 14px; text-align: center; max-width: 420px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>Osmeh dental clinic: on-call line</h1>
+<p class="podnaslov">Calls the receptionist transfers to the doctor on duty ring here.</p>
+<main class="kartica" id="kartica" data-stanje="mirovanje">
+  <p id="stanje" role="status" aria-live="polite"><span class="tacka" aria-hidden="true"></span><span id="stanje-tekst">Not receiving calls</span></p>
+  <p id="broj" hidden></p>
+  <p id="detalj">Press the button to start receiving transferred calls.</p>
+  <div class="dugmad" id="dugmad-mirovanje"><button class="glavno" id="pokreni" type="button">Start receiving calls</button></div>
+  <div class="dugmad" id="dugmad-poziv" hidden>
+    <button class="opasno" id="odbij" type="button">Decline</button>
+    <button class="glavno" id="javi" type="button">Answer</button>
+  </div>
+  <div class="dugmad" id="dugmad-razgovor" hidden><button class="opasno" id="spusti" type="button">Hang up</button></div>
+  <div class="dugmad" id="dugmad-spreman" hidden><button class="sporedno" id="zaustavi" type="button">Stop receiving calls</button></div>
+</main>
+<p class="savet">Keep this tab open while you are on duty. The first answer asks for the microphone. Headphones are better.</p>
+<script src="/dezurni/sdk.js"></script>
+<script>
+"use strict";
+// The on-call page of the Twilio bridge (receptionist/twilio_bridge.py): a Twilio Voice JavaScript SDK Device registered
+// for the identity of --dezurni client:<identity>. The bridge answers a transfer with <Dial><Client>, Twilio rings this
+// Device. The token comes from /dezurni/token (sign-in cookie) and is renewed before it expires (tokenWillExpire).
+const $ = (id) => document.getElementById(id);
+const NASLOV = document.title;
+let device = null, poziv = null, tajmer = null;
+
+function prikazi(stanje, tekst, detalj, broj) {
+  $("kartica").dataset.stanje = stanje;
+  $("stanje-tekst").textContent = tekst;
+  $("detalj").textContent = detalj || "";
+  $("broj").hidden = !broj;
+  $("broj").textContent = broj || "";
+  for (const [id, za] of [["dugmad-mirovanje", ["mirovanje", "greska"]], ["dugmad-poziv", ["poziv"]],
+                          ["dugmad-razgovor", ["razgovor"]], ["dugmad-spreman", ["spreman"]]]) {
+    $(id).hidden = !za.includes(stanje);
+  }
+  document.title = stanje === "poziv" ? "Incoming call · " + NASLOV : NASLOV;
+}
+
+async function token() {
+  const r = await fetch("/dezurni/token", { cache: "no-store", credentials: "same-origin" });
+  if (r.status === 403) throw new Error("The sign-in has expired: open the on-call link again.");
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.greska || "The bridge did not give a token (HTTP " + r.status + ").");
+  return d.token;
+}
+
+function greska(poruka) {
+  const d = device;
+  device = null;  // before destroy: its "unregistered" must not come back here
+  if (d) d.destroy();
+  poziv = null;
+  zaustaviTajmer();
+  prikazi("greska", "Not receiving calls", poruka);
+  $("pokreni").disabled = false;
+  $("pokreni").textContent = "Try again";
+}
+
+function zaustaviTajmer() { if (tajmer) { clearInterval(tajmer); tajmer = null; } }
+
+function spreman(detalj) {
+  poziv = null;
+  zaustaviTajmer();
+  prikazi("spreman", "Ready", detalj ? detalj + " Waiting for the next call." : "Waiting for a transferred call.");
+}
+
+function broj(c) { return (c.parameters && c.parameters.From) || "Unknown number"; }
+
+$("pokreni").addEventListener("click", async () => {
+  $("pokreni").disabled = true;
+  prikazi("mirovanje", "Connecting…", "");
+  $("pokreni").textContent = "Connecting…";
+  try {
+    device = new Twilio.Device(await token(), { closeProtection: true });
+  } catch (e) { greska(e.message); return; }
+  device.on("registered", () => spreman());
+  device.on("unregistered", () => { if (device) greska("Disconnected from Twilio."); });
+  device.on("error", (e) => {
+    if (poziv) { prikazi("razgovor", "On a call", "Twilio: " + e.message, broj(poziv)); return; }
+    const kod = e.code && !String(e.message).includes(String(e.code)) ? " (" + e.code + ")" : "";
+    greska("Twilio: " + e.message + kod);
+  });
+  device.on("tokenWillExpire", async () => {
+    try { device.updateToken(await token()); } catch (e) { greska(e.message); }
+  });
+  device.on("incoming", (c) => {
+    if (poziv) { c.reject(); return; }
+    poziv = c;
+    prikazi("poziv", "Transferred call", "The receptionist is transferring this caller to you.", broj(c));
+    c.on("cancel", () => spreman("The caller hung up before you answered."));
+    c.on("reject", () => spreman("Call declined."));
+    c.on("disconnect", () => spreman("Call ended."));
+    c.on("accept", () => {
+      const t0 = Date.now();
+      prikazi("razgovor", "On a call", "0:00", broj(c));
+      tajmer = setInterval(() => {
+        const s = Math.floor((Date.now() - t0) / 1000);
+        $("detalj").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      }, 1000);
+    });
+  });
+  device.register();
+});
+$("javi").addEventListener("click", () => poziv && poziv.accept());
+$("odbij").addEventListener("click", () => poziv && poziv.reject());
+$("spusti").addEventListener("click", () => poziv && poziv.disconnect());
+$("zaustavi").addEventListener("click", () => {
+  const d = device;
+  device = null;
+  if (d) d.destroy();
+  prikazi("mirovanje", "Not receiving calls", "Press the button to start receiving transferred calls.");
+  $("pokreni").disabled = false;
+  $("pokreni").textContent = "Start receiving calls";
+});
+</script>
+</body>
+</html>

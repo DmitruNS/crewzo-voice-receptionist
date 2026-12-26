@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Answer a real phone number: starts the agent, the Twilio Media Streams bridge and a public https tunnel (cloudflared).
-#   ./run_twilio.sh <on-duty number, E.164> [configuration] [output directory]      -> runs/twilio_<date>
+#   ./run_twilio.sh <on duty> [configuration] [output directory]      -> runs/twilio_<date>
+# <on duty> is the E.164 number a transfer dials, or client:<identity> for the on-call browser page (Twilio Voice
+# JavaScript SDK; needs TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET and TWILIO_TWIML_APP_SID, see
+# README); the script then prints the on-call link.
 # Needs TWILIO_AUTH_TOKEN (environment or the key file, see README). With TWILIO_ACCOUNT_SID and TWILIO_NUMBER_SID
 # (the PN... id of the phone number) set, the number's voice webhook is pointed at the new tunnel address
 # automatically; otherwise the script prints the address to set in the Twilio console. Ctrl+C stops everything.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
-DEZURNI="${1:?usage: ./run_twilio.sh <on-duty number, E.164> [configuration] [output directory]}"
+DEZURNI="${1:?usage: ./run_twilio.sh <on-duty number, E.164, or client:<identity>> [configuration] [output directory]}"
 K="${2:-}"
 OUT="${3:-runs/twilio_$(date +%Y%m%d_%H%M%S)}"
 APORT="${SEKRETAR_PORT:-18781}"
@@ -18,6 +21,10 @@ umask 077
 mkdir -p "$OUT"
 SEKRETAR_TOKEN="$("$PY" -c 'import secrets; print(secrets.token_hex(16))')"
 export SEKRETAR_TOKEN
+if [[ "$DEZURNI" == client:* ]]; then
+  SEKRETAR_DEZURNI_KLJUC="$("$PY" -c 'import secrets; print(secrets.token_urlsafe(24))')"
+  export SEKRETAR_DEZURNI_KLJUC
+fi
 PIDS=()
 trap 'kill "${PIDS[@]}" 2>/dev/null || true' EXIT
 "$PY" -m receptionist.agent --port "$APORT" > "$OUT/agent.log" 2>&1 &
@@ -55,5 +62,8 @@ else
   echo "set the number's voice webhook (A call comes in, HTTP POST) to: $URL/twilio/voice"
 fi
 echo "engine: ${K:-deployment setting, read at the start of every call}; transfer to: $DEZURNI"
+if [[ "$DEZURNI" == client:* ]]; then
+  echo "on-call page (keep it open, press Start): $URL/dezurni?d=$SEKRETAR_DEZURNI_KLJUC"
+fi
 echo "calls and logs: $OUT; stop: Ctrl+C"
 wait "${PIDS[2]}"
