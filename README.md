@@ -162,9 +162,9 @@ lines are the expected output of its negative cases). The same loop runs in CI o
   transferred, the on-call page rang with the agent's summary on screen, was answered and carried the caller's voice
   to the doctor.
 - Not yet checked live: a call from a real phone number (the account has no number), a transfer to a phone number
-  (`./run_twilio.sh +1...`), the cascade and Gemini Live engines on a live Twilio call, and the code phrase for a
-  transfer tag given without speech (it happened on a live call before the fix; the fix is covered by the offline
-  suite, and on the live call after it the model spoke the transfer itself).
+  (`./run_twilio.sh +1...`), and the cascade and Gemini Live engines on a live Twilio call.
+- A transfer tag the model gave without speech was also seen live after the fix: the code said "Povezujem vas sa
+  dežurnim lekarom, samo trenutak.", then the call was transferred.
 
 All names and phone numbers in scenarios, tests and test data are fictional.
 

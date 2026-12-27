@@ -99,7 +99,9 @@ def _skrati(tekst: str, n: int) -> str:
     if len(tekst) <= n:
         return tekst
     deo = tekst[:n - 1]
-    return (deo.rsplit(" ", 1)[0] if " " in deo else deo).rstrip(" ,;:") + "…"
+    if tekst[n - 1] != " " and " " in deo:  # the limit falls inside a word: drop that word
+        deo = deo.rsplit(" ", 1)[0]
+    return deo.rstrip(" ,;:") + "…"
 
 
 def dial(cilj: str, sazetak: str = "") -> str:

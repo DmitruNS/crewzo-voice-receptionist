@@ -286,7 +286,8 @@ async def kraj_agenta_dok_stize_zvuk():
             await asyncio.wait_for(slusalac, 10)
             redom = [d["event"] for d in nazad]
             proveri(redom == ["media", "mark"] and ws.closed,
-                    "agent hang-up while the caller still streams: last frame, mark, then the stream closes", str(redom))
+                    "agent hang-up while the caller still streams: last frame, mark, then the stream closes",
+                    str(redom))
             await asyncio.sleep(0.2)  # the handler returns after the log is written
             with open(os.path.join(out, "pristup.log"), encoding="utf-8") as f:
                 stream_redovi = [r.split("\t") for r in f if "\t/twilio/media\t" in r]
@@ -453,6 +454,8 @@ def token_i_cilj():
             and vrednost.endswith("…") and (ceo := " ".join(dugo.split())).startswith(vrednost[:-1])
             and ceo[len(vrednost) - 1] in " ,",
             f"Dial with a summary: whitespace collapsed, cut at a word with an ellipsis: {vrednost[-30:]!r}")
+    proveri(twilio_bridge._skrati("aaaa bbbb cccc", 10) == "aaaa bbbb…",
+            "summary cut: a word that ends right at the limit is kept (the cut falls on the space after it)")
     proveri(twilio_bridge._skrati("x" * 500, 10) == "x" * 9 + "…" and twilio_bridge._skrati("kratko", 10) == "kratko",
             "summary cut: a word longer than the limit is cut hard, a short text stays as is")
 

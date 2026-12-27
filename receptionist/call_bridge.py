@@ -198,8 +198,8 @@ class AgentCall:
                 self._zapisi()
 
     async def caller_frame(self, aws, ulaw: bytes, pcm: np.ndarray):
-        """One 20 ms caller frame: recorded and handed to the agent. Once the agent has hung up, the caller channel still
-        delivers frames until its last phrase has played and _od_agenta closes it: those have nowhere to go."""
+        """One 20 ms caller frame: recorded and handed to the agent. Once the agent has hung up, the caller channel
+        still delivers frames until its last phrase has played and _od_agenta closes it: those have nowhere to go."""
         self.snimak.zvonjac(pcm)
         try:
             await aws.send(ulaw)

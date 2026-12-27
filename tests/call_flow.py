@@ -1508,7 +1508,8 @@ async def sazetak_dezurnom():
         pr = next((kw for i, kw in p.dogadjaji if i == "prebacivanje"), None)
         proveri("summary vendor refuses: sazetak_pao with the vendor's words, then the transfer with an empty summary",
                 "sazetak_pao" in ev and pr is not None and pr["sazetak"] == "" and ev.index("sazetak_pao") <
-                ev.index("prebacivanje") and "credit balance" in pao.get("err", "") and pao.get("vrsta") == "RuntimeError",
+                ev.index("prebacivanje") and "credit balance" in pao.get("err", "")
+                and pao.get("vrsta") == "RuntimeError",
                 f"{ev} {pao} {pr}")
     finally:
         vrati()
@@ -1523,7 +1524,8 @@ async def sazetak_dezurnom():
                                      status=429)
         if req.path.startswith("/oai"):
             return web.json_response({"choices": [{"message": {"content": " Pacijent sa bolom u zubu. "}}]})
-        return web.json_response({"candidates": [{"content": {"parts": [{"text": "Pacijent "}, {"text": "sa otokom."}]}}]})
+        return web.json_response({"candidates": [{"content": {"parts": [{"text": "Pacijent "},
+                                                                         {"text": "sa otokom."}]}}]})
     app = web.Application()
     app.router.add_post("/{put:.*}", vendor)
     srv = TestServer(app)
@@ -1539,10 +1541,12 @@ async def sazetak_dezurnom():
         put_gem, zag_gem, telo_gem = primljeno[1]
         proveri("summary on OpenAI engines: OpenAI text model, its key, the call's words", KONFIGI["K9PO"].dvizhok ==
                 OPENAI_RT and t_oai == "Pacijent sa bolom u zubu." and telo_oai["model"] == sazetak.OPENAI_MODEL and
-                zag_oai.get("Authorization") == "Bearer tajna-oai" and "Boli me zub." in telo_oai["messages"][1]["content"],
+                zag_oai.get("Authorization") == "Bearer tajna-oai"
+                and "Boli me zub." in telo_oai["messages"][1]["content"],
                 f"{t_oai!r} {telo_oai}")
-        proveri("summary on Gemini Live: Gemini text model, its key, parts joined", KONFIGI["K9PG"].dvizhok == GEMINI_LIVE
-                and t_gem == "Pacijent sa otokom." and put_gem == f"/gem/{sazetak.GEMINI_MODEL}" and
+        proveri("summary on Gemini Live: Gemini text model, its key, parts joined",
+                KONFIGI["K9PG"].dvizhok == GEMINI_LIVE and t_gem == "Pacijent sa otokom."
+                and put_gem == f"/gem/{sazetak.GEMINI_MODEL}" and
                 zag_gem.get("x-goog-api-key") == "tajna-gem", f"{t_gem!r} {put_gem}")
         sazetak.OPENAI_URL = str(srv.make_url("/oai-pada"))
         try:

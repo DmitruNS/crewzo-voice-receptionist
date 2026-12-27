@@ -27,8 +27,8 @@ import torch
 import websockets
 from silero_vad import load_silero_vad
 
-from . import (audio, numbers, fast_model, engine, phrase_cache, keys, settings, policy, profile, first_phrase, recording,
-               sazetak)
+from . import (audio, numbers, fast_model, engine, phrase_cache, keys, settings, policy, profile, first_phrase,
+               recording, sazetak)
 # noqa: F401 - re-export: agent.otkaz_pozivaoca
 from .recording_consent import _PREDMET, ne_snimam_govor, otkaz_pozivaoca
 from .wer import norm
@@ -673,9 +673,9 @@ class Poziv:
         self.baza = profile.BAZA
         profile.FIRMA.set(self.baza)
         # call voice engine (receptionist/engine.py): the turn speech and the audio output; the rules stay here. The
-        # engine and the fast model take vendor keys at creation (engine.Kaskada's llm.Mozak, fast_model.Veza): a missing key or an
-        # unreadable key file is kept as a failure that sounds like a start failure (pokreni), rather than silently
-        # breaking the call before the first event
+        # engine and the fast model take vendor keys at creation (engine.Kaskada's llm.Mozak, fast_model.Veza): a
+        # missing key or an unreadable key file is kept as a failure that sounds like a start failure (pokreni), rather
+        # than silently breaking the call before the first event
         self.dvizhok: engine.Dvizhok | None = None
         self.brzi: fast_model.Brzi | None = None
         self.greska_stvaranja: Exception | None = None

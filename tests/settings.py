@@ -316,7 +316,8 @@ async def sredstva(v: "Vendor", s):
         proveri(all(x["ok"] for x in ok) and tela["/an/proba"]["max_tokens"] == 1 and
                 tela["/oa/proba"]["max_completion_tokens"] == 16 and tela["/oa/proba"]["model"] == "gpt-5.4-mini" and
                 tela["/ge/proba"]["generationConfig"]["maxOutputTokens"] == 16 and len(tela) == 3,
-                "funds: one minimal paid request each for Anthropic, OpenAI, Gemini text; ElevenLabs free", f"{ok} {tela}")
+                "funds: one minimal paid request each for Anthropic, OpenAI, Gemini text; ElevenLabs free",
+                f"{ok} {tela}")
         v.tela.clear()
         await settings.proveri_kljuc("OPENAI_API_KEY", "gpt-realtime-2.1", s)
         await settings.proveri_kljuc("GEMINI_API_KEY", "models/gemini-4-live", s)
@@ -324,7 +325,8 @@ async def sredstva(v: "Vendor", s):
                 str(v.tela))
         v.odgovori["/an/proba"] = (400, {"type": "error", "error": {"type": "invalid_request_error", "message":
                                          "Your credit balance is too low to access the Anthropic API."}})
-        v.odgovori["/oa/proba"] = (429, {"error": {"code": "insufficient_quota", "message": "You exceeded your quota."}})
+        v.odgovori["/oa/proba"] = (429, {"error": {"code": "insufficient_quota",
+                                                   "message": "You exceeded your quota."}})
         v.odgovori["/ge/proba"] = (429, {"error": {"message": "Your prepayment credits are depleted."}})
         v.odgovori["/el"] = (200, {"character_count": 100, "character_limit": 100})
         bez = {k: await settings.proveri_kljuc(k, m, s) for k, m in (
@@ -334,13 +336,14 @@ async def sredstva(v: "Vendor", s):
                 "The Anthropic account has run out of credits: top up the account or change the key." and
                 "characters for this billing period are used up" in bez["ELEVENLABS_API_KEY"]["poruka"] and
                 not any("tajna" in x["poruka"] for x in bez.values()),
-                "no funds (Anthropic 400 credit balance, OpenAI insufficient_quota, Google credits depleted, ElevenLabs "
-                "characters used up): nema_sredstava in words", str(bez))
+                "no funds (Anthropic 400 credit balance, OpenAI insufficient_quota, Google credits depleted, "
+                "ElevenLabs characters used up): nema_sredstava in words", str(bez))
         v.odgovori["/an/proba"] = (529, {"error": {"type": "overloaded_error"}})
         v.odgovori["/oa/proba"] = (401, {})
         x, y = (await settings.proveri_kljuc("ANTHROPIC_API_KEY", "claude-haiku-5-5", s),
                 await settings.proveri_kljuc("OPENAI_API_KEY", "gpt-5.4-mini", s))
-        proveri(x["kod"] == "provera_nedostupna" and "balance (HTTP 529)" in x["poruka"] and y["kod"] == "kljuc_odbijen",
+        proveri(x["kod"] == "provera_nedostupna" and "balance (HTTP 529)" in x["poruka"]
+                and y["kod"] == "kljuc_odbijen",
                 "probe overloaded: provera_nedostupna; probe 401: kljuc_odbijen", f"{x} {y}")
     finally:
         os.environ.pop("GEMINI_API_KEY", None)
@@ -420,8 +423,8 @@ async def cuvanje_i_dostupnost():
                     and open(p, "rb").read() == b, "an engine without a key is not saved, the file is byte for byte the same",
                     str(kod))
             proveri(len(v.zahtevi) - pre == 1 and not any(z[0].startswith("/an") for z in v.zahtevi[pre:]),
-                    "all keys of the engine were checked (ElevenLabs; Gemini without a request; no Anthropic: the summary "
-                    "for the person on duty is written by Gemini itself)",
+                    "all keys of the engine were checked (ElevenLabs; Gemini without a request; no Anthropic: the "
+                    "summary for the person on duty is written by Gemini itself)",
                     str(v.zahtevi[pre:]))
             v.odgovori["/an/claude-haiku-5-5"] = (401, {})
             try:

@@ -10,8 +10,8 @@ permissions:
 
 jobs:
   offline-suite:
-    # GitHub-hosted runner on purpose: this is a public repository, and pull requests from forks
-    # must never execute on private machines.
+    # GitHub-hosted runner on purpose: the repository is private today, the offline suite needs no secrets,
+    # and if the repository is ever opened, pull requests from forks must never execute on private machines.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
