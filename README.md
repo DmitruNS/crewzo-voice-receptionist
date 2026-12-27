@@ -159,9 +159,12 @@ lines are the expected output of its negative cases). The same loop runs in CI o
 - Twilio Media Streams bridge and the on-call browser page: covered by the offline suite against a fake Twilio (the
   page's access token matches twilio-python byte for byte) and checked on a live Twilio call: a Voice SDK caller
   reached the agent through `<Connect><Stream>` (OpenAI Realtime engine), asked for the doctor on duty, the agent
-  transferred, the on-call page rang, was answered and carried the caller's voice to the doctor.
+  transferred, the on-call page rang with the agent's summary on screen, was answered and carried the caller's voice
+  to the doctor.
 - Not yet checked live: a call from a real phone number (the account has no number), a transfer to a phone number
-  (`./run_twilio.sh +1...`), and the cascade and Gemini Live engines on a live Twilio call.
+  (`./run_twilio.sh +1...`), the cascade and Gemini Live engines on a live Twilio call, and the code phrase for a
+  transfer tag given without speech (it happened on a live call before the fix; the fix is covered by the offline
+  suite, and on the live call after it the model spoke the transfer itself).
 
 All names and phone numbers in scenarios, tests and test data are fictional.
 
