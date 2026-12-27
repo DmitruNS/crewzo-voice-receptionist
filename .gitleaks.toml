@@ -1,0 +1,11 @@
+# gitleaks configuration: the default rules plus one allowlist entry.
+# tests/call_flow.py feeds a vendor error text with a made-up ElevenLabs-style key
+# ("sk_" followed by the hex digits 0-9a-f in order) to check that the key never reaches the log.
+# The value is synthetic; it is allowed by its exact text so the rule stays active everywhere else.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic key in a test fixture (tests/call_flow.py)"
+regexTarget = "match"
+regexes = ['''sk_0123456789abcdef0123''']
