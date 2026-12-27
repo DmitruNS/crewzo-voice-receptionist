@@ -22,7 +22,9 @@ It works on telephone audio as it arrives from the line: G.711 mu-law, 8 kHz, 20
 - **Actions are done by code, not by the model's word.** The model proposes an action as a tag
   (`[ZAKAZI|name|phone|day time|doctor|reason]` to book, `[POMERI|...]` to move, `[OTKAZI|...]` to cancel). The agent
   executes it only after the caller confirms the read-back, and it reads numbers, dates and names from code, digit by
-  digit, in the caller's language. A spoken "yes" to a different question never executes a pending action.
+  digit, in the caller's language. A spoken "yes" to a different question never executes a pending action. A transfer
+  (`[PREBACI]`) or a scam hang-up (`[SPAM]`) the model gives without a word is voiced by code with a ready phrase in the
+  caller's language ("connecting you to the doctor on duty"), so the action is never lost in silence.
 - **Policy guard.** Every reply is checked before it is spoken, in all supported languages: no promises or
   guarantees, no "free", no discounts, no amounts that are not in the price list, no medical advice. A reply that
   fails the check is replaced by a safe pre-recorded phrase. The agent also does not answer while the caller is still
@@ -61,7 +63,7 @@ flowchart LR
 | `receptionist/phrase_cache.py` | Pre-synthesised fixed phrases (greeting, policy answers) for instant playback |
 | `receptionist/recording.py`, `recording_consent.py` | Call recording and the caller's right to stop it |
 | `receptionist/settings.py` | Owner settings: engine and model, key and balance checks, atomic writes |
-| `receptionist/sazetak.py` | One-sentence summary for the person on duty at a transfer, by the call engine's own vendor; its failure transfers with an empty one |
+| `receptionist/sazetak.py` | One-sentence summary for the person on duty at a transfer, by the call engine's own vendor; shown on the on-call page; its failure transfers with an empty one |
 | `receptionist/web_phone.py` | Browser phone: a web page with a microphone that streams mu-law frames to the agent |
 | `receptionist/twilio_bridge.py` | Phone number: Twilio Media Streams to the agent, barge-in, transfer to a person |
 | `receptionist/call_bridge.py` | The agent side of a live call shared by both bridges: recording, call log, failures |
@@ -128,10 +130,13 @@ The person on duty can also take transfers in a browser instead of a phone (Twil
 ```
 
 The script prints an on-call link (its own secret, separate from everything else); open it, press "Start receiving
-calls" and keep the tab open. A transfer is answered with `<Dial><Client>dezurni</Client></Dial>`, the page rings and
-shows the caller's number. One-time setup in the Twilio console: an API key (Standard, gives `TWILIO_API_KEY_SID` and
-`TWILIO_API_KEY_SECRET`) and a TwiML App (`TWILIO_TWIML_APP_SID`; Twilio requires one in every Voice SDK token, its
-voice URL is not used because the page makes no outgoing calls). The page gets a token valid for 10 minutes from
+calls" and keep the tab open. A transfer is answered with `<Dial><Client>` to the identity `dezurni`; the agent's
+one-sentence summary of the call rides along as the custom parameter `sazetak` (at most 400 characters, cut at a word).
+The page rings and shows the caller's number and the summary, and keeps the summary on screen during the call. A
+transfer to a phone number has no screen: there the summary stays in the call log (event `prebacivanje`). One-time
+setup in the Twilio console: an API key (Standard, gives `TWILIO_API_KEY_SID` and `TWILIO_API_KEY_SECRET`) and a
+TwiML App (`TWILIO_TWIML_APP_SID`; Twilio requires one in every Voice SDK token, its voice URL is not used because the
+page makes no outgoing calls). The page gets a token valid for 10 minutes from
 `/dezurni/token` and renews it before it expires.
 
 ## Tests
@@ -152,8 +157,11 @@ lines are the expected output of its negative cases). The same loop runs in CI o
 
 - Working today: the full call loop, all three engines, the browser phone, the synthetic caller and the offline suite.
 - Twilio Media Streams bridge and the on-call browser page: covered by the offline suite against a fake Twilio (the
-  page's access token matches twilio-python byte for byte); the first live call on a real number, including a transfer
-  to the browser, is the next step.
+  page's access token matches twilio-python byte for byte) and checked on a live Twilio call: a Voice SDK caller
+  reached the agent through `<Connect><Stream>` (OpenAI Realtime engine), asked for the doctor on duty, the agent
+  transferred, the on-call page rang, was answered and carried the caller's voice to the doctor.
+- Not yet checked live: a call from a real phone number (the account has no number), a transfer to a phone number
+  (`./run_twilio.sh +1...`), and the cascade and Gemini Live engines on a live Twilio call.
 
 All names and phone numbers in scenarios, tests and test data are fictional.
 

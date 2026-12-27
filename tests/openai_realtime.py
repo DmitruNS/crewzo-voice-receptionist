@@ -13,7 +13,7 @@ os.environ["OPENAI_API_KEY"] = "test-kljuc"  # keys.get prefers the environment 
 
 import websockets
 
-from receptionist import agent, engine, openai_realtime
+from receptionist import agent, engine, openai_realtime, phrase_cache
 from receptionist.config import KONFIGI
 from tests.call_flow import LazniNasGlas, poziv_ceo
 
@@ -284,7 +284,8 @@ async def funkcije():
                 f"{len(rc)} {len(izg)} {kraj} {o.text!r} {o.sverka}")
         await d.zatvori()
 
-    # 2. a closing tag (PREBACI) without speech: no second response, the turn ends with the action
+    # 2. a closing tag (PREBACI) without speech: no second model response; the code says the ready "connecting you"
+    # phrase as verbatim speech (agent._zavrsni_kodom), the turn is spoken and ends with the action
     def sc2(n, z):
         return [CREATED, poziv_f("prebaci", {}), KRAJ]
     async with Server(sc2) as s:
@@ -296,9 +297,14 @@ async def funkcije():
             akcije.append(tag)
         p._akcija = akcija
         o = await hod(p, d, "Hitno mi je, boli me jako.")
-        proveri("rt: a closing tag without speech: no second response, the turn ends with the handoff action",
-                len(s.poslati("response.create")) == 1 and o.text.strip() == "[PREBACI]" and akcije == ["[PREBACI]"],
-                f"{len(s.poslati('response.create'))} {o.text!r} {akcije}")
+        rc = [m for m in s.poslati("response.create") if m["response"].get("instructions") != openai_realtime.IZGOVORI]
+        izg = [m for m in s.poslati("response.create") if m["response"].get("instructions") == openai_realtime.IZGOVORI]
+        fraza = phrase_cache.tekst("povezujem", "sr")
+        proveri("rt: a closing tag without speech: no second model response, the code says the povezujem phrase, the "
+                "turn ends with the handoff action",
+                len(rc) == 1 and len(izg) == 1 and fraza in json.dumps(izg, ensure_ascii=False)
+                and o.text.strip() == "[PREBACI]" and akcije == ["[PREBACI]"],
+                f"{len(rc)} {len(izg)} {o.text!r} {akcije}")
         await d.zatvori()
 
     # 3. speech plus a closing tag: the tag goes to the end of the turn speech (PRAVILA: PREBACI at the end), no second response

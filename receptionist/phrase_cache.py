@@ -87,6 +87,17 @@ FRAZE = {
     "prijem_pitanje": {"sr": "Snimanje razgovora sam isključila. A da li da vas zakažem?",
                        "ru": "Запись разговора выключила. А на приём вас записать?",
                        "en": "I've turned off call recording. Shall I still book your appointment?"},
+    # A closing tag the model gave without any speech (agent._zavrsni_kodom): the s2s adapters end such a turn with the
+    # action and no second response, so the code says what happens next. Live call 27.12.2026: two transfer requests
+    # answered by a silent [PREBACI] were never executed and the caller waited 36 s in silence
+    "povezujem": {"sr": ("Povezujem vas sa dežurnim lekarom, samo trenutak.",
+                         "Odmah vas spajam sa dežurnim lekarom, ostanite na vezi."),
+                  "ru": ("Соединяю вас с дежурным врачом, одну секунду.",
+                         "Сейчас переключу вас на дежурного врача, оставайтесь на линии."),
+                  "en": ("I'm connecting you to the doctor on duty, one moment.",
+                         "I'm putting you through to the doctor on duty now, please stay on the line.")},
+    "dovidjenja": {"sr": "Hvala na pozivu. Doviđenja.", "ru": "Спасибо за звонок. До свидания.",
+                   "en": "Thank you for calling. Goodbye."},
 }
 
 

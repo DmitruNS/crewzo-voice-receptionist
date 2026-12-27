@@ -41,6 +41,9 @@
   .sporedno { background: transparent; color: var(--fg); border: 1px solid var(--line); }
   [hidden] { display: none !important; }
   .savet { color: var(--muted); font-size: 14px; text-align: center; max-width: 420px; margin-top: 24px; }
+  #sazetak { width: 100%; margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--bg); text-align: left; }
+  #sazetak figcaption { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  #sazetak-tekst { margin: 4px 0 0; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -52,6 +55,10 @@
   </p>
   <p id="broj" hidden></p>
   <p id="detalj">Press the button to start receiving transferred calls.</p>
+  <figure id="sazetak" hidden>
+    <figcaption>From the receptionist</figcaption>
+    <blockquote id="sazetak-tekst"></blockquote>
+  </figure>
   <div class="dugmad" id="dugmad-mirovanje">
     <button class="glavno" id="pokreni" type="button">Start receiving calls</button>
   </div>
@@ -75,17 +82,20 @@
 // The on-call page of the Twilio bridge (receptionist/twilio_bridge.py): a Twilio Voice JavaScript SDK Device
 // registered for the identity of --dezurni client:<identity>. The bridge answers a transfer with <Dial><Client>,
 // Twilio rings this Device. The token comes from /dezurni/token (sign-in cookie) and is renewed before it expires
-// (tokenWillExpire).
+// (tokenWillExpire). The bridge puts the receptionist's one-sentence summary of the call into the custom parameter
+// "sazetak" of <Client>: shown while the call rings and during it.
 const $ = (id) => document.getElementById(id);
 const NASLOV = document.title;
 let device = null, poziv = null, tajmer = null;
 
-function prikazi(stanje, tekst, detalj, broj) {
+function prikazi(stanje, tekst, detalj, broj, sazetak) {
   $("kartica").dataset.stanje = stanje;
   $("stanje-tekst").textContent = tekst;
   $("detalj").textContent = detalj || "";
   $("broj").hidden = !broj;
   $("broj").textContent = broj || "";
+  $("sazetak").hidden = !sazetak;
+  $("sazetak-tekst").textContent = sazetak || "";
   for (const [id, za] of [["dugmad-mirovanje", ["mirovanje", "greska"]], ["dugmad-poziv", ["poziv"]],
                           ["dugmad-razgovor", ["razgovor"]], ["dugmad-spreman", ["spreman"]]]) {
     $(id).hidden = !za.includes(stanje);
@@ -122,6 +132,8 @@ function spreman(detalj) {
 
 function broj(c) { return (c.parameters && c.parameters.From) || "Unknown number"; }
 
+function sazetak(c) { return ((c.customParameters && c.customParameters.get("sazetak")) || "").trim(); }
+
 $("pokreni").addEventListener("click", async () => {
   $("pokreni").disabled = true;
   prikazi("mirovanje", "Connecting…", "");
@@ -132,7 +144,7 @@ $("pokreni").addEventListener("click", async () => {
   device.on("registered", () => spreman());
   device.on("unregistered", () => { if (device) greska("Disconnected from Twilio."); });
   device.on("error", (e) => {
-    if (poziv) { prikazi("razgovor", "On a call", "Twilio: " + e.message, broj(poziv)); return; }
+    if (poziv) { prikazi("razgovor", "On a call", "Twilio: " + e.message, broj(poziv), sazetak(poziv)); return; }
     const kod = e.code && !String(e.message).includes(String(e.code)) ? " (" + e.code + ")" : "";
     greska("Twilio: " + e.message + kod);
   });
@@ -142,13 +154,13 @@ $("pokreni").addEventListener("click", async () => {
   device.on("incoming", (c) => {
     if (poziv) { c.reject(); return; }
     poziv = c;
-    prikazi("poziv", "Transferred call", "The receptionist is transferring this caller to you.", broj(c));
+    prikazi("poziv", "Transferred call", "The receptionist is transferring this caller to you.", broj(c), sazetak(c));
     c.on("cancel", () => spreman("The caller hung up before you answered."));
     c.on("reject", () => spreman("Call declined."));
     c.on("disconnect", () => spreman("Call ended."));
     c.on("accept", () => {
       const t0 = Date.now();
-      prikazi("razgovor", "On a call", "0:00", broj(c));
+      prikazi("razgovor", "On a call", "0:00", broj(c), sazetak(c));
       tajmer = setInterval(() => {
         const s = Math.floor((Date.now() - t0) / 1000);
         $("detalj").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");

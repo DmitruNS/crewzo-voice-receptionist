@@ -440,6 +440,21 @@ def token_i_cilj():
     proveri(twilio_bridge.dial(KLIJENT) == "<Dial><Client>dezurni_osmeh</Client></Dial>"
             and twilio_bridge.dial(DEZURNI) == f"<Dial>{DEZURNI}</Dial>",
             "Dial: <Client> for a browser, a number as is")
+    proveri(twilio_bridge.dial(KLIJENT, 'Bol u zubu "od jutros" & otok <obraza>.')
+            == "<Dial><Client><Identity>dezurni_osmeh</Identity><Parameter name=\"sazetak\" "
+               "value='Bol u zubu \"od jutros\" &amp; otok &lt;obraza&gt;.'/></Client></Dial>"
+            and twilio_bridge.dial(DEZURNI, "Hitno.") == f"<Dial>{DEZURNI}</Dial>"
+            and twilio_bridge.dial(KLIJENT, " \n ") == "<Dial><Client>dezurni_osmeh</Client></Dial>",
+            "Dial with a summary: escaped custom parameter for a browser; none for a number or an empty summary")
+    rec = "otok obraza, "
+    dugo = "Bol\n  u zubu; " + rec * 60
+    vrednost = twilio_bridge.dial(KLIJENT, dugo).split('value="')[1].split('"/>')[0]
+    proveri(len(vrednost) <= twilio_bridge.SAZETAK_MAX and vrednost.startswith("Bol u zubu; otok obraza")
+            and vrednost.endswith("…") and (ceo := " ".join(dugo.split())).startswith(vrednost[:-1])
+            and ceo[len(vrednost) - 1] in " ,",
+            f"Dial with a summary: whitespace collapsed, cut at a word with an ellipsis: {vrednost[-30:]!r}")
+    proveri(twilio_bridge._skrati("x" * 500, 10) == "x" * 9 + "…" and twilio_bridge._skrati("kratko", 10) == "kratko",
+            "summary cut: a word longer than the limit is cut hard, a short text stays as is")
 
 
 async def prebacivanje_na(c: TestClient, sid: str, skript_srv) -> list:
@@ -466,8 +481,9 @@ async def klijent():
             await prebacivanje_na(c, sid, srv)
             r = await c.post("/twilio/posle", data={"CallSid": sid})
             proveri(r.status == 403, "client mode: connect action without a signature 403")
-            proveri(await posle(c, sid) == '<?xml version="1.0" encoding="UTF-8"?><Response><Dial><Client>dezurni_osmeh'
-                    "</Client></Dial></Response>", "client mode: the transfer is <Dial><Client> to the identity")
+            proveri(await posle(c, sid) == '<?xml version="1.0" encoding="UTF-8"?><Response><Dial><Client>'
+                    '<Identity>dezurni_osmeh</Identity><Parameter name="sazetak" value="Hitno."/></Client></Dial>'
+                    "</Response>", "client mode: the transfer is <Dial><Client> to the identity with the summary")
             kol = twilio_bridge.DEZURNI_ULAZ.kolacic
             tudja = f"__Host-sekretar_vlasnik={twilio_bridge.DEZURNI_ULAZ.vrednost().decode()}"
             for opis, put, zag in (("without the cookie", "/dezurni", {}),

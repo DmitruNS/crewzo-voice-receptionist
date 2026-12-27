@@ -17,7 +17,8 @@ public https address (`--public-url`, e.g. a cloudflared tunnel):
   `<Hangup/>`.
 
 The person on duty (`--dezurni`) is a phone number (E.164, `<Dial>+1...</Dial>`) or a browser: `client:<identity>`
-(`<Dial><Client>identity</Client></Dial>`, Twilio Voice JavaScript SDK). In the browser mode the bridge also serves the
+(`<Dial><Client>`, Twilio Voice JavaScript SDK; the agent's summary of the call rides along as the custom parameter
+`sazetak` and the page shows it while ringing and during the call). In the browser mode the bridge also serves the
 on-call page, signed in by its own secret link (receptionist/link_login.py, SEKRETAR_DEZURNI_KLJUC):
 - GET /dezurni?d=<secret>: sign-in (cookie, hop page); GET /dezurni: the page (assets/duty.html);
 - GET /dezurni/token: a Twilio Access Token for the page, valid TOKEN_S seconds, with a Voice grant for incoming calls
@@ -69,6 +70,7 @@ KLIJENT = "client:"
 
 POSLE_ZVUKA_S = 8.0  # longest wait for Twilio to play the buffered audio before the stream is closed
 PREBACI_S = 60.0  # a transfer waits this long for its <Connect> action; a caller who hung up meanwhile never gets one
+SAZETAK_MAX = 400  # characters of the agent's summary shown on the on-call page (one sentence fits; the rest is cut)
 KRAJEVI = {"kraj_agenta", "agent_zatvorio"}  # agent-side endings: the last phrase must be heard before the hang-up
 _E164 = re.compile(r"^\+[1-9]\d{6,14}$")
 _IDENTITET = re.compile(r"^[A-Za-z0-9_]{1,121}$")  # what the Voice JavaScript SDK accepts as an identity
@@ -92,10 +94,25 @@ def dezurni_cilj(vrednost: str) -> str:
     return e164(vrednost)
 
 
-def dial(cilj: str) -> str:
-    """The TwiML that rings the person on duty."""
+def _skrati(tekst: str, n: int) -> str:
+    """At most n characters: a longer text is cut at the last word boundary and ends with an ellipsis."""
+    if len(tekst) <= n:
+        return tekst
+    deo = tekst[:n - 1]
+    return (deo.rsplit(" ", 1)[0] if " " in deo else deo).rstrip(" ,;:") + "…"
+
+
+def dial(cilj: str, sazetak: str = "") -> str:
+    """The TwiML that rings the person on duty. A browser (client:<identity>) also gets the agent's one-sentence summary
+    as the custom parameter "sazetak" (`<Client><Identity>..</Identity><Parameter/></Client>`; the Voice SDK gives it
+    to the page as call.customParameters), at most SAZETAK_MAX characters (cut at a word, with an ellipsis). A phone
+    number has no screen: the summary stays in the call log."""
     if cilj.startswith(KLIJENT):
-        return f"<Dial><Client>{escape(cilj[len(KLIJENT):])}</Client></Dial>"
+        ime = escape(cilj[len(KLIJENT):])
+        if not (sazetak := _skrati(" ".join(sazetak.split()), SAZETAK_MAX)):
+            return f"<Dial><Client>{ime}</Client></Dial>"
+        return (f"<Dial><Client><Identity>{ime}</Identity>"
+                f"<Parameter name=\"sazetak\" value={quoteattr(sazetak)}/></Client></Dial>")
     return f"<Dial>{escape(cilj)}</Dial>"
 
 
@@ -163,17 +180,18 @@ class TwilioPoziv(AgentCall):
     """One phone call through a Twilio bidirectional Media Stream."""
 
     def __init__(self, tws: web.WebSocketResponse, stream_sid: str, call_sid: str, agent_url: str, start: dict,
-                 out: str, tel: str | None, max_s: float, dezurni: str, prebacivanja: dict[str, str]):
+                 out: str, tel: str | None, max_s: float, dezurni: str, prebacivanja: dict[str, tuple[str, str]]):
         super().__init__(agent_url, start, out, tel, max_s)
         self.tws = tws
         self.stream_sid = stream_sid
         self.call_sid = call_sid
         self.dezurni = dezurni  # --dezurni of the bridge (dezurni_cilj): who [PREBACI] rings
-        self.prebacivanja = prebacivanja  # CallSid -> who to ring, read by /twilio/posle
+        self.prebacivanja = prebacivanja  # CallSid -> (who to ring, summary), read by /twilio/posle
         self.buf = b""  # caller audio that has not yet filled a frame
         self.marke: dict[str, asyncio.Event] = {}
         self.n_marke = 0
-        self.prebaci: tuple[int, str] | None = None  # (seq of the transfer turn, number) until the turn has played
+        # (seq of the transfer turn, who to ring, summary) until the turn has played
+        self.prebaci: tuple[int, str, str] | None = None
         self.odsviran_seq = -1  # the last turn whose audio left the agent (event odgovor_odsviran)
         self.zatvaranje: asyncio.Task | None = None
         self.mi_zatvaramo = False  # the bridge itself is closing the stream (transfer): read_caller must not cancel it
@@ -223,9 +241,9 @@ class TwilioPoziv(AgentCall):
             del self.marke[ime]
 
     async def _prebaci_kad_odsvira(self):
-        _, broj = self.prebaci
+        _, broj, sazetak = self.prebaci
         odsviralo = await self._odsviraj()
-        self.prebacivanja[self.call_sid] = broj
+        self.prebacivanja[self.call_sid] = (broj, sazetak)
         # Twilio asks for the <Connect> action only while the call is still up: an entry it never collects is dropped
         asyncio.get_running_loop().call_later(PREBACI_S, self.prebacivanja.pop, self.call_sid, None)
         self.snimak.dogadjaj(dogadjaj := {"ev": "twilio_prebaci", "broj": broj, "odsviralo": odsviralo,
@@ -239,8 +257,8 @@ class TwilioPoziv(AgentCall):
             await self._posalji({"event": "clear"})
         elif e["ev"] == "prebacivanje" and self.prebaci is None:
             # the number in the event is the demo profile's fictional one (profile.DEZURNI): a phone call dials the
-            # number the bridge was started with
-            self.prebaci = (e.get("seq", -1), self.dezurni)
+            # number the bridge was started with; the summary goes to the on-call page (dial)
+            self.prebaci = (e.get("seq", -1), self.dezurni, str(e.get("sazetak") or ""))
         elif e["ev"] == "odgovor_odsviran":
             self.odsviran_seq = max(self.odsviran_seq, e.get("seq", -1))
         # the transfer turn has left the agent (its odgovor_odsviran may come before or after prebacivanje)
@@ -265,7 +283,7 @@ def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, ma
     wss = "wss://" + javni.split("://", 1)[1]
     tajna = secrets.token_bytes(32)  # call tokens are valid only for the lifetime of this process
     zauzeto = asyncio.Lock()
-    prebacivanja: dict[str, str] = {}
+    prebacivanja: dict[str, tuple[str, str]] = {}
 
     async def potpisano(req: web.Request) -> dict[str, list[str]] | None:
         """POST parameters of a request signed by Twilio, or None. The URL is the public one Twilio called (the bridge
@@ -294,8 +312,8 @@ def aplikacija(agent_url: str, public_url: str, konfig: str | None, out: str, ma
         p = await potpisano(req)
         if p is None:
             raise web.HTTPForbidden()
-        broj = prebacivanja.pop(p.get("CallSid", [""])[0], None)
-        return twiml(dial(broj) if broj else "<Hangup/>")
+        cilj = prebacivanja.pop(p.get("CallSid", [""])[0], None)
+        return twiml(dial(*cilj) if cilj else "<Hangup/>")
 
     async def media(req: web.Request):
         tws = web.WebSocketResponse(max_msg_size=2**20)

@@ -3386,6 +3386,62 @@ async def ishod_koda():
             f"{ev(p, 'ishod_koda')} {ev(p, 'akcija')}")
 
 
+async def zavrsni_bez_govora():
+    """A closing tag as the whole reply, without speech (live call 27.12.2026: OpenAI Realtime answered two transfer
+    requests with a silent prebaci call, the turn was never fixed, the transfer never happened and the caller waited
+    36 s in silence). The code says the ready phrase in the call language, the turn is spoken and fixed, and the tag is
+    executed: [PREBACI] transfers, [SPAM] ends the call. A reply with speech gets no code phrase."""
+    from receptionist import agent, phrase_cache, sazetak
+    trazeno, vrati = _kes_lazni()
+    stari_mozak = sazetak.Mozak
+    sazetak.Mozak = LazniMozakPrebaci
+
+    def ev(p, ime):
+        return [kw for e, kw in p.dogadjaji if e == ime]
+    try:
+        for jezik, rekao, tag, fraza, cilj in (
+                ("sr", "Spojite me sa dežurnim lekarom.", "[PREBACI]", "povezujem", "prebacivanje"),
+                ("ru", "Соедините меня с дежурным врачом.", "[PREBACI]", "povezujem", "prebacivanje"),
+                ("en", "I am calling about your prize, just give me the card number.", "[SPAM]", "dovidjenja",
+                 "kraj_spam")):
+            p = poziv_ceo("K9", LazniMozak([" " + tag]))
+            p.jezik = jezik
+            n_gl = len(tekstovi(p.g))
+            await p._odgovor(agent.Odgovor(1, rekao))
+            u_glasu = " ".join(t for t, _ in tekstovi(p.g)[n_gl:]).strip()
+            ocekivano = phrase_cache.tekst(fraza, jezik)
+            red = [i for i, _ in p.dogadjaji]
+            proveri(f"{tag} without speech ({jezik}): the code says the {fraza} phrase, the turn is fixed, then {cilj}",
+                    u_glasu == ocekivano and [x.get("tekst") for x in ev(p, "zavrsni_kodom")] == [ocekivano]
+                    and [x.get("tag") for x in ev(p, "akcija")] == [tag] and cilj in red
+                    and red.index("zavrsni_kodom") < red.index("akcija") < red.index(cilj)
+                    and p.history[-1]["content"] == f"{tag} {ocekivano}",
+                    f"{u_glasu!r} {red} {p.history[-1:]}")
+        # a second silent transfer in the same call sounds in the other wording
+        p = poziv_ceo("K9", LazniMozak([" [PREBACI]"]))
+        p.fraze_n["povezujem"] = 1
+        n_gl = len(tekstovi(p.g))
+        await p._odgovor(agent.Odgovor(1, "Spojite me sa lekarom."))
+        u_glasu = " ".join(t for t, _ in tekstovi(p.g)[n_gl:]).strip()
+        proveri("a repeated silent transfer sounds in the second wording",
+                u_glasu == phrase_cache.tekst("povezujem", "sr", 1) != phrase_cache.tekst("povezujem", "sr", 0),
+                repr(u_glasu))
+        # the model has speech: its own words go out, no code phrase
+        p = poziv_ceo("K9", LazniMozak(["Razumem, odmah vas povezujem sa dežurnim lekarom. ", "[PREBACI]"]))
+        await p._odgovor(agent.Odgovor(1, "Spojite me sa dežurnim lekarom."))
+        proveri("[PREBACI] with model speech: no code phrase, the transfer happens",
+                not ev(p, "zavrsni_kodom") and ev(p, "prebacivanje"), f"{[i for i, _ in p.dogadjaji]}")
+        # a tag that is not an action is not voiced by code: [PREBACI] in the middle without handoff words
+        p = poziv_ceo("K9", LazniMozak(["[PREBACI] ", "Pregled je slobodan, recite broj."]))
+        await p._odgovor(agent.Odgovor(1, "Hteo bih pregled."))
+        proveri("an ignored [PREBACI] (not at the end, no handoff words): no code phrase, no transfer",
+                not ev(p, "zavrsni_kodom") and not ev(p, "prebacivanje") and ev(p, "tag_ignorisan"),
+                f"{[i for i, _ in p.dogadjaji]}")
+    finally:
+        vrati()
+        sazetak.Mozak = stari_mozak
+
+
 async def svoja_sverka():
     """Rescheduling and cancelling one's own booking: a turn «[POMERI|...] ... перенесла вас. Подтверждаете?» does not
     execute the tag before «да», and the caller hears a read-back question built from the tag fields: day, time, doctor
@@ -7282,6 +7338,7 @@ async def main():
     await p5722()
     await svoja_sverka()
     await ishod_koda()
+    await zavrsni_bez_govora()
     await own_booking_consent_checks()
     await consent_after_model_question_checks()
     kes_bez_mreze()

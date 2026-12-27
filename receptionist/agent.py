@@ -228,6 +228,19 @@ def _tag_ne_vazi(tag: str, text: str) -> str | None:
     return None
 
 
+# closing tags (profile.PRAVILA: "[PREBACI] i [SPAM] idu na kraj") and the ready phrase the code says when the model
+# gave the tag without any speech (Poziv._zavrsni_kodom)
+_ZAVRSNE_FRAZE = {"PREBACI": "povezujem", "SPAM": "dovidjenja"}
+
+
+def _zavrsni_tag(text: str) -> str | None:
+    """The first closing tag of a reply that is an action (_tag_ne_vazi lets it through), or None."""
+    for t in re.findall(r"\[[A-ZČĆŠŽĐ]+[^\]]*\]", text):
+        if t.strip("[]").split("|")[0] in _ZAVRSNE_FRAZE and _tag_ne_vazi(t, text) is None:
+            return t
+    return None
+
+
 def _fraza_odbijanja(rez: str) -> str:
     """Ready phrase for a calendar refusal: name not said, ask for the name (the booking continues); the tag's slot is
     not the caller's slot, the correction "this time is free"; number incomplete, ask to repeat it (sounds only when the
@@ -1221,6 +1234,11 @@ class Poziv:
                 # the turn executes a confirmed tag and the model has no speech (a recording call without speech): the
                 # code speaks the result
                 stop_tts = await self._ishod_koda(o, glas)
+            if (not o.otkazan and not stop_tts and not o.izvrsi and not _TAG.sub("", o.text).strip()
+                    and (zavrsni := _zavrsni_tag(o.text))):
+                # a closing tag without speech (the s2s adapters end such a turn with the action): the code says the
+                # ready phrase, the turn sounds and is fixed, and _akcija transfers or ends the call
+                stop_tts = await self._zavrsni_kodom(o, glas, zavrsni)
             if not o.otkazan and not stop_tts and not await self._proveri_kalendar(o, glas):
                 await self._u_glas(o, glas, kraj=True)
         except asyncio.CancelledError:
@@ -1672,6 +1690,18 @@ class Poziv:
         if not tekst:
             return False
         await self.ev("ishod_koda", seq=o.seq, tag=o.izvrsi, rezultat=rez, tekst=tekst)
+        await self._razrez(o, glas, o.sent_tts, fraza, tekst)
+        return True
+
+    async def _zavrsni_kodom(self, o: Odgovor, glas: engine.Izlaz, tag: str) -> bool:
+        """A closing tag ([PREBACI], [SPAM]) as the whole reply, without model speech: the code says the ready phrase in
+        the call language ("connecting you to the doctor on duty", "goodbye"). Fixation waits for the turn's first
+        sound, so a turn without speech used to stay unfixed and its tag was never executed: on the live call of
+        27.12.2026 OpenAI Realtime answered two transfer requests with a silent prebaci call and the caller waited 36 s
+        in silence until the third request."""
+        fraza = _ZAVRSNE_FRAZE[tag.strip("[]").split("|")[0]]
+        tekst = phrase_cache.tekst(fraza, self.jezik, self._fraza(fraza))
+        await self.ev("zavrsni_kodom", seq=o.seq, tag=tag, tekst=tekst)
         await self._razrez(o, glas, o.sent_tts, fraza, tekst)
         return True
 
